@@ -32,7 +32,7 @@ export default async function Dashboard() {
           ))}
         </div>
 
-        <div className="grid gap-6 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
           <Panel title="Quick actions">
             <div className="grid grid-cols-2 gap-px bg-graphite">
               {[
@@ -63,7 +63,7 @@ export default async function Dashboard() {
           </Panel>
         </div>
 
-        <div className="grid gap-6 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           <Panel title="Recently published" action={<Link href="/admin/posts?status=published" className="text-[13px] text-ash hover:text-volt">All</Link>}>
             <ul className="divide-y divide-graphite" data-testid="recent-published">
               {d.recentPublished.length === 0 && <li className="px-5 py-6 text-[14px] text-steel">Nothing published yet.</li>}

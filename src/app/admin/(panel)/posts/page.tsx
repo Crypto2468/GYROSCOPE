@@ -52,7 +52,7 @@ export default async function PostsPage(props: PageProps<"/admin/posts">) {
           </form>
         </div>
 
-        <div className="mt-6 overflow-x-auto border border-graphite">
+        <div className="relative mt-6 overflow-x-auto border border-graphite">
           <table className="w-full min-w-[880px] text-left text-[14px]" data-testid="posts-table">
             <thead className="border-b border-graphite bg-carbon font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
               <tr>

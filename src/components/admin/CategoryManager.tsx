@@ -34,8 +34,8 @@ export function CategoryManager({ categories }: { categories: Cat[] }) {
   }
 
   return (
-    <div className="grid gap-8 xl:grid-cols-[1fr_380px]">
-      <div className="overflow-x-auto border border-graphite">
+    <div className="grid grid-cols-1 gap-8 xl:grid-cols-[1fr_380px]">
+      <div className="relative overflow-x-auto border border-graphite">
         <table className="w-full min-w-[560px] text-left text-[14px]">
           <thead className="border-b border-graphite bg-carbon font-mono text-[11px] uppercase tracking-[0.14em] text-steel">
             <tr><th className="px-4 py-3 font-normal">Name</th><th className="px-4 py-3 font-normal">Slug</th><th className="px-4 py-3 font-normal">Articles</th><th className="px-4 py-3" /></tr>

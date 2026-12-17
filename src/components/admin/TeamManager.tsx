@@ -49,7 +49,7 @@ export function TeamManager({ members, meId, isOwner }: { members: Member[]; meI
   }
 
   return (
-    <div className="grid gap-8 xl:grid-cols-[1fr_380px]">
+    <div className="grid grid-cols-1 gap-8 xl:grid-cols-[1fr_380px]">
       <ul className="divide-y divide-graphite border border-graphite bg-carbon">
         {members.map((m) => (
           <li key={m.id} className="flex flex-wrap items-center gap-4 px-5 py-4">

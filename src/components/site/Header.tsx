@@ -29,11 +29,13 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menus on navigation.
-  useEffect(() => {
+  // Close menus on navigation (adjusting state during render, not in an effect).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
     setMenuOpen(false);
     setMegaOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -117,9 +119,11 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Link href="/get-started" className={buttonClass("primary", "sm", "hidden sm:inline-flex")}>
-            Get started <Arrow />
-          </Link>
+          <span className="hidden sm:block">
+            <Link href="/get-started" className={buttonClass("primary", "sm")}>
+              Get started <Arrow />
+            </Link>
+          </span>
           <button
             ref={menuButton}
             type="button"

@@ -8,11 +8,13 @@ import { cn } from "@/lib/cn";
 export function Photo({
   className,
   keepColor = false,
+  alt,
   ...props
 }: Omit<ImageProps, "className"> & { className?: string; keepColor?: boolean }) {
   return (
     <Image
       {...props}
+      alt={alt}
       className={cn("object-cover", !keepColor && "grayscale contrast-[1.08] brightness-[0.92]", className)}
     />
   );

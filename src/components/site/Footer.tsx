@@ -36,7 +36,7 @@ export function Footer() {
                 <a className="hover:text-white" href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`}>
                   {site.contact.phone}
                 </a>
-                <a className="hover:text-white" href={`mailto:${site.contact.email}`}>
+                <a className="break-all hover:text-white" href={`mailto:${site.contact.email}`}>
                   {site.contact.email}
                 </a>
                 <span className="text-steel">{site.contact.hours}</span>

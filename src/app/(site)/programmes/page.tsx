@@ -127,7 +127,7 @@ export default function ProgrammesPage() {
           <h2 id="compare" className="display mt-6 text-[clamp(44px,5.4vw,84px)]">
             Which programme fits?
           </h2>
-          <div className="mt-12 overflow-x-auto">
+          <div className="relative mt-12 overflow-x-auto">
             <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-graphite font-mono text-[11px] uppercase tracking-[0.16em] text-steel">

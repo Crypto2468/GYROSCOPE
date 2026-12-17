@@ -88,7 +88,8 @@ export function PostEditor({ post, categories }: { post: EditorPost; categories:
 
   const mark = <T,>(fn: (v: T) => void) => (v: T) => { fn(v); setDirty(true); };
 
-  const isFuture = useMemo(() => publishedAt && new Date(publishedAt).getTime() > Date.now(), [publishedAt]);
+  const [mountedAt] = useState(() => Date.now());
+  const isFuture = useMemo(() => Boolean(publishedAt) && new Date(publishedAt).getTime() > mountedAt, [publishedAt, mountedAt]);
   const live = status !== "DRAFT";
 
   const submit = useCallback(
@@ -174,7 +175,7 @@ export function PostEditor({ post, categories }: { post: EditorPost; categories:
         </p>
       )}
 
-      <div className="grid gap-8 px-5 py-8 lg:px-10 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 gap-8 px-5 py-8 lg:px-10 xl:grid-cols-[minmax(0,1fr)_340px]">
         {/* Main column */}
         <div className="min-w-0 space-y-6">
           <div>
@@ -342,12 +343,6 @@ function Toolbar({ editor, onImage }: { editor: Editor | null; onImage: () => vo
   });
   if (!editor || !state) return <div className="h-[46px] border-b border-[#ddd] bg-bone" />;
   const c = () => editor.chain().focus();
-  const B = ({ on, label, run, children, disabled }: { on?: boolean; label: string; run: () => void; children: React.ReactNode; disabled?: boolean }) => (
-    <button type="button" title={label} aria-label={label} aria-pressed={on} disabled={disabled} onMouseDown={(ev) => ev.preventDefault()} onClick={run} className={cn("flex h-8 w-8 items-center justify-center disabled:opacity-30", on ? "bg-carbon text-volt" : "text-iron hover:bg-fog")}>
-      {children}
-    </button>
-  );
-  const Sep = () => <span className="mx-1 h-5 w-px bg-[#d0d0cb]" aria-hidden />;
 
   function applyLink() {
     const url = href.trim();
@@ -400,4 +395,16 @@ function Toolbar({ editor, onImage }: { editor: Editor | null; onImage: () => vo
       )}
     </div>
   );
+}
+
+function B({ on, label, run, children, disabled }: { on?: boolean; label: string; run: () => void; children: React.ReactNode; disabled?: boolean }) {
+  return (
+    <button type="button" title={label} aria-label={label} aria-pressed={on} disabled={disabled} onMouseDown={(ev) => ev.preventDefault()} onClick={run} className={cn("flex h-8 w-8 items-center justify-center disabled:opacity-30", on ? "bg-carbon text-volt" : "text-iron hover:bg-fog")}>
+      {children}
+    </button>
+  );
+}
+
+function Sep() {
+  return <span className="mx-1 h-5 w-px bg-[#d0d0cb]" aria-hidden />;
 }
