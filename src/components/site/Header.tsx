@@ -78,7 +78,7 @@ export function Header() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500",
           solid
-            ? "border-b border-gold/15 bg-carbon/85 backdrop-blur-md"
+            ? "border-b border-gold/15 bg-carbon/95 backdrop-blur-md"
             : "border-b border-white/10 bg-transparent",
         )}
       >
@@ -192,7 +192,7 @@ export function Header() {
               transition={{ duration: 0.25 }}
               onMouseEnter={openMega}
               onMouseLeave={closeMega}
-              className="absolute inset-x-0 top-full hidden border-b border-gold/15 bg-carbon/95 backdrop-blur-md xl:block"
+              className="absolute inset-x-0 top-full hidden border-b border-gold/15 bg-carbon shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] xl:block"
             >
               <div className="container-site grid grid-cols-12 gap-8 py-10">
                 <div className="col-span-7">
