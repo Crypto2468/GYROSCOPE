@@ -29,7 +29,7 @@ export default function ProgrammesPage() {
         label="Programmes"
         lines={["Six ways", "to train."]}
         intro="Every programme uses the same method: assess, build, load, sustain. Choose the format and focus that fit your goal, and we’ll do the rest."
-        image={images.gymInterior}
+        image={images.method}
       />
 
       {/* Sticky in-page index */}
