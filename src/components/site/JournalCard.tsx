@@ -16,27 +16,28 @@ export function JournalCard({
   priority?: boolean;
 }) {
   const dark = tone === "dark";
+  const lg = size === "lg";
   return (
-    <article className="group relative flex flex-col gap-4">
-      <div className={cn("relative overflow-hidden", size === "lg" ? "aspect-[16/10]" : "aspect-[4/3]", dark ? "bg-charcoal" : "bg-fog")}>
+    <article className={cn("group relative flex flex-col gap-4", lg && "lg:grid lg:grid-cols-12 lg:gap-x-12")}>
+      <div className={cn("relative overflow-hidden", lg ? "aspect-[16/10] lg:col-span-7 lg:row-span-5" : "aspect-[4/3]", dark ? "bg-charcoal" : "bg-fog")}>
         {post.coverImage && (
           <Image
             src={post.coverImage.url}
             alt={post.coverImage.alt || ""}
             fill
             priority={priority}
-            sizes={size === "lg" ? "(min-width:1024px) 60vw, 100vw" : "(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"}
+            sizes={lg ? "(min-width:1024px) 58vw, 100vw" : "(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"}
             className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
           />
         )}
       </div>
-      <p className={cn("font-mono text-[11px] uppercase tracking-[0.18em]", dark ? "text-steel" : "text-slate")}>
+      <p className={cn("font-mono text-[11px] uppercase tracking-[0.18em]", dark ? "text-steel" : "text-slate", lg && "lg:col-span-5 lg:self-end")}>
         {post.category?.name ?? "Journal"} · {post.readingMinutes} min read
       </p>
       <h3
         className={cn(
           "font-display font-extrabold uppercase leading-[1.02]",
-          size === "lg" ? "text-[clamp(32px,3.4vw,52px)]" : "text-[28px]",
+          lg ? "text-[clamp(32px,3.4vw,52px)] lg:col-span-5" : "text-[28px]",
           dark ? "text-white" : "text-carbon",
         )}
       >
@@ -44,10 +45,11 @@ export function JournalCard({
           {post.title}
         </Link>
       </h3>
-      <p className={cn("text-[15px] leading-relaxed", dark ? "text-ash" : "text-iron", size === "lg" && "text-[17px]")}>{post.excerpt}</p>
+      <p className={cn("text-[15px] leading-relaxed", dark ? "text-ash" : "text-iron", lg && "text-[17px] lg:col-span-5")}>{post.excerpt}</p>
       <div
         className={cn(
           "mt-auto border-t pt-3.5 font-mono text-[11px] uppercase tracking-[0.12em]",
+          lg && "lg:col-span-5 lg:mt-4 lg:self-start",
           dark ? "border-graphite text-steel" : "border-[#d9d9d5] text-slate",
         )}
       >
