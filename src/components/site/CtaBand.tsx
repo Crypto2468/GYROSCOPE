@@ -6,6 +6,7 @@ import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { images } from "@/content/images";
+import { fitFont, words } from "@/lib/fit";
 
 export function CtaBand({
   title = (
@@ -27,7 +28,11 @@ export function CtaBand({
       <div className="container-site relative py-[clamp(100px,12vw,180px)] text-center">
         <p className="label-mono text-gold">Begin</p>
         <Reveal>
-          <h2 id="cta-title" className="display mx-auto mt-8 max-w-[1100px] text-[clamp(26px,11vw,150px)] leading-[0.88]">
+          <h2
+            id="cta-title"
+            className="display mx-auto mt-8 max-w-[1100px] leading-[0.92]"
+            style={{ fontSize: fitFont(typeof title === "string" ? words(title) : ["axis.", "Find"], 150, "min(100vw - 2 * clamp(20px, 4vw, 56px), 1100px)") }}
+          >
             {title}
           </h2>
         </Reveal>

@@ -60,8 +60,10 @@ export default function HomePage() {
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,9,8,0.95)_0%,rgba(10,9,8,0.7)_45%,rgba(10,9,8,0.2)_100%)]" />
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_90%_at_70%_40%,transparent_40%,rgba(10,9,8,0.75)_100%)]" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-carbon to-transparent" />
-        <Gimbal className="pointer-events-none absolute -right-40 top-24 hidden h-[760px] w-[760px] opacity-35 md:block" />
-        <div className="container-site relative pt-40">
+        {/* Slowly turning gyroscope: top-right on phones, right side on desktop,
+            always fully on screen. */}
+        <Gimbal className="pointer-events-none absolute right-[6vw] top-[88px] w-[42vw] max-w-[260px] opacity-80 md:right-[5vw] md:top-1/2 md:w-[38vw] md:max-w-[560px] md:-translate-y-1/2 md:opacity-80" />
+        <div className="container-site relative pt-[calc(96px+min(42vw,260px))] md:pt-40">
           <SectionLabel tone="accent">Performance &amp; transformation coaching</SectionLabel>
           <h1 className="display mt-7 text-[clamp(46px,12vw,184px)] leading-[0.9]">
             <MaskLines
@@ -115,10 +117,12 @@ export default function HomePage() {
         <div className="container-site section-y">
           <SectionLabel index="01" tone="dark">Philosophy</SectionLabel>
           <Reveal>
-            <h2 id="philosophy" className="display mt-10 max-w-[1180px] text-[clamp(26px,5.4vw,80px)] font-semibold leading-[1.02]">
-              Motivation fades. Structure doesn’t.{" "}
-              <span className="text-slate">We build the structure that keeps you moving on the days you want to, and the days you don’t.</span>
+            <h2 id="philosophy" className="display mt-10 max-w-[1180px] text-[clamp(30px,5.4vw,84px)] font-semibold leading-[1.02]">
+              Motivation fades. <em className="accent">Structure stays.</em>
             </h2>
+            <p className="mt-7 max-w-[560px] text-[17px] leading-relaxed text-iron sm:text-[19px]">
+              We build the routine that keeps you moving on the good days and the hard ones.
+            </p>
           </Reveal>
           <div className="mt-20 grid grid-cols-1 gap-10 md:grid-cols-3 lg:mt-24">
             {principles.map((p, i) => (

@@ -55,6 +55,9 @@
     outline: 2px solid var(--color-gold);
     outline-offset: 3px;
   }
+  .font-display {
+    font-variation-settings: "opsz" 16;
+  }
   .on-light :focus-visible {
     outline-color: var(--color-carbon);
   }
@@ -85,12 +88,14 @@
   }
   .display {
     font-family: var(--font-display);
+    /* Bodoni's hairlines get very thin at large sizes; a smaller optical
+       size keeps every stroke visible. */
+    font-variation-settings: "opsz" 16;
     font-weight: 600;
     text-transform: uppercase;
     line-height: 0.98;
     letter-spacing: 0.005em;
-    /* Safety net for long words on very narrow screens (e.g. titles typed in the CMS). */
-    overflow-wrap: break-word;
+    /* Words are never split. Long CMS titles get "break-words" where they are shown. */
   }
 }
 
@@ -191,6 +196,93 @@
   100% {
     transform: scaleY(0);
     transform-origin: bottom;
+  }
+}
+
+/* ─── Home hero gyroscope (components/site/Gimbal.tsx) ──────────────────
+   Each ring turns on its own axis. Change the seconds to speed up/slow down. */
+@layer components {
+.gyro {
+  position: relative;
+  aspect-ratio: 1;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+.gyro-ring {
+  position: absolute;
+  inset: 6%;
+  border-radius: 9999px;
+  transform-style: preserve-3d;
+}
+.gyro-outer {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  animation: gyro-y 70s linear infinite;
+}
+.gyro-middle {
+  inset: 12%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  animation: gyro-x 90s linear infinite;
+}
+.gyro-gold {
+  inset: 2%;
+  border: 1.5px solid rgba(200, 164, 92, 0.85);
+  box-shadow: 0 0 24px rgba(200, 164, 92, 0.18);
+  animation: gyro-tilt 55s linear infinite;
+}
+.gyro-axis {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.4) 15%, rgba(255, 255, 255, 0.4) 85%, transparent);
+  transform: rotate(14deg);
+}
+.gyro-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 9999px;
+  background: var(--color-gold);
+  box-shadow: 0 0 18px 4px rgba(200, 164, 92, 0.5);
+}
+.gyro-glow {
+  position: absolute;
+  inset: 20%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(200, 164, 92, 0.12), transparent 70%);
+}
+}
+@keyframes gyro-y {
+  from {
+    transform: rotateX(12deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(12deg) rotateY(360deg);
+  }
+}
+@keyframes gyro-x {
+  from {
+    transform: rotateY(20deg) rotateX(0deg);
+  }
+  to {
+    transform: rotateY(20deg) rotateX(360deg);
+  }
+}
+@keyframes gyro-tilt {
+  from {
+    transform: rotateZ(-28deg) rotateX(72deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateZ(-28deg) rotateX(72deg) rotateZ(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gyro-ring {
+    animation: none !important;
   }
 }
 

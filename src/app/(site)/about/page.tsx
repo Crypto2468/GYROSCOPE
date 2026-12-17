@@ -50,7 +50,7 @@ export default function AboutPage() {
         <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="01" tone="dark">Our story</SectionLabel>
-            <h2 id="story" className="display mt-6 text-[clamp(26px,5.4vw,84px)]">
+            <h2 id="story" className="display mt-6 text-[clamp(26px,5.4vw,84px)] lg:text-[clamp(40px,3.8vw,64px)]">
               A gyroscope keeps its balance under load.
             </h2>
           </div>
@@ -134,7 +134,7 @@ export default function AboutPage() {
               <Reveal as="li" key={m.n} delay={i * 0.08} className="relative bg-carbon p-8 pt-10">
                 <span className="absolute left-0 top-0 h-0.5 w-12 bg-gold" aria-hidden />
                 <p className="font-mono text-[13px] text-gold">{m.n}</p>
-                <h3 className="display mt-4 text-[30px] sm:text-[44px]">{m.name}</h3>
+                <h3 className="display mt-4 text-[30px] sm:text-[clamp(28px,2.8vw,44px)]">{m.name}</h3>
                 <p className="mt-4 text-[16px] leading-relaxed text-ash">{m.text}</p>
               </Reveal>
             ))}

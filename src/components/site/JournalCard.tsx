@@ -40,7 +40,7 @@ export function JournalCard({
       </p>
       <h3
         className={cn(
-          "font-display font-semibold uppercase leading-[1.02]",
+          "font-display font-semibold uppercase leading-[1.02] break-words",
           lg ? "text-[clamp(26px,3.4vw,52px)] lg:col-span-5" : "text-[22px] sm:text-[28px]",
           dark ? "text-white" : "text-carbon",
         )}

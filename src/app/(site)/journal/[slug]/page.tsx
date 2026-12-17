@@ -90,7 +90,7 @@ export default async function ArticlePage(props: PageProps<"/journal/[slug]">) {
                 </>
               )}
             </nav>
-            <h1 className="display mt-8 max-w-[1100px] text-[clamp(26px,6.6vw,104px)] leading-[0.9]">{post.title}</h1>
+            <h1 className="display mt-8 max-w-[1100px] break-words text-[clamp(26px,6.6vw,104px)] leading-[0.9]">{post.title}</h1>
             <p className="mt-8 max-w-[700px] text-[17px] sm:text-[19px] leading-relaxed text-ash">{post.excerpt}</p>
             <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-3 border-t border-graphite pt-6 font-mono text-[12px] uppercase tracking-[0.14em]">
               <div><dt className="sr-only">Author</dt><dd>By {post.authorName}</dd></div>

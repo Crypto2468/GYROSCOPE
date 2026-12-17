@@ -58,12 +58,26 @@ export function Footer() {
           </div>
         </div>
 
-        <p
-          aria-hidden
-          className="display mt-24 select-none whitespace-nowrap overflow-hidden text-[min(15.4vw,236px)] leading-[0.86] tracking-[0.04em] bg-[linear-gradient(180deg,#3a3023_0%,#14120f_85%)] bg-clip-text text-transparent"
-        >
-          GYROSCOPE
-        </p>
+        {/* Giant footer wordmark. Drawn as SVG text stretched to exactly the
+            page width, so no letter is ever cut off at any screen size. */}
+        <svg aria-hidden viewBox="0 0 1000 150" className="mt-24 block w-full select-none" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="footer-mark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#4a3d29" />
+              <stop offset="100%" stopColor="#14120f" />
+            </linearGradient>
+          </defs>
+          <text
+            x="0"
+            y="132"
+            textLength="1000"
+            lengthAdjust="spacingAndGlyphs"
+            fill="url(#footer-mark)"
+            style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 168, fontVariationSettings: '"opsz" 16' }}
+          >
+            GYROSCOPE
+          </text>
+        </svg>
         <div className="mt-8 flex flex-col justify-between gap-4 border-t border-graphite pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-steel sm:flex-row">
           <span>© <Year /> GYROSCOPE. All rights reserved.</span>
           <span className="flex flex-wrap gap-x-5 gap-y-2">

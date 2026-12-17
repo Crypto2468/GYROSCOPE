@@ -42,7 +42,7 @@ export default function GetStartedPage(props: PageProps<"/get-started">) {
       <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0">
         <div className="lg:col-span-5 lg:row-start-1">
           <SectionLabel tone="accent">Get started</SectionLabel>
-          <h1 className="display mt-7 text-[clamp(26px,11vw,96px)] lg:text-[clamp(34px,5.6vw,92px)] leading-[0.88]">Book your free consultation.</h1>
+          <h1 className="display mt-7 text-[clamp(26px,8.2vw,80px)] leading-[0.92] lg:text-[clamp(34px,3.2vw,46px)]">Book your free consultation.</h1>
           <p className="mt-8 max-w-[460px] text-[16px] sm:text-[18px] leading-relaxed text-ash">
             No contracts to sign today and no hard sell. Just a proper conversation about where you are and where you want to be.
           </p>

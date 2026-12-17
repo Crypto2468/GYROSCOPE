@@ -72,7 +72,7 @@ export default function ProgrammesPage() {
                   <p className={cn("label-mono", light ? "text-slate" : "text-gold")}>
                     0{i + 1} / 0{programmes.length} · {p.meta}
                   </p>
-                  <h2 id={`${p.slug}-title`} className="display mt-5 text-[clamp(26px,12vw,56px)] md:text-[clamp(29px,5.6vw,88px)]">
+                  <h2 id={`${p.slug}-title`} className="display mt-5 text-[min(56px,calc((100vw_-_40px)/12))] md:text-[clamp(26px,3.3vw,52px)]">
                     {p.name}
                   </h2>
                   <p className={cn("mt-6 text-[16px] sm:text-[18px] leading-relaxed", light ? "text-iron" : "text-ash")}>{p.description}</p>

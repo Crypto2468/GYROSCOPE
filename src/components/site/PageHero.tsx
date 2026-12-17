@@ -1,10 +1,12 @@
 import { Photo } from "@/components/ui/Photo";
 import { MaskLines } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { fitFont } from "@/lib/fit";
 
 /**
  * Interior page hero: photo, small label, big headline, intro text.
- * The LAST headline line is set in italic metallic gold automatically.
+ * The LAST headline line is set in italic metallic gold automatically, and
+ * the size shrinks so each line stays on ONE line (see src/lib/fit.ts).
  */
 export function PageHero({
   label,
@@ -33,7 +35,10 @@ export function PageHero({
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-carbon to-transparent" />
       <div className="container-site relative">
         <SectionLabel tone="accent">{label}</SectionLabel>
-        <h1 className="display mt-7 text-[clamp(36px,10vw,150px)] leading-[0.86]">
+        <h1
+          className="display mt-7 leading-[0.9] [overflow-wrap:normal]"
+          style={{ fontSize: fitFont(lines, 150) }}
+        >
           <MaskLines
             lines={lines.map((line, i) =>
               i === lines.length - 1 && lines.length > 1 ? (

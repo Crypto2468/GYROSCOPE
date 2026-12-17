@@ -8,7 +8,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <header className="flex flex-col gap-4 border-b border-graphite px-5 py-7 sm:flex-row sm:items-end sm:justify-between lg:px-10">
       <div>
-        <h1 className="display text-[44px] leading-none">{title}</h1>
+        <h1 className="display text-[32px] leading-none sm:text-[44px]">{title}</h1>
         {description && <p className="mt-3 text-[14px] text-steel">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

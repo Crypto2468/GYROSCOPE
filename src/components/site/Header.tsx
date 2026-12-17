@@ -192,12 +192,14 @@ export function Header() {
               transition={{ duration: 0.25 }}
               onMouseEnter={openMega}
               onMouseLeave={closeMega}
-              className="absolute inset-x-0 top-full hidden border-b border-graphite bg-carbon xl:block"
+              className="absolute inset-x-0 top-full hidden border-b border-gold/15 bg-carbon/95 backdrop-blur-md xl:block"
             >
               <div className="container-site grid grid-cols-12 gap-8 py-10">
                 <div className="col-span-7">
-                  <p className="label-mono mb-6 text-steel">
-                    [02] — Programmes
+                  <p className="label-mono mb-6 flex items-center text-steel">
+                    <span className="text-gold">02</span>
+                    <span aria-hidden className="mx-3 inline-block h-px w-8 bg-gold/60" />
+                    Programmes
                   </p>
                   <ul className="grid grid-cols-2 gap-x-8">
                     {programmes.map((p, i) => (
@@ -210,7 +212,7 @@ export function Header() {
                             setPreview(p.slug);
                           }}
                           onBlur={closeMega}
-                          className="group flex items-baseline gap-4 border-b border-graphite py-4"
+                          className="group flex items-center gap-4 border-b border-graphite py-5"
                         >
                           <span
                             className={cn(
@@ -220,7 +222,12 @@ export function Header() {
                           >
                             0{i + 1}
                           </span>
-                          <span className="font-display text-[26px] font-semibold uppercase leading-none text-ash transition-colors group-hover:text-white">
+                          <span
+                            className={cn(
+                              "whitespace-nowrap font-display text-[clamp(17px,1.5vw,22px)] font-semibold uppercase leading-none tracking-[0.03em] transition-colors group-hover:text-white",
+                              preview === p.slug ? "text-white" : "text-ash",
+                            )}
+                          >
                             {p.name}
                           </span>
                         </Link>
