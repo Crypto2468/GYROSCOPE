@@ -55,17 +55,21 @@ export default function HomePage() {
         <div className="kenburns absolute inset-0">
           <Photo src={images.hero} alt={images.heroAlt} fill priority sizes="100vw" className="object-[70%_center]" />
         </div>
-        {/* Cinematic shading: dark on the left for the text, a vignette at the
-            edges and a fade into the next section at the bottom. */}
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,9,8,0.95)_0%,rgba(10,9,8,0.7)_45%,rgba(10,9,8,0.2)_100%)]" />
+        {/* Cinematic shading: on phones and tablets a top-to-bottom fade behind the centred
+            text; on larger screens dark on the left for the text. Plus a
+            vignette and a fade into the next section at the bottom. */}
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,9,8,0.55)_0%,rgba(10,9,8,0.82)_50%,rgba(10,9,8,0.95)_100%)] lg:bg-[linear-gradient(90deg,rgba(10,9,8,0.95)_0%,rgba(10,9,8,0.7)_45%,rgba(10,9,8,0.2)_100%)]" />
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_90%_at_70%_40%,transparent_40%,rgba(10,9,8,0.75)_100%)]" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-carbon to-transparent" />
-        {/* Slowly turning gyroscope: top-right on phones, right side on desktop,
-            always fully on screen. */}
-        <Gimbal className="pointer-events-none absolute right-[6vw] top-[88px] w-[42vw] max-w-[260px] opacity-80 md:right-[5vw] md:top-1/2 md:w-[38vw] md:max-w-[560px] md:-translate-y-1/2 md:opacity-80" />
-        <div className="container-site relative pt-[calc(96px+min(42vw,260px))] md:pt-40">
-          <SectionLabel tone="accent">Performance &amp; transformation coaching</SectionLabel>
-          <h1 className="display mt-7 text-[clamp(46px,12vw,184px)] leading-[0.9]">
+        {/* Slowly turning gyroscope: a centred emblem above the text on phones and tablets,
+            on the right on larger screens. Always fully on screen. */}
+        <Gimbal className="pointer-events-none absolute left-1/2 top-[92px] w-[min(44vw,320px)] -translate-x-1/2 lg:left-auto lg:right-[4vw] lg:top-1/2 lg:w-[30vw] xl:w-[38vw] lg:max-w-[560px] lg:translate-x-0 lg:-translate-y-1/2 lg:opacity-80" />
+        <div className="container-site relative pt-[calc(104px+min(44vw,320px))] text-center lg:pt-40 lg:text-left">
+          <SectionLabel tone="accent" className="justify-center lg:justify-start">
+            <span className="lg:hidden">Performance coaching</span>
+            <span className="hidden lg:inline">Performance &amp; transformation coaching</span>
+          </SectionLabel>
+          <h1 className="display mt-5 text-[clamp(48px,13vw,184px)] leading-[0.92] lg:mt-7">
             <MaskLines
               lines={[
                 "Stay",
@@ -75,15 +79,15 @@ export default function HomePage() {
               ]}
             />
           </h1>
-          <span aria-hidden className="hairline-gold mt-9 block w-[min(70%,420px)]" />
-          <p className="mt-8 max-w-[520px] text-[17px] font-light leading-relaxed text-ash sm:text-[19px]">
+          <span aria-hidden className="hairline-gold mx-auto mt-6 block w-[min(60%,420px)] lg:mx-0 lg:mt-9" />
+          <p className="mx-auto mt-5 max-w-[340px] text-[15px] font-light leading-relaxed text-ash sm:max-w-[520px] sm:text-[18px] lg:mx-0 lg:mt-8 lg:text-[19px]">
             Structured training, one-to-one coaching and measured progress for people who are done starting over.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3.5">
-            <ButtonLink href="/get-started" size="lg" arrow>
+          <div className="mx-auto mt-7 flex max-w-[330px] flex-col gap-2.5 sm:max-w-none sm:flex-row sm:justify-center lg:mx-0 lg:mt-10 lg:justify-start lg:gap-3.5">
+            <ButtonLink href="/get-started" size="lg" arrow className="w-full py-4! sm:w-auto sm:py-5!">
               Get started
             </ButtonLink>
-            <ButtonLink href="/programmes" variant="ghost" size="lg">
+            <ButtonLink href="/programmes" variant="ghost" size="lg" className="w-full py-4! sm:w-auto sm:py-5!">
               Explore programmes
             </ButtonLink>
           </div>
@@ -98,7 +102,7 @@ export default function HomePage() {
         <div className="container-site relative mt-20 sm:mt-24">
           <ol className="grid grid-cols-2 border-t border-white/20 md:grid-cols-4">
             {phases.map((p) => (
-              <li key={p.n} className="flex flex-wrap gap-x-3 gap-y-1 py-5 font-mono text-[12px] uppercase tracking-[0.14em]">
+              <li key={p.n} className="flex flex-wrap justify-center gap-x-3 gap-y-1 py-5 font-mono text-[12px] uppercase tracking-[0.14em] lg:justify-start">
                 <span className="text-gold">{p.n}</span>
                 <span>{p.name}</span>
                 <span className="hidden text-steel xl:inline">— {p.text}</span>
