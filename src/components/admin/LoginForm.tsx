@@ -36,7 +36,7 @@ export function LoginForm({ next }: { next: string }) {
     router.refresh();
   }
 
-  const field = "mt-2 w-full border border-graphite bg-charcoal px-4 py-3.5 text-[16px] text-white outline-none focus:border-volt";
+  const field = "mt-2 w-full border border-graphite bg-charcoal px-4 py-3.5 text-[16px] text-white outline-none focus:border-gold";
   return (
     <form onSubmit={onSubmit} className="mt-10 space-y-6" noValidate>
       <div>

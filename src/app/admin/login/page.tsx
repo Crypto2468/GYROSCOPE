@@ -20,7 +20,7 @@ export default async function LoginPage(props: PageProps<"/admin/login">) {
     <main className="grid grid-cols-1 min-h-dvh place-items-center px-5 py-16">
       <div className="w-full max-w-[420px]">
         <Wordmark className="text-[22px]" />
-        <h1 className="display mt-12 text-[56px] leading-none">Admin sign in</h1>
+        <h1 className="display mt-12 text-[38px] leading-none sm:text-[46px]">Admin sign in</h1>
         <p className="mt-4 text-[15px] text-ash">For GYROSCOPE staff only. Accounts are created by the site owner.</p>
         <LoginForm next={next} />
       </div>

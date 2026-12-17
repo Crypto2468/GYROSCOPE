@@ -40,7 +40,7 @@ export function TestimonialSlider({ items }: { items: T[] }) {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.45 }}
           >
-            <blockquote className="display max-w-[1200px] text-[clamp(32px,4.6vw,68px)] font-extrabold leading-[1.04]">
+            <blockquote className="display max-w-[1200px] text-[clamp(26px,4.6vw,68px)] font-medium normal-case! italic leading-[1.04]">
               “{t.quote}”
             </blockquote>
             <figcaption className="mt-10 font-mono text-[13px] uppercase tracking-[0.14em]">
@@ -54,12 +54,12 @@ export function TestimonialSlider({ items }: { items: T[] }) {
           {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </span>
         <div className="h-0.5 w-40 bg-graphite sm:w-52">
-          <div className="h-0.5 bg-volt transition-[width] duration-500" style={{ width: `${((i + 1) / items.length) * 100}%` }} />
+          <div className="h-0.5 bg-gold transition-[width] duration-500" style={{ width: `${((i + 1) / items.length) * 100}%` }} />
         </div>
-        <button type="button" onClick={() => go(-1)} aria-label="Previous testimonial" className="flex h-12 w-12 items-center justify-center border border-graphite text-[18px] transition-colors hover:border-white">
+        <button type="button" onClick={() => go(-1)} aria-label="Previous testimonial" className="flex h-12 w-12 items-center justify-center border border-graphite text-[16px] sm:text-[18px] transition-colors hover:border-white">
           ←
         </button>
-        <button type="button" onClick={() => go(1)} aria-label="Next testimonial" className="flex h-12 w-12 items-center justify-center border border-white text-[18px] transition-colors hover:bg-white hover:text-carbon">
+        <button type="button" onClick={() => go(1)} aria-label="Next testimonial" className="flex h-12 w-12 items-center justify-center border border-white text-[16px] sm:text-[18px] transition-colors hover:bg-white hover:text-carbon">
           →
         </button>
       </div>

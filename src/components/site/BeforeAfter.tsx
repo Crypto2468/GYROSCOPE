@@ -32,7 +32,7 @@ export function BeforeAfter({
   return (
     <div
       ref={box}
-      className="relative aspect-[4/5] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden bg-charcoal outline-offset-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-volt sm:aspect-[6/5]"
+      className="relative aspect-[4/5] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden bg-charcoal outline-offset-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold sm:aspect-[6/5]"
       onPointerDown={(e) => { dragging.current = true; e.currentTarget.setPointerCapture(e.pointerId); moveTo(e.clientX); }}
       onPointerMove={(e) => { if (dragging.current) moveTo(e.clientX); }}
       onPointerUp={() => { dragging.current = false; }}
@@ -43,9 +43,9 @@ export function BeforeAfter({
         <Image src={before} alt={`${alt}: before`} fill sizes={sizes} draggable={false} className="object-cover grayscale brightness-[0.85]" />
       </div>
       <span className="absolute left-4 top-4 bg-carbon px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em]">{beforeLabel}</span>
-      <span className="absolute right-4 top-4 bg-volt px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-carbon">{afterLabel}</span>
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 z-[1] w-0.5 -translate-x-1/2 bg-volt" style={{ left: `${pos}%` }}>
-        <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-volt text-[16px] font-semibold text-carbon">
+      <span className="absolute right-4 top-4 bg-gold px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-carbon">{afterLabel}</span>
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 z-[1] w-0.5 -translate-x-1/2 bg-gold" style={{ left: `${pos}%` }}>
+        <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-[16px] font-semibold text-carbon">
           ↔
         </span>
       </div>

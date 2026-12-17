@@ -37,7 +37,7 @@ export function MediaGrid({ items }: { items: Item[] }) {
 
   return (
     <>
-      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-graphite bg-carbon px-6 py-10 text-center text-[14px] text-ash hover:border-volt hover:text-volt"
+      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-graphite bg-carbon px-6 py-10 text-center text-[14px] text-ash hover:border-gold hover:text-gold"
         onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); onFiles(e.dataTransfer.files); }}>
         <Upload size={20} />
         {busy ? "Uploading…" : "Drop images here or click to upload (JPG, PNG, WebP, GIF · max 5 MB)"}
@@ -63,7 +63,7 @@ export function MediaGrid({ items }: { items: Item[] }) {
                   {m.width && m.height ? `${m.width}×${m.height} · ` : ""}{m.sizeBytes ? `${Math.round(m.sizeBytes / 1024)} KB` : "Stock"}{m.uses ? ` · cover ×${m.uses}` : ""}
                 </p>
                 <div className="flex items-center justify-between text-[12px]">
-                  <button type="button" className="inline-flex items-center gap-1 text-ash hover:text-volt" onClick={() => { navigator.clipboard?.writeText(new URL(m.url, location.origin).href); toast("Image URL copied."); }}>
+                  <button type="button" className="inline-flex items-center gap-1 text-ash hover:text-gold" onClick={() => { navigator.clipboard?.writeText(new URL(m.url, location.origin).href); toast("Image URL copied."); }}>
                     <Copy size={13} /> URL
                   </button>
                   <ConfirmButton danger confirmLabel="Delete" className="text-danger-soft" onConfirm={async () => {

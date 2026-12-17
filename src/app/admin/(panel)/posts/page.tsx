@@ -72,14 +72,14 @@ export default async function PostsPage(props: PageProps<"/admin/posts">) {
             </thead>
             <tbody className="divide-y divide-graphite">
               {posts.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-12 text-center text-steel">No articles match. <Link href="/admin/posts/new" className="text-volt">Write one</Link>.</td></tr>
+                <tr><td colSpan={6} className="px-4 py-12 text-center text-steel">No articles match. <Link href="/admin/posts/new" className="text-gold">Write one</Link>.</td></tr>
               )}
               {posts.map((p) => {
                 const st = displayStatus(p);
                 return (
                   <tr key={p.id} data-testid="post-row" data-slug={p.slug} className="hover:bg-carbon/60">
                     <td className="max-w-[360px] px-4 py-3">
-                      <Link href={`/admin/posts/${p.id}`} className="block truncate font-medium hover:text-volt">{p.title}</Link>
+                      <Link href={`/admin/posts/${p.id}`} className="block truncate font-medium hover:text-gold">{p.title}</Link>
                       <span className="block truncate text-[12px] text-steel">/journal/{p.slug} · {p.authorName}</span>
                     </td>
                     <td className="px-4 py-3"><StatusPill status={st} /></td>

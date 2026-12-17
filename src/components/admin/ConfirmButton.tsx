@@ -33,7 +33,7 @@ export function ConfirmButton({
         data-testid={testid ? `${testid}-confirm` : undefined}
         disabled={pending}
         onClick={() => start(async () => { await onConfirm(); setAsking(false); })}
-        className={cn("px-2.5 py-1.5 text-[12px] font-medium", danger ? "bg-danger text-carbon" : "bg-volt text-carbon")}
+        className={cn("px-2.5 py-1.5 text-[12px] font-medium", danger ? "bg-danger text-carbon" : "bg-gold text-carbon")}
       >
         {pending ? "Working…" : confirmLabel}
       </button>

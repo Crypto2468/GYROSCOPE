@@ -12,7 +12,7 @@ Premium personal training and coaching website with a built-in Journal CMS.
 | Layer | Choice |
 |---|---|
 | Framework | Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript |
-| Styling | Tailwind CSS v4, `motion` for animation, Big Shoulders / Inter / IBM Plex Mono |
+| Styling | Tailwind CSS v4, `motion` for animation, Bodoni Moda (headings) / Jost (body), black and gold palette |
 | Database | PostgreSQL via Prisma 7 (`@prisma/adapter-pg`) |
 | Auth | Better Auth (email + password, database sessions, httpOnly cookies, sign-up disabled, rate-limited sign-in) |
 | Editor | TipTap 3; HTML rendered on the server and sanitised with an allow-list |

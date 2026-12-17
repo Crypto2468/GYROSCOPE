@@ -12,13 +12,13 @@ export const contentType = "image/png";
 export default function OgImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0B0B0C", color: "#fff", padding: 72 }}>
-        <div style={{ display: "flex", fontSize: 28, letterSpacing: 8, color: "#D4FF3A" }}>[ PERSONAL TRAINING · COACHING ]</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0A0908", color: "#fff", padding: 72 }}>
+        <div style={{ display: "flex", fontSize: 28, letterSpacing: 8, color: "#C8A45C" }}>PERSONAL TRAINING · COACHING</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 150, fontWeight: 900, letterSpacing: 12, lineHeight: 1 }}>GYROSCOPE</div>
-          <div style={{ fontSize: 44, color: "#C9CBCF", marginTop: 24 }}>Stay on axis.</div>
+          <div style={{ fontSize: 44, color: "#CFC8BA", marginTop: 24 }}>Stay on axis.</div>
         </div>
-        <div style={{ display: "flex", height: 8, width: 220, background: "#D4FF3A" }} />
+        <div style={{ display: "flex", height: 8, width: 220, background: "#C8A45C" }} />
       </div>
     ),
     size,

@@ -35,12 +35,12 @@ export function ProgrammeIndex({
                   on && "bg-charcoal",
                 )}
               >
-                <span className={cn("font-mono text-[13px] transition-colors", on ? "text-volt" : "text-slate")}>
+                <span className={cn("font-mono text-[13px] transition-colors", on ? "text-gold" : "text-slate")}>
                   0{i + 1}
                 </span>
                 <span
                   className={cn(
-                    "font-display text-[clamp(22px,3.2vw,46px)] min-[380px]:text-[clamp(28px,3.2vw,46px)] font-extrabold uppercase leading-none transition-colors",
+                    "font-display text-[16px] font-semibold uppercase min-[360px]:text-[19px] min-[380px]:text-[22px] sm:text-[clamp(28px,3.2vw,46px)] leading-none transition-colors",
                     on ? "text-white" : "text-ash",
                   )}
                 >
@@ -49,7 +49,7 @@ export function ProgrammeIndex({
                 <span className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-steel sm:block">{p.meta}</span>
                 <span
                   aria-hidden
-                  className={cn("text-[22px] transition-all duration-300 group-hover:translate-x-1.5", on ? "text-volt" : "text-slate")}
+                  className={cn("text-[22px] transition-all duration-300 group-hover:translate-x-1.5", on ? "text-gold" : "text-slate")}
                 >
                   →
                 </span>

@@ -40,8 +40,8 @@ export function JournalCard({
       </p>
       <h3
         className={cn(
-          "font-display font-extrabold uppercase leading-[1.02]",
-          lg ? "text-[clamp(32px,3.4vw,52px)] lg:col-span-5" : "text-[28px]",
+          "font-display font-semibold uppercase leading-[1.02]",
+          lg ? "text-[clamp(26px,3.4vw,52px)] lg:col-span-5" : "text-[22px] sm:text-[28px]",
           dark ? "text-white" : "text-carbon",
         )}
       >
@@ -49,18 +49,18 @@ export function JournalCard({
           {post.title}
         </Link>
       </h3>
-      <p className={cn("text-[15px] leading-relaxed", dark ? "text-ash" : "text-iron", lg && "text-[17px] lg:col-span-5")}>{post.excerpt}</p>
+      <p className={cn("text-[15px] leading-relaxed", dark ? "text-ash" : "text-iron", lg && "text-[16px] sm:text-[17px] lg:col-span-5")}>{post.excerpt}</p>
       <div
         className={cn(
           "mt-auto border-t pt-3.5 font-mono text-[11px] uppercase tracking-[0.12em]",
           lg && "lg:col-span-5 lg:mt-4 lg:self-start",
-          dark ? "border-graphite text-steel" : "border-[#d9d9d5] text-slate",
+          dark ? "border-graphite text-steel" : "border-[#ddd5c4] text-slate",
         )}
       >
         <p className="truncate">By {post.authorName}</p>
         <div className="mt-1.5 flex items-center justify-between gap-3">
           <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
-          <span className={cn("shrink-0 transition-colors", dark ? "text-white group-hover:text-volt" : "text-carbon")}>
+          <span className={cn("shrink-0 transition-colors", dark ? "text-white group-hover:text-gold" : "text-carbon")}>
             Read more <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </span>
         </div>

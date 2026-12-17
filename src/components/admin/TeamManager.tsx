@@ -92,7 +92,7 @@ export function TeamManager({ members, meId, isOwner }: { members: Member[]; meI
               </select>
             </div>
             {errors.form && <p className="text-[13px] text-danger-soft">{errors.form}</p>}
-            <button disabled={pending} className="bg-volt px-4 py-2.5 text-[14px] font-medium text-carbon">Add admin</button>
+            <button disabled={pending} className="bg-gold px-4 py-2.5 text-[14px] font-medium text-carbon">Add admin</button>
           </form>
         ) : (
           <p className="border border-graphite p-5 text-[14px] text-steel">Only owners can add or remove admins.</p>

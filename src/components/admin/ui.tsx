@@ -31,10 +31,10 @@ export function Panel({ title, children, className, action }: { title?: string; 
 }
 
 const tones = {
-  Published: "border-volt/40 text-volt",
+  Published: "border-gold/40 text-gold",
   Draft: "border-steel/50 text-ash",
   Scheduled: "border-[#7cc7ff]/50 text-[#9dd5ff]",
-  NEW: "border-volt/40 text-volt",
+  NEW: "border-gold/40 text-gold",
   CONTACTED: "border-[#7cc7ff]/50 text-[#9dd5ff]",
   CLOSED: "border-steel/50 text-steel",
 } as const;
@@ -45,7 +45,7 @@ export function StatusPill({ status }: { status: keyof typeof tones }) {
 }
 
 export const inputCls =
-  "w-full border border-graphite bg-charcoal px-3.5 py-2.5 text-[16px] text-white placeholder:text-steel outline-none focus:border-volt aria-[invalid=true]:border-danger";
+  "w-full border border-graphite bg-charcoal px-3.5 py-2.5 text-[16px] text-white placeholder:text-steel outline-none focus:border-gold aria-[invalid=true]:border-danger";
 export const labelCls = "mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-steel";
 
 export function FieldError({ id, msg }: { id: string; msg?: string }) {

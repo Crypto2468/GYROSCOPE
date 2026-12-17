@@ -38,7 +38,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        label="[ About GYROSCOPE ]"
+        label="About GYROSCOPE"
         lines={["Built to", "hold course."]}
         intro="GYROSCOPE exists for people who are tired of starting over. We give training structure, measurement and accountability, so progress keeps coming."
         image={images.aboutHero}
@@ -50,11 +50,11 @@ export default function AboutPage() {
         <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="01" tone="dark">Our story</SectionLabel>
-            <h2 id="story" className="display mt-6 text-[clamp(44px,5.4vw,84px)]">
+            <h2 id="story" className="display mt-6 text-[clamp(26px,5.4vw,84px)]">
               A gyroscope keeps its balance under load.
             </h2>
           </div>
-          <div className="space-y-6 text-[18px] leading-relaxed text-iron lg:col-span-6 lg:col-start-7 lg:pt-14">
+          <div className="space-y-6 text-[16px] sm:text-[18px] leading-relaxed text-iron lg:col-span-6 lg:col-start-7 lg:pt-14">
             <p>
               GYROSCOPE started with a simple observation: most people don’t fail because they lack motivation. They fail because
               motivation is all they have. When work gets busy or life gets loud, the plan disappears.
@@ -71,7 +71,7 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="container-site pb-[clamp(88px,10vw,160px)]">
-          <div className="relative aspect-[21/9] overflow-hidden bg-[#d9d9d5]">
+          <div className="relative aspect-[21/9] overflow-hidden bg-[#ddd5c4]">
             <ScaleIn className="absolute inset-0">
               <Photo src={images.aboutStory} alt="Three people training with barbells in the studio" fill sizes="100vw" />
             </ScaleIn>
@@ -88,9 +88,9 @@ export default function AboutPage() {
             { label: "Vision", title: "Strong for life.", text: "A community of people who are stronger, healthier and more confident at fifty than they were at thirty, and who know exactly how they got there." },
           ].map((b) => (
             <Reveal key={b.label} className="bg-carbon p-8 sm:p-12 lg:p-16">
-              <p className="label-mono text-volt">{b.label}</p>
-              <h3 className="display mt-6 text-[clamp(40px,4.4vw,68px)]">{b.title}</h3>
-              <p className="mt-6 max-w-md text-[18px] leading-relaxed text-ash">{b.text}</p>
+              <p className="label-mono text-gold">{b.label}</p>
+              <h3 className="display mt-6 text-[clamp(26px,4.4vw,68px)]">{b.title}</h3>
+              <p className="mt-6 max-w-md text-[16px] sm:text-[18px] leading-relaxed text-ash">{b.text}</p>
             </Reveal>
           ))}
         </div>
@@ -104,7 +104,7 @@ export default function AboutPage() {
             <span id="philosophy">Fitness philosophy</span>
           </SectionLabel>
           <Reveal>
-            <p className="display mt-10 max-w-[1200px] text-[clamp(36px,4.8vw,72px)] font-extrabold leading-[1.04]">
+            <p className="display mt-10 max-w-[1200px] text-[clamp(26px,4.8vw,72px)] font-medium normal-case! italic leading-[1.04]">
               Train for strength. Eat for the life you actually live. Measure everything that matters. Repeat for years.
             </p>
           </Reveal>
@@ -118,13 +118,13 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <SectionLabel index="03">Training methodology</SectionLabel>
-              <h2 id="method" className="display mt-6 text-[clamp(48px,6vw,96px)]">
+              <h2 id="method" className="display mt-6 text-[clamp(29px,6vw,96px)]">
                 Four phases.
                 <br />
                 No guesswork.
               </h2>
             </div>
-            <p className="text-[18px] leading-relaxed text-ash lg:col-span-5 lg:col-start-8 lg:pt-12">
+            <p className="text-[16px] sm:text-[18px] leading-relaxed text-ash lg:col-span-5 lg:col-start-8 lg:pt-12">
               Every GYROSCOPE programme, from a 12-week strength block to ongoing personal training, moves through the same four
               phases. You always know what you’re doing, why, and what comes next.
             </p>
@@ -132,9 +132,9 @@ export default function AboutPage() {
           <ol className="mt-20 grid grid-cols-1 gap-px bg-graphite sm:grid-cols-2 lg:grid-cols-4">
             {method.map((m, i) => (
               <Reveal as="li" key={m.n} delay={i * 0.08} className="relative bg-carbon p-8 pt-10">
-                <span className="absolute left-0 top-0 h-0.5 w-12 bg-volt" aria-hidden />
-                <p className="font-mono text-[13px] text-volt">{m.n}</p>
-                <h3 className="display mt-4 text-[44px]">{m.name}</h3>
+                <span className="absolute left-0 top-0 h-0.5 w-12 bg-gold" aria-hidden />
+                <p className="font-mono text-[13px] text-gold">{m.n}</p>
+                <h3 className="display mt-4 text-[30px] sm:text-[44px]">{m.name}</h3>
                 <p className="mt-4 text-[16px] leading-relaxed text-ash">{m.text}</p>
               </Reveal>
             ))}
@@ -147,15 +147,15 @@ export default function AboutPage() {
       <section className="on-light bg-white text-carbon" aria-labelledby="values">
         <div className="container-site section-y">
           <SectionLabel index="04" tone="dark">Brand values</SectionLabel>
-          <h2 id="values" className="display mt-6 text-[clamp(48px,6vw,96px)]">
+          <h2 id="values" className="display mt-6 text-[clamp(29px,6vw,96px)]">
             What we stand on.
           </h2>
           <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {values.map((v, i) => (
               <Reveal key={v.title} delay={(i % 3) * 0.08} className="border-t-2 border-carbon pt-6">
                 <p className="font-mono text-[12px] text-slate">0{i + 1}</p>
-                <h3 className="mt-3 font-display text-[34px] font-extrabold uppercase leading-none">{v.title}</h3>
-                <p className="mt-4 text-[17px] leading-relaxed text-iron">{v.text}</p>
+                <h3 className="mt-3 font-display text-[26px] sm:text-[34px] font-semibold uppercase leading-none">{v.title}</h3>
+                <p className="mt-4 text-[16px] sm:text-[17px] leading-relaxed text-iron">{v.text}</p>
               </Reveal>
             ))}
           </div>
@@ -171,17 +171,17 @@ export default function AboutPage() {
           </div>
           <div>
             <SectionLabel index="05">Our coaches</SectionLabel>
-            <h2 id="coaches" className="display mt-6 text-[clamp(44px,5vw,80px)]">
+            <h2 id="coaches" className="display mt-6 text-[clamp(26px,5vw,80px)]">
               Coaching is a craft.
             </h2>
-            <p className="mt-6 max-w-lg text-[18px] leading-relaxed text-ash">
+            <p className="mt-6 max-w-lg text-[16px] sm:text-[18px] leading-relaxed text-ash">
               Every GYROSCOPE coach holds recognised qualifications in personal training and nutrition, completes ongoing education
               every year, and is reviewed on one thing above all: the progress of the people they coach.
             </p>
             <ul className="mt-8 space-y-3 font-mono text-[13px] uppercase tracking-[0.12em]">
               {["Level 3+ personal training qualification", "Nutrition coaching certification", "Ongoing education every quarter", "First aid and CPR certified"].map((x) => (
                 <li key={x} className="flex gap-3">
-                  <span className="text-volt">—</span>
+                  <span className="text-gold">—</span>
                   {x}
                 </li>
               ))}

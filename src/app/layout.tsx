@@ -5,22 +5,19 @@
  * EDIT HERE: default site title/description (metadata), fonts.
  */
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, IBM_Plex_Mono, Inter } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import "./globals.css";
 
-const display = Big_Shoulders({
+// Headings: Bodoni Moda, a high-contrast serif (classic luxury look).
+const display = Bodoni_Moda({
   subsets: ["latin"],
   axes: ["opsz"],
+  style: ["normal", "italic"],
   variable: "--font-display-face",
   display: "swap",
 });
-const body = Inter({ subsets: ["latin"], variable: "--font-body-face", display: "swap" });
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono-face",
-  display: "swap",
-});
+// Body text, labels and buttons: Jost, a clean geometric sans.
+const body = Jost({ subsets: ["latin"], variable: "--font-body-face", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -45,13 +42,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#0a0908",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );

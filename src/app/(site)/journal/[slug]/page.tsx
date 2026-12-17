@@ -84,18 +84,18 @@ export default async function ArticlePage(props: PageProps<"/journal/[slug]">) {
               {post.category && (
                 <>
                   {" / "}
-                  <Link href={`/journal/category/${post.category.slug}`} className="text-volt hover:text-white">
+                  <Link href={`/journal/category/${post.category.slug}`} className="text-gold hover:text-white">
                     {post.category.name}
                   </Link>
                 </>
               )}
             </nav>
-            <h1 className="display mt-8 max-w-[1100px] text-[clamp(44px,6.6vw,104px)] leading-[0.9]">{post.title}</h1>
-            <p className="mt-8 max-w-[700px] text-[19px] leading-relaxed text-ash">{post.excerpt}</p>
+            <h1 className="display mt-8 max-w-[1100px] text-[clamp(26px,6.6vw,104px)] leading-[0.9]">{post.title}</h1>
+            <p className="mt-8 max-w-[700px] text-[17px] sm:text-[19px] leading-relaxed text-ash">{post.excerpt}</p>
             <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-3 border-t border-graphite pt-6 font-mono text-[12px] uppercase tracking-[0.14em]">
               <div><dt className="sr-only">Author</dt><dd>By {post.authorName}</dd></div>
               <div><dt className="sr-only">Published</dt><dd><time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt, "long")}</time></dd></div>
-              <div><dt className="sr-only">Reading time</dt><dd className="text-volt">{post.readingMinutes} min read</dd></div>
+              <div><dt className="sr-only">Reading time</dt><dd className="text-gold">{post.readingMinutes} min read</dd></div>
             </dl>
           </div>
         </header>
@@ -143,7 +143,7 @@ export default async function ArticlePage(props: PageProps<"/journal/[slug]">) {
         <section className="on-light border-t border-fog bg-bone text-carbon" aria-labelledby="related">
           <div className="container-site section-y">
             <SectionLabel tone="dark">Keep reading</SectionLabel>
-            <h2 id="related" className="display mt-5 text-[clamp(40px,4.4vw,68px)] text-carbon">Related articles</h2>
+            <h2 id="related" className="display mt-5 text-[clamp(26px,4.4vw,68px)] text-carbon">Related articles</h2>
             <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => <JournalCard key={p.id} post={p} />)}
             </div>

@@ -71,7 +71,7 @@ Each page's text is written in its page file. Each file starts with a comment de
 - Field rules and error wording (e.g. "Enter a valid email address"): `src/lib/validation.ts`
 
 ### Colours and fonts
-**`src/app/globals.css`**: the colours at the top (e.g. `--color-volt: #d4ff3a;` is the lime accent) change across the whole site. Fonts are loaded in `src/app/layout.tsx`.
+**`src/app/globals.css`**: the colours at the top (e.g. `--color-gold: #c8a45c;` is the gold accent) change across the whole site. Fonts are loaded in `src/app/layout.tsx`.
 
 ### Search engine and sharing text
 - Default site title and description: `src/app/layout.tsx` (`metadata`)

@@ -49,7 +49,7 @@ export function StoryGrid({ stories }: { stories: Story[] }) {
               {[s.before, s.after].map((src, i) => (
                 <div key={i} className="relative aspect-[3/4] overflow-hidden bg-charcoal">
                   <Image src={src} alt={`${s.name}, ${i ? "after" : "before"} (stock image)`} fill sizes="(min-width:1024px) 16vw, 50vw" className="object-cover grayscale transition-transform duration-700 group-hover:scale-105" />
-                  <span className={cn("absolute left-2 top-2 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em]", i ? "bg-volt text-carbon" : "bg-carbon")}>
+                  <span className={cn("absolute left-2 top-2 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em]", i ? "bg-gold text-carbon" : "bg-carbon")}>
                     {i ? `Week ${s.weeks}` : "Week 00"}
                   </span>
                 </div>
@@ -58,13 +58,13 @@ export function StoryGrid({ stories }: { stories: Story[] }) {
             <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-steel">
               {s.programme} · Age {s.age} · Sample
             </p>
-            <h3 className="mt-2 font-display text-[36px] font-black uppercase leading-none">
+            <h3 className="mt-2 font-display text-[26px] sm:text-[36px] font-semibold uppercase leading-none">
               <Link href={`/transformations/${s.slug}`} className="after:absolute after:inset-0">
                 {s.name}
               </Link>
             </h3>
             <p className="mt-3 text-[16px] leading-relaxed text-ash">{s.summary}</p>
-            <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.14em] text-volt">
+            <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.14em] text-gold">
               {s.results[0].label}: {s.results[0].from} → {s.results[0].to}
             </p>
           </li>
@@ -98,7 +98,7 @@ function FilterGroup<K extends string>({
           onClick={() => onChange(o.key)}
           className={cn(
             "border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors",
-            value === o.key ? "border-volt bg-volt text-carbon" : "border-graphite text-ash hover:border-white",
+            value === o.key ? "border-gold bg-gold text-carbon" : "border-graphite text-ash hover:border-white",
           )}
         >
           {o.label}

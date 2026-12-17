@@ -16,7 +16,7 @@ export function Footer() {
       <div className="container-site pb-10 pt-24">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="display text-[32px] leading-[1.05]">Training notes, once a fortnight.</p>
+            <p className="display text-[24px] sm:text-[32px] leading-[1.05]">Training notes, once a fortnight.</p>
             <p className="mt-3 text-[15px] text-steel">Evidence-based advice from our coaches. No spam, unsubscribe any time.</p>
             <NewsletterForm className="mt-6" />
           </div>
@@ -60,7 +60,7 @@ export function Footer() {
 
         <p
           aria-hidden
-          className="display mt-24 select-none whitespace-nowrap overflow-hidden text-[min(15.4vw,236px)] leading-[0.8] tracking-[0.04em] text-[#222428]"
+          className="display mt-24 select-none whitespace-nowrap overflow-hidden text-[min(15.4vw,236px)] leading-[0.8] tracking-[0.04em] text-[#1d1a15]"
         >
           GYROSCOPE
         </p>

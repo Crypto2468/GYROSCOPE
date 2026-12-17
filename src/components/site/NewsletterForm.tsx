@@ -12,7 +12,7 @@ export function NewsletterForm({ className }: { className?: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(subscribe, { status: "idle" });
   return (
     <form action={action} className={cn("w-full", className)} noValidate>
-      <div className="flex border-b border-steel focus-within:border-volt">
+      <div className="flex border-b border-steel focus-within:border-gold">
         <label htmlFor="newsletter-email" className="sr-only">
           Email address
         </label>
@@ -30,7 +30,7 @@ export function NewsletterForm({ className }: { className?: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="label-mono py-4 pl-4 text-[12px] text-volt transition-colors hover:text-white disabled:opacity-50"
+          className="label-mono py-4 pl-4 text-[12px] text-gold transition-colors hover:text-white disabled:opacity-50"
         >
           {pending ? "Sending…" : "Subscribe →"}
         </button>

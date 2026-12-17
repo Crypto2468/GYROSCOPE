@@ -21,7 +21,7 @@ export function PostRowActions({ id, slug, state, featured }: { id: string; slug
     else toast(r.errors?.form ?? "Something went wrong.", "error");
     router.refresh();
   };
-  const link = "px-2 py-1 text-[13px] text-ash hover:text-volt";
+  const link = "px-2 py-1 text-[13px] text-ash hover:text-gold";
   return (
     <div className="flex flex-wrap items-center justify-end gap-1">
       <button
@@ -30,7 +30,7 @@ export function PostRowActions({ id, slug, state, featured }: { id: string; slug
         aria-label={featured ? "Remove featured" : "Make featured"}
         aria-pressed={featured}
         onClick={() => run(() => setFeatured(id, !featured))}
-        className={cn("p-1.5", featured ? "text-volt" : "text-steel hover:text-white")}
+        className={cn("p-1.5", featured ? "text-gold" : "text-steel hover:text-white")}
       >
         <Star size={15} fill={featured ? "currentColor" : "none"} />
       </button>

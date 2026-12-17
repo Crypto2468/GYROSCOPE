@@ -8,8 +8,8 @@ export function LegalPage({ label, title, updated, children }: { label: string; 
     <>
       <section className="bg-carbon pb-14 pt-36 sm:pt-44">
         <div className="container-site">
-          <SectionLabel tone="accent">[ {label} ]</SectionLabel>
-          <h1 className="display mt-7 text-[clamp(52px,7vw,110px)] leading-[0.9]">{title}</h1>
+          <SectionLabel tone="accent">{label}</SectionLabel>
+          <h1 className="display mt-7 text-[clamp(31px,7vw,110px)] leading-[0.9]">{title}</h1>
           <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.14em] text-steel">Last updated {updated}</p>
         </div>
       </section>

@@ -28,17 +28,17 @@ export function EnquiryForm({ defaultGoal, defaultMessage }: { defaultGoal?: str
 
   if (state.status === "success") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" data-testid="enquiry-success" className="border border-volt/50 bg-volt/5 p-8 outline-none">
-        <p className="label-mono text-volt">Request received</p>
-        <p className="display mt-5 text-[44px] leading-[0.95]">You’re on axis.</p>
-        <p className="mt-5 text-[17px] leading-relaxed text-ash">{state.message}</p>
+      <div ref={statusRef} tabIndex={-1} role="status" data-testid="enquiry-success" className="border border-gold/50 bg-gold/5 p-8 outline-none">
+        <p className="label-mono text-gold">Request received</p>
+        <p className="display mt-5 text-[30px] sm:text-[44px] leading-[0.95]">You’re on axis.</p>
+        <p className="mt-5 text-[16px] sm:text-[17px] leading-relaxed text-ash">{state.message}</p>
       </div>
     );
   }
 
   const field = (name: string) =>
     cn(
-      "mt-2 w-full border bg-charcoal px-4 py-3.5 text-[16px] text-white outline-none placeholder:text-slate focus:border-volt",
+      "mt-2 w-full border bg-charcoal px-4 py-3.5 text-[16px] text-white outline-none placeholder:text-slate focus:border-gold",
       err[name] ? "border-danger" : "border-graphite",
     );
   const label = "label-mono text-steel";

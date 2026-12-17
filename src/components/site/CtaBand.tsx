@@ -19,13 +19,13 @@ export function CtaBand({
       <Photo src={images.cta} alt="" fill sizes="100vw" className="opacity-40" />
       <div className="absolute inset-0 bg-carbon/60" aria-hidden />
       <div className="container-site relative py-[clamp(100px,12vw,180px)] text-center">
-        <p className="label-mono text-volt">[ Begin ]</p>
+        <p className="label-mono text-gold">Begin</p>
         <Reveal>
-          <h2 id="cta-title" className="display mx-auto mt-8 max-w-[1100px] text-[clamp(40px,11vw,150px)] leading-[0.88]">
+          <h2 id="cta-title" className="display mx-auto mt-8 max-w-[1100px] text-[clamp(26px,11vw,150px)] leading-[0.88]">
             {title}
           </h2>
         </Reveal>
-        <p className="mx-auto mt-8 max-w-[520px] text-[18px] leading-relaxed text-ash">{text}</p>
+        <p className="mx-auto mt-8 max-w-[520px] text-[16px] sm:text-[18px] leading-relaxed text-ash">{text}</p>
         <ButtonLink href="/get-started" size="lg" arrow className="mt-11">
           Get started
         </ButtonLink>

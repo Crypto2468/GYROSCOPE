@@ -26,7 +26,7 @@ export default function ProgrammesPage() {
   return (
     <>
       <PageHero
-        label="[ Programmes ]"
+        label="Programmes"
         lines={["Six ways", "to train."]}
         intro="Every programme uses the same method: assess, build, load, sustain. Choose the format and focus that fit your goal, and we’ll do the rest."
         image={images.gymInterior}
@@ -37,7 +37,7 @@ export default function ProgrammesPage() {
         <ul className="container-site flex gap-7 overflow-x-auto py-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ash [scrollbar-width:none]">
           {programmes.map((p, i) => (
             <li key={p.slug} className="shrink-0">
-              <a href={`#${p.slug}`} className="hover:text-volt">
+              <a href={`#${p.slug}`} className="hover:text-gold">
                 <span className="text-slate">0{i + 1}</span> {p.name}
               </a>
             </li>
@@ -57,7 +57,7 @@ export default function ProgrammesPage() {
           >
             <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className={cn("lg:col-span-6", light && "lg:order-2")}>
-                <div className={cn("relative aspect-[4/5] overflow-hidden lg:sticky lg:top-40", light ? "bg-[#d9d9d5]" : "bg-charcoal")}>
+                <div className={cn("relative aspect-[4/5] overflow-hidden lg:sticky lg:top-40", light ? "bg-[#ddd5c4]" : "bg-charcoal")}>
                   <Photo
                     src={images.programmes[p.slug]}
                     alt={`${p.name} at GYROSCOPE`}
@@ -69,13 +69,13 @@ export default function ProgrammesPage() {
               </div>
               <div className={cn("lg:col-span-6", light && "lg:order-1")}>
                 <Reveal>
-                  <p className={cn("label-mono", light ? "text-slate" : "text-volt")}>
+                  <p className={cn("label-mono", light ? "text-slate" : "text-gold")}>
                     0{i + 1} / 0{programmes.length} · {p.meta}
                   </p>
-                  <h2 id={`${p.slug}-title`} className="display mt-5 text-[clamp(36px,12vw,56px)] md:text-[clamp(48px,5.6vw,88px)]">
+                  <h2 id={`${p.slug}-title`} className="display mt-5 text-[clamp(26px,12vw,56px)] md:text-[clamp(29px,5.6vw,88px)]">
                     {p.name}
                   </h2>
-                  <p className={cn("mt-6 text-[18px] leading-relaxed", light ? "text-iron" : "text-ash")}>{p.description}</p>
+                  <p className={cn("mt-6 text-[16px] sm:text-[18px] leading-relaxed", light ? "text-iron" : "text-ash")}>{p.description}</p>
                 </Reveal>
 
                 <dl className={cn("mt-10 grid grid-cols-2 border-t font-mono text-[12px] uppercase tracking-[0.12em]", light ? "border-carbon/20" : "border-graphite")}>
@@ -95,7 +95,7 @@ export default function ProgrammesPage() {
                     <ul className="mt-4 space-y-3 text-[16px] leading-snug">
                       {p.benefits.map((b) => (
                         <li key={b} className="flex gap-3">
-                          <span aria-hidden className={light ? "text-carbon" : "text-volt"}>+</span>
+                          <span aria-hidden className={light ? "text-carbon" : "text-gold"}>+</span>
                           <span className={light ? "text-iron" : "text-ash"}>{b}</span>
                         </li>
                       ))}
@@ -133,7 +133,7 @@ export default function ProgrammesPage() {
       <section className="bg-charcoal" aria-labelledby="compare">
         <div className="container-site section-y">
           <p className="label-mono text-steel">Compare</p>
-          <h2 id="compare" className="display mt-6 text-[clamp(44px,5.4vw,84px)]">
+          <h2 id="compare" className="display mt-6 text-[clamp(26px,5.4vw,84px)]">
             Which programme fits?
           </h2>
           <div className="relative mt-12 overflow-x-auto">
@@ -151,13 +151,13 @@ export default function ProgrammesPage() {
               <tbody>
                 {programmes.map((p) => (
                   <tr key={p.slug} className="border-b border-graphite text-[15px] text-ash">
-                    <th scope="row" className="py-5 pr-6 font-display text-[26px] font-extrabold uppercase leading-none text-white">
+                    <th scope="row" className="py-5 pr-6 font-display text-[26px] font-semibold uppercase leading-none text-white">
                       {p.name}
                     </th>
                     <td className="py-5 pr-6">{p.duration}</td>
                     <td className="py-5 pr-6">{p.format}</td>
                     <td className="py-5 text-right">
-                      <Link href={`/programmes/${p.slug}`} className="label-mono text-[11px] text-volt hover:text-white">
+                      <Link href={`/programmes/${p.slug}`} className="label-mono text-[11px] text-gold hover:text-white">
                         Details →
                       </Link>
                     </td>

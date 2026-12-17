@@ -26,9 +26,9 @@ export default function JournalPage(props: PageProps<"/journal">) {
       {/* ═════ JOURNAL HERO + FEATURED ARTICLE ═════ */}
       <section className="bg-carbon pb-20 pt-36 sm:pt-44">
         <div className="container-site">
-          <SectionLabel tone="accent">[ The Journal ]</SectionLabel>
-          <h1 className="display mt-7 text-[clamp(64px,11vw,170px)] leading-[0.86]">Field notes.</h1>
-          <p className="mt-8 max-w-[560px] text-[19px] leading-relaxed text-ash">
+          <SectionLabel tone="accent">The Journal</SectionLabel>
+          <h1 className="display mt-7 text-[clamp(38px,11vw,170px)] leading-[0.86]">Field notes.</h1>
+          <p className="mt-8 max-w-[560px] text-[17px] sm:text-[19px] leading-relaxed text-ash">
             Training, nutrition and lifestyle advice from our coaches. Evidence first, no fads.
           </p>
           <div className="mt-16">
@@ -49,7 +49,7 @@ export default function JournalPage(props: PageProps<"/journal">) {
       {/* ═════ NEWSLETTER SIGN-UP ═════ */}
       <section className="border-t border-graphite bg-charcoal" aria-labelledby="nl">
         <div className="container-site grid grid-cols-1 items-end gap-10 py-20 lg:grid-cols-2">
-          <h2 id="nl" className="display text-[clamp(40px,4.4vw,68px)]">Get the Journal, once a fortnight.</h2>
+          <h2 id="nl" className="display text-[clamp(26px,4.4vw,68px)]">Get the Journal, once a fortnight.</h2>
           <NewsletterForm />
         </div>
       </section>
@@ -62,7 +62,7 @@ async function Featured() {
   if (!post) return null;
   return (
     <div className="grid grid-cols-1 gap-10 border-t border-graphite pt-10 lg:grid-cols-12" data-testid="featured-article">
-      <p className="label-mono text-volt lg:col-span-12">Featured</p>
+      <p className="label-mono text-gold lg:col-span-12">Featured</p>
       <div className="lg:col-span-12">
         <JournalCard post={post} size="lg" tone="dark" priority />
       </div>
@@ -78,7 +78,7 @@ async function JournalGrid({ searchParams }: { searchParams: PageProps<"/journal
     <>
       <JournalNav categories={categories} />
       {posts.length === 0 ? (
-        <p className="py-20 text-[18px] text-iron">No articles yet. Check back soon.</p>
+        <p className="py-20 text-[16px] sm:text-[18px] text-iron">No articles yet. Check back soon.</p>
       ) : (
         <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3" data-testid="journal-grid">
           {posts.map((p) => (

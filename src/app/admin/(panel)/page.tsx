@@ -47,7 +47,7 @@ export default async function Dashboard() {
                 { href: "/admin/categories", label: "Categories", Icon: Tags },
                 { href: "/admin/enquiries", label: "Enquiries", Icon: Inbox },
               ].map(({ href, label, Icon }) => (
-                <Link key={href} href={href} className="flex flex-col gap-6 bg-carbon p-5 text-[14px] hover:bg-charcoal hover:text-volt">
+                <Link key={href} href={href} className="flex flex-col gap-6 bg-carbon p-5 text-[14px] hover:bg-charcoal hover:text-gold">
                   <Icon size={20} aria-hidden />
                   {label}
                 </Link>
@@ -59,7 +59,7 @@ export default async function Dashboard() {
             <div className="flex h-[180px] items-end gap-[3px] px-5 pb-4 pt-6" role="img" aria-label={`${total30} article views in the last 30 days`}>
               {d.trend.map((t) => (
                 <div key={t.date} className="group relative flex h-full flex-1 items-end">
-                  <div className="w-full bg-volt/80 group-hover:bg-volt" style={{ height: `${Math.max(2, (t.views / max) * 100)}%`, opacity: t.views ? 1 : 0.25 }} />
+                  <div className="w-full bg-gold/80 group-hover:bg-gold" style={{ height: `${Math.max(2, (t.views / max) * 100)}%`, opacity: t.views ? 1 : 0.25 }} />
                   <span className="pointer-events-none absolute -top-6 left-1/2 hidden -translate-x-1/2 whitespace-nowrap bg-white px-1.5 py-0.5 font-mono text-[10px] text-carbon group-hover:block">
                     {t.date.slice(5)}: {t.views}
                   </span>
@@ -70,13 +70,13 @@ export default async function Dashboard() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-          <Panel title="Recently published" action={<Link href="/admin/posts?status=published" className="text-[13px] text-ash hover:text-volt">All</Link>}>
+          <Panel title="Recently published" action={<Link href="/admin/posts?status=published" className="text-[13px] text-ash hover:text-gold">All</Link>}>
             <ul className="divide-y divide-graphite" data-testid="recent-published">
               {d.recentPublished.length === 0 && <li className="px-5 py-6 text-[14px] text-steel">Nothing published yet.</li>}
               {d.recentPublished.map((p) => (
                 <li key={p.id} className="flex items-center gap-4 px-5 py-3.5">
                   <div className="min-w-0 flex-1">
-                    <Link href={`/admin/posts/${p.id}`} className="block truncate text-[15px] hover:text-volt">{p.title}</Link>
+                    <Link href={`/admin/posts/${p.id}`} className="block truncate text-[15px] hover:text-gold">{p.title}</Link>
                     <p className="mt-0.5 text-[12px] text-steel">{p.category?.name ?? "Uncategorised"} · {fmt(p.publishedAt)}</p>
                   </div>
                   <span className="font-mono text-[12px] text-ash">{p.viewCount} views</span>
@@ -89,7 +89,7 @@ export default async function Dashboard() {
               {d.recentlyEdited.map((p) => (
                 <li key={p.id} className="flex items-center gap-4 px-5 py-3.5">
                   <div className="min-w-0 flex-1">
-                    <Link href={`/admin/posts/${p.id}`} className="block truncate text-[15px] hover:text-volt">{p.title}</Link>
+                    <Link href={`/admin/posts/${p.id}`} className="block truncate text-[15px] hover:text-gold">{p.title}</Link>
                     <p className="mt-0.5 text-[12px] text-steel">Edited {fmt(p.updatedAt, true)}</p>
                   </div>
                   <StatusPill status={displayStatus(p)} />
@@ -105,7 +105,7 @@ export default async function Dashboard() {
               {d.top.map((p, i) => (
                 <li key={p.id} className="flex items-center gap-4 px-5 py-3">
                   <span className="w-6 font-mono text-[12px] text-steel">{String(i + 1).padStart(2, "0")}</span>
-                  <a href={`/journal/${p.slug}`} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate text-[15px] hover:text-volt">{p.title}</a>
+                  <a href={`/journal/${p.slug}`} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate text-[15px] hover:text-gold">{p.title}</a>
                   <span className="font-mono text-[12px] text-ash">{p.viewCount}</span>
                 </li>
               ))}

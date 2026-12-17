@@ -51,7 +51,7 @@ export function CategoryManager({ categories }: { categories: Cat[] }) {
                 <td className="px-4 py-3 text-ash">{c.slug}</td>
                 <td className="px-4 py-3 font-mono text-ash">{c.count}</td>
                 <td className="px-4 py-3 text-right">
-                  <button type="button" onClick={() => edit(c)} className="px-2 text-[13px] text-ash hover:text-volt">Edit</button>
+                  <button type="button" onClick={() => edit(c)} className="px-2 text-[13px] text-ash hover:text-gold">Edit</button>
                   <ConfirmButton danger confirmLabel="Delete" className="px-2 text-[13px] text-danger-soft" onConfirm={async () => {
                     const r = await deleteCategory(c.id);
                     if (r.ok) toast(r.message ?? "Deleted.");
@@ -80,7 +80,7 @@ export function CategoryManager({ categories }: { categories: Cat[] }) {
           <textarea id="cat-desc" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className={inputCls} />
         </div>
         <div className="flex gap-2">
-          <button disabled={pending} className="bg-volt px-4 py-2.5 text-[14px] font-medium text-carbon">{editing ? "Save changes" : "Add category"}</button>
+          <button disabled={pending} className="bg-gold px-4 py-2.5 text-[14px] font-medium text-carbon">{editing ? "Save changes" : "Add category"}</button>
           {editing && <button type="button" onClick={reset} className="px-3 text-[14px] text-ash">Cancel</button>}
         </div>
       </form>

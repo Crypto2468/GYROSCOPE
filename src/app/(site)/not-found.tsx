@@ -11,9 +11,9 @@ export default function NotFound() {
     <section className="bg-carbon pb-28 pt-40">
       <div className="container-site grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <div>
-          <p className="label-mono text-volt">[ 404 ] — Off axis</p>
-          <h1 className="display mt-7 text-[clamp(60px,9vw,140px)] leading-[0.88]">Page not found.</h1>
-          <p className="mt-6 max-w-[440px] text-[18px] text-ash">The page you’re looking for has moved, or never existed. Let’s get you back on course.</p>
+          <p className="label-mono text-gold">[ 404 ] — Off axis</p>
+          <h1 className="display mt-7 text-[clamp(36px,9vw,140px)] leading-[0.88]">Page not found.</h1>
+          <p className="mt-6 max-w-[440px] text-[16px] sm:text-[18px] text-ash">The page you’re looking for has moved, or never existed. Let’s get you back on course.</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <ButtonLink href="/">Back to home</ButtonLink>
             <ButtonLink href="/journal" variant="ghost">Read the Journal</ButtonLink>

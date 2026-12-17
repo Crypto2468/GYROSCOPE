@@ -24,7 +24,7 @@ export default function TransformationsPage() {
   return (
     <>
       <PageHero
-        label="[ Transformations ]"
+        label="Transformations"
         lines={["Measured", "change."]}
         intro="Every story here follows the same method: assess, build, load, sustain. Real progress, tracked week by week."
         image={images.demoPairs[0].after}

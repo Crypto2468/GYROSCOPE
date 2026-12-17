@@ -39,7 +39,7 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
             <Link href="/transformations" className="hover:text-white">Transformations</Link> / <span className="text-ash">{s.name}</span>
           </nav>
           <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
-            <h1 className="display text-[clamp(64px,10vw,150px)] leading-[0.86]">{s.name}</h1>
+            <h1 className="display text-[clamp(38px,10vw,150px)] leading-[0.86]">{s.name}</h1>
             <DemoBadge />
           </div>
           <dl className="mt-10 grid grid-cols-2 border-t border-graphite font-mono text-[12px] uppercase tracking-[0.12em] md:grid-cols-4">
@@ -76,12 +76,12 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
                   <tr key={r.label} className="border-b border-graphite">
                     <th scope="row" className="py-4 text-left font-normal tracking-[0.1em] text-steel">{r.label}</th>
                     <td className="py-4 text-right">{r.from}</td>
-                    <td className="py-4 pl-4 text-right text-volt">→ {r.to}</td>
+                    <td className="py-4 pl-4 text-right text-gold">→ {r.to}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <blockquote className="display mt-10 text-[clamp(28px,2.8vw,40px)] font-extrabold leading-[1.08]">“{s.quote}”</blockquote>
+            <blockquote className="display mt-10 text-[clamp(26px,2.8vw,40px)] font-medium normal-case! italic leading-[1.08]">“{s.quote}”</blockquote>
             <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.14em] text-steel">{s.name} · Sample testimonial</p>
           </div>
         </div>
@@ -91,20 +91,20 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
       <section className="on-light bg-fog text-carbon" aria-labelledby="journey">
         <div className="container-site section-y">
           <SectionLabel tone="dark">The journey</SectionLabel>
-          <h2 id="journey" className="display mt-6 text-[clamp(44px,5.4vw,84px)]">Week by week.</h2>
+          <h2 id="journey" className="display mt-6 text-[clamp(26px,5.4vw,84px)]">Week by week.</h2>
           <ol className="relative mt-14 border-l border-carbon/30 pl-8 sm:pl-12">
             {s.journey.map((j, i) => (
               <Reveal as="li" key={i} className="relative pb-12 last:pb-0">
                 <span aria-hidden className="absolute -left-[37px] top-1 h-2.5 w-2.5 bg-carbon sm:-left-[53px]" />
                 <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-slate">{j.week}</p>
-                <h3 className="mt-2 font-display text-[34px] font-extrabold uppercase leading-none">{j.title}</h3>
-                <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-iron">{j.text}</p>
+                <h3 className="mt-2 font-display text-[26px] sm:text-[34px] font-semibold uppercase leading-none">{j.title}</h3>
+                <p className="mt-3 max-w-2xl text-[16px] sm:text-[17px] leading-relaxed text-iron">{j.text}</p>
               </Reveal>
             ))}
           </ol>
           <Link href={`/transformations/${next.slug}`} className="group mt-20 flex items-baseline justify-between gap-6 border-t-2 border-carbon pt-6">
             <span className="label-mono text-slate">Next story</span>
-            <span className="font-display text-[clamp(32px,3.4vw,52px)] font-black uppercase leading-none">
+            <span className="min-w-0 text-right font-display text-[clamp(20px,3.4vw,52px)] font-semibold uppercase leading-none">
               {next.name} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-2">→</span>
             </span>
           </Link>

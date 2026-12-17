@@ -38,8 +38,8 @@ export default async function EnquiriesPage(props: PageProps<"/admin/enquiries">
                     <StatusPill status={q.status} />
                   </div>
                   <p className="mt-1 text-[14px] text-ash">
-                    <a href={`mailto:${q.email}`} className="hover:text-volt">{q.email}</a>
-                    {q.phone && <> · <a href={`tel:${q.phone}`} className="hover:text-volt">{q.phone}</a></>}
+                    <a href={`mailto:${q.email}`} className="hover:text-gold">{q.email}</a>
+                    {q.phone && <> · <a href={`tel:${q.phone}`} className="hover:text-gold">{q.phone}</a></>}
                   </p>
                   <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-steel">{q.goal} · {fmt(q.createdAt, true)}</p>
                 </div>

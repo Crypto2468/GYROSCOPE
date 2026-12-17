@@ -37,7 +37,7 @@ export function Sidebar({ user, newEnquiries }: { user: { name: string; email: s
 
   const nav = (
     <nav aria-label="Admin" className="flex flex-1 flex-col">
-      <Link href="/admin/posts/new" onClick={() => setOpen(false)} className="mb-6 flex items-center justify-center gap-2 bg-volt px-4 py-3 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-carbon hover:bg-volt-dim">
+      <Link href="/admin/posts/new" onClick={() => setOpen(false)} className="mb-6 flex items-center justify-center gap-2 bg-gold px-4 py-3 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-carbon hover:bg-gold-dim">
         <Plus size={16} aria-hidden /> New article
       </Link>
       <ul className="space-y-1">
@@ -51,10 +51,10 @@ export function Sidebar({ user, newEnquiries }: { user: { name: string; email: s
                 aria-current={active ? "page" : undefined}
                 className={cn("flex items-center gap-3 px-3 py-2.5 text-[14px] transition-colors", active ? "bg-graphite text-white" : "text-ash hover:bg-charcoal hover:text-white")}
               >
-                <Icon size={17} aria-hidden className={active ? "text-volt" : ""} />
+                <Icon size={17} aria-hidden className={active ? "text-gold" : ""} />
                 {label}
                 {href === "/admin/enquiries" && newEnquiries > 0 && (
-                  <span className="ml-auto bg-volt px-1.5 font-mono text-[11px] text-carbon">{newEnquiries}</span>
+                  <span className="ml-auto bg-gold px-1.5 font-mono text-[11px] text-carbon">{newEnquiries}</span>
                 )}
               </Link>
             </li>

@@ -19,11 +19,11 @@ export function JournalNav({
         aria-current={on ? "page" : undefined}
         className={cn(
           "inline-flex items-center gap-2 border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors",
-          on ? "border-carbon bg-carbon text-white" : "border-[#d0d0cb] text-iron hover:border-carbon",
+          on ? "border-carbon bg-carbon text-white" : "border-[#d6cdb9] text-iron hover:border-carbon",
         )}
       >
         {label}
-        {count !== undefined && <span className={on ? "text-volt" : "text-steel"}>{count}</span>}
+        {count !== undefined && <span className={on ? "text-gold" : "text-steel"}>{count}</span>}
       </Link>
     </li>
   );

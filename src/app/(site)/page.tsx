@@ -55,11 +55,11 @@ export default function HomePage() {
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,12,0.94)_0%,rgba(11,11,12,0.6)_55%,rgba(11,11,12,0.25)_100%)]" />
         <Gimbal className="pointer-events-none absolute -right-40 top-24 hidden h-[760px] w-[760px] opacity-50 md:block" />
         <div className="container-site relative pt-40">
-          <SectionLabel tone="accent">[ Performance &amp; transformation coaching ]</SectionLabel>
-          <h1 className="display mt-7 text-[clamp(76px,12vw,184px)] leading-[0.86]">
+          <SectionLabel tone="accent">Performance &amp; transformation coaching</SectionLabel>
+          <h1 className="display mt-7 text-[clamp(46px,12vw,184px)] leading-[0.86]">
             <MaskLines lines={["Stay", "on axis."]} />
           </h1>
-          <p className="mt-9 max-w-[520px] text-[19px] leading-relaxed text-ash">
+          <p className="mt-9 max-w-[520px] text-[17px] sm:text-[19px] leading-relaxed text-ash">
             Structured training, one-to-one coaching and measured progress for people who are done starting over.
           </p>
           <div className="mt-10 flex flex-wrap gap-3.5">
@@ -75,7 +75,7 @@ export default function HomePage() {
           <ol className="grid grid-cols-2 border-t border-white/20 md:grid-cols-4">
             {phases.map((p) => (
               <li key={p.n} className="flex flex-wrap gap-x-3 gap-y-1 py-5 font-mono text-[12px] uppercase tracking-[0.14em]">
-                <span className="text-volt">{p.n}</span>
+                <span className="text-gold">{p.n}</span>
                 <span>{p.name}</span>
                 <span className="hidden text-steel xl:inline">— {p.text}</span>
               </li>
@@ -90,7 +90,7 @@ export default function HomePage() {
         <div className="container-site section-y">
           <SectionLabel index="01" tone="dark">Philosophy</SectionLabel>
           <Reveal>
-            <h2 id="philosophy" className="display mt-10 max-w-[1180px] text-[clamp(40px,5.4vw,80px)] font-extrabold leading-[1.02]">
+            <h2 id="philosophy" className="display mt-10 max-w-[1180px] text-[clamp(26px,5.4vw,80px)] font-semibold leading-[1.02]">
               Motivation fades. Structure doesn’t.{" "}
               <span className="text-slate">We build the structure that keeps you moving on the days you want to, and the days you don’t.</span>
             </h2>
@@ -99,7 +99,7 @@ export default function HomePage() {
             {principles.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.1} className="border-t-2 border-carbon pt-6">
                 <h3 className="label-mono text-carbon">{p.title}</h3>
-                <p className="mt-3.5 text-[17px] leading-relaxed text-iron">{p.text}</p>
+                <p className="mt-3.5 text-[16px] sm:text-[17px] leading-relaxed text-iron">{p.text}</p>
               </Reveal>
             ))}
           </div>
@@ -116,7 +116,7 @@ export default function HomePage() {
           <div className="mb-16 flex flex-wrap items-end justify-between gap-8">
             <div>
               <SectionLabel index="02">Programmes</SectionLabel>
-              <h2 id="programmes-title" className="display mt-6 text-[clamp(48px,7vw,112px)]">
+              <h2 id="programmes-title" className="display mt-6 text-[clamp(29px,7vw,112px)]">
                 Six ways to train.
                 <br />
                 One standard.
@@ -140,7 +140,7 @@ export default function HomePage() {
           <div>
             <div className="lg:sticky lg:top-28">
               <SectionLabel index="03" tone="dark">Why GYROSCOPE</SectionLabel>
-              <h2 id="why-title" className="display mt-6 text-[clamp(48px,6vw,96px)]">
+              <h2 id="why-title" className="display mt-6 text-[clamp(29px,6vw,96px)]">
                 Strength is a system.
                 <br />
                 We built one.
@@ -157,8 +157,8 @@ export default function HomePage() {
               <Reveal as="li" key={r.title} className="grid grid-cols-[56px_minmax(0,1fr)] gap-4 border-t border-carbon pb-12 pt-9 sm:grid-cols-[64px_minmax(0,1fr)]">
                 <span className="font-mono text-[13px] text-slate">0{i + 1}</span>
                 <div>
-                  <h3 className="font-display text-[36px] font-extrabold uppercase leading-none">{r.title}</h3>
-                  <p className="mt-3.5 text-[17px] leading-relaxed text-iron">{r.text}</p>
+                  <h3 className="font-display text-[26px] sm:text-[36px] font-semibold uppercase leading-none">{r.title}</h3>
+                  <p className="mt-3.5 text-[16px] sm:text-[17px] leading-relaxed text-iron">{r.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -178,7 +178,7 @@ export default function HomePage() {
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
             <div>
               <SectionLabel index="04">Transformations</SectionLabel>
-              <h2 id="stories-title" className="display mt-6 text-[clamp(48px,7vw,112px)]">
+              <h2 id="stories-title" className="display mt-6 text-[clamp(29px,7vw,112px)]">
                 Measured change.
               </h2>
             </div>
@@ -193,8 +193,8 @@ export default function HomePage() {
                 <p className="label-mono text-steel">
                   Sample client · Age {story.age} · {story.weeks} weeks
                 </p>
-                <h3 className="display mt-3 text-[56px] leading-[0.95]">{story.name}</h3>
-                <p className="mt-4 text-[17px] leading-relaxed text-ash">
+                <h3 className="display mt-3 text-[34px] sm:text-[56px] leading-[0.95]">{story.name}</h3>
+                <p className="mt-4 text-[16px] sm:text-[17px] leading-relaxed text-ash">
                   Goal: {story.goal.toLowerCase()}. {story.summary}
                 </p>
               </div>
@@ -203,17 +203,17 @@ export default function HomePage() {
                   <div key={m.label} className="flex justify-between gap-4 border-b border-graphite py-4">
                     <dt className="uppercase tracking-[0.1em] text-steel">{m.label}</dt>
                     <dd className="uppercase">
-                      {m.from} → <span className="text-volt">{m.to}</span>
+                      {m.from} → <span className="text-gold">{m.to}</span>
                     </dd>
                   </div>
                 ))}
               </dl>
-              <blockquote className="text-[19px] leading-normal">“{story.quote}”</blockquote>
+              <blockquote className="text-[17px] sm:text-[19px] leading-normal">“{story.quote}”</blockquote>
               <div className="flex flex-wrap gap-6">
                 <ButtonLink href={`/transformations/${story.slug}`} variant="text" size="sm" arrow>
                   Read the full story
                 </ButtonLink>
-                <ButtonLink href="/transformations" variant="text" size="sm" arrow className="text-white! hover:text-volt!">
+                <ButtonLink href="/transformations" variant="text" size="sm" arrow className="text-white! hover:text-gold!">
                   All transformations
                 </ButtonLink>
               </div>
@@ -240,7 +240,7 @@ export default function HomePage() {
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
             <div>
               <SectionLabel index="06" tone="dark">The Journal</SectionLabel>
-              <h2 id="journal-title" className="display mt-6 text-[clamp(48px,7vw,112px)]">
+              <h2 id="journal-title" className="display mt-6 text-[clamp(29px,7vw,112px)]">
                 Latest articles.
               </h2>
             </div>
@@ -261,7 +261,7 @@ export default function HomePage() {
 async function LatestArticles() {
   const posts = await getLatestPosts(4);
   if (posts.length === 0) {
-    return <p className="text-[17px] text-iron">New articles are on the way. Check back soon.</p>;
+    return <p className="text-[16px] sm:text-[17px] text-iron">New articles are on the way. Check back soon.</p>;
   }
   return (
     <div className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4" data-testid="latest-articles">

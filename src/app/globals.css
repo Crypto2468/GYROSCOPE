@@ -2,31 +2,33 @@
 
 /* ─── GYROSCOPE design tokens ─────────────────────────────────────────────
    GLOBAL STYLES. Change a colour here and it updates across the whole site.
-   Each colour becomes a class: --color-volt → bg-volt / text-volt / border-volt.
-   carbon…bone = the black-to-off-white scale; volt = the lime accent
-   (buttons, highlights); danger = error messages.
+   Each colour becomes a class: --color-gold → bg-gold / text-gold / border-gold.
+   carbon…bone = the black-to-off-white scale; gold = the lime accent
+   (buttons, highlights); gold-soft = hover state; danger = error messages.
    ───────────────────────────────────────────────────────────────────────── */
 @theme {
-  /* Colours */
-  --color-carbon: #0b0b0c;
-  --color-charcoal: #161719;
-  --color-graphite: #2a2c30;
-  --color-iron: #3a3c40;
-  --color-slate: #55585e;
-  --color-steel: #8b8f96;
-  --color-ash: #c9cbcf;
-  --color-fog: #ecece8;
-  --color-bone: #f6f6f4;
-  --color-volt: #d4ff3a;
-  --color-volt-dim: #b8e01f;
+  /* Colours: warm blacks, warm neutrals and a muted gold accent */
+  --color-carbon: #0a0908;
+  --color-charcoal: #14120f;
+  --color-graphite: #29251f;
+  --color-iron: #3a352d;
+  --color-slate: #5f584c;
+  --color-steel: #958c7c;
+  --color-ash: #cfc8ba;
+  --color-fog: #eee8db;
+  --color-bone: #f7f3ea;
+  --color-gold: #c8a45c;
+  --color-gold-dim: #a8863f;
+  --color-gold-soft: #e3c98d;
   --color-danger: #ff6b5b;
   --color-danger-soft: #ff8a7d;
 
-  /* Fonts (loaded in src/app/layout.tsx): display = big uppercase headings,
-     sans = body text, mono = small labels. */
-  --font-display: var(--font-display-face), "Arial Narrow", sans-serif;
+  /* Fonts (loaded in src/app/layout.tsx): display = Bodoni Moda serif for
+     headings, sans = Jost for body text. "mono" is kept as a name for small
+     labels and numbers, and now uses Jost with even-width digits. */
+  --font-display: var(--font-display-face), "Didot", "Bodoni 72", Georgia, serif;
   --font-sans: var(--font-body-face), system-ui, sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+  --font-mono: var(--font-body-face), system-ui, sans-serif;
 
   /* Corner radius, animation easing and maximum page width */
   --radius-xs: 2px;
@@ -46,11 +48,11 @@
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--color-volt);
+    background: var(--color-gold);
     color: var(--color-carbon);
   }
   :focus-visible {
-    outline: 2px solid var(--color-volt);
+    outline: 2px solid var(--color-gold);
     outline-offset: 3px;
   }
   .on-light :focus-visible {
@@ -72,16 +74,21 @@
   }
   .label-mono {
     font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.22em;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
+  }
+  /* Even-width numbers wherever the "mono" font is used (counters, stats). */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
   .display {
     font-family: var(--font-display);
-    font-weight: 900;
+    font-weight: 600;
     text-transform: uppercase;
-    line-height: 0.9;
-    letter-spacing: -0.005em;
+    line-height: 0.98;
+    letter-spacing: 0.005em;
     /* Safety net for long words on very narrow screens (e.g. titles typed in the CMS). */
     overflow-wrap: break-word;
   }
@@ -105,29 +112,32 @@
    Typography for Journal articles written in the admin editor: headings,
    paragraphs, links, lists, quotes, images. Edit here to restyle articles. */
 .prose-gyro {
-  color: #2a2c30;
-  font-size: 18px;
+  color: #29251f;
+  font-size: 17px;
   line-height: 1.75;
+}
+@media (min-width: 640px) {
+  .prose-gyro {
+    font-size: 18px;
+  }
 }
 .prose-gyro > * + * {
   margin-top: 1.25em;
 }
 .prose-gyro h2 {
   font-family: var(--font-display);
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: clamp(30px, 3vw, 40px);
-  line-height: 1;
+  font-weight: 600;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.12;
   color: var(--color-carbon);
   margin-top: 1.8em;
   scroll-margin-top: 110px;
 }
 .prose-gyro h3 {
   font-family: var(--font-display);
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: 26px;
-  line-height: 1.05;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.2;
   color: var(--color-carbon);
   margin-top: 1.6em;
   scroll-margin-top: 110px;
@@ -162,13 +172,13 @@
   color: var(--color-steel);
 }
 .prose-gyro blockquote {
-  border-left: 3px solid var(--color-carbon);
+  border-left: 2px solid var(--color-gold);
   padding: 0.2em 0 0.2em 1.2em;
   font-family: var(--font-display);
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: clamp(24px, 2.4vw, 32px);
-  line-height: 1.1;
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.3;
   color: var(--color-carbon);
 }
 .prose-gyro blockquote p {
@@ -181,7 +191,7 @@
 }
 .prose-gyro hr {
   border: 0;
-  border-top: 1px solid #d9d9d5;
+  border-top: 1px solid #ddd5c4;
   margin-block: 2.5em;
 }
 .prose-gyro code {
@@ -200,7 +210,7 @@
   color: var(--color-steel);
 }
 .prose-admin img.ProseMirror-selectednode {
-  outline: 3px solid var(--color-volt);
+  outline: 3px solid var(--color-gold);
 }
 .prose-admin > *:first-child {
   margin-top: 0;

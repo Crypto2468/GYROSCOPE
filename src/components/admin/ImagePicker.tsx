@@ -66,7 +66,7 @@ export function ImagePicker({ open, onClose, onPick, title }: { open: boolean; o
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="flex max-h-[85dvh] w-full max-w-3xl flex-col border border-graphite bg-carbon outline-none">
         <div className="flex items-center justify-between border-b border-graphite px-5 py-4">
-          <h2 className="font-display text-[24px] font-extrabold uppercase">{title}</h2>
+          <h2 className="font-display text-[24px] font-semibold uppercase">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close"><X /></button>
         </div>
         <div className="flex gap-1 border-b border-graphite px-5 py-2">
@@ -88,7 +88,7 @@ export function ImagePicker({ open, onClose, onPick, title }: { open: boolean; o
                 <input id="picker-alt" value={alt} onChange={(e) => setAlt(e.target.value)} className={inputCls} maxLength={200} />
               </div>
               {error && <p role="alert" className="text-[14px] text-danger-soft">{error}</p>}
-              <button type="button" data-testid="picker-upload" onClick={doUpload} disabled={busy} className="inline-flex items-center gap-2 bg-volt px-4 py-2.5 text-[14px] font-medium text-carbon disabled:opacity-60">
+              <button type="button" data-testid="picker-upload" onClick={doUpload} disabled={busy} className="inline-flex items-center gap-2 bg-gold px-4 py-2.5 text-[14px] font-medium text-carbon disabled:opacity-60">
                 <Upload size={16} /> {busy ? "Uploading…" : "Upload and use"}
               </button>
             </div>
@@ -102,7 +102,7 @@ export function ImagePicker({ open, onClose, onPick, title }: { open: boolean; o
                 <li key={m.id}>
                   <button type="button" onClick={() => onPick(m)} className="group block w-full text-left">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={m.url} alt={m.alt} className="aspect-[4/3] w-full bg-charcoal object-cover outline-2 outline-offset-2 group-hover:outline group-hover:outline-volt" />
+                    <img src={m.url} alt={m.alt} className="aspect-[4/3] w-full bg-charcoal object-cover outline-2 outline-offset-2 group-hover:outline group-hover:outline-gold" />
                     <span className="mt-1 block truncate text-[12px] text-steel">{m.alt || "No alt text"}</span>
                   </button>
                 </li>

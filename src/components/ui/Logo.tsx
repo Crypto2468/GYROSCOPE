@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 export function Mark({
   className,
   ring = "currentColor",
-  orbit = "var(--color-volt)",
+  orbit = "var(--color-gold)",
   title,
 }: {
   className?: string;
@@ -31,7 +31,7 @@ export function Mark({
 export function Wordmark({ className, orbit }: { className?: string; orbit?: string }) {
   return (
     <span
-      className={cn("inline-flex items-center font-display font-black uppercase leading-none tracking-[0.14em]", className)}
+      className={cn("inline-flex items-center font-display font-semibold uppercase leading-none tracking-[0.14em]", className)}
       aria-label="GYROSCOPE"
       role="img"
     >

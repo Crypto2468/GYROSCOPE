@@ -13,7 +13,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <ToastProvider>
     <div className="lg:flex">
       <Sidebar user={user} newEnquiries={newEnquiries} />
-      <div className="min-w-0 flex-1 bg-[#101113]">{children}</div>
+      <div className="min-w-0 flex-1 bg-[#0f0d0b]">{children}</div>
     </div>
     </ToastProvider>
   );

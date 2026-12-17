@@ -173,7 +173,7 @@ export function PostEditor({ post, categories }: { post: EditorPost; categories:
               {status === "SCHEDULED" ? "Update schedule" : "Schedule"}
             </button>
           ) : (
-            <button type="button" data-testid="publish" disabled={pending} onClick={() => submit("publish")} className="bg-volt px-4 py-2 text-[13px] font-medium text-carbon hover:bg-volt-dim">
+            <button type="button" data-testid="publish" disabled={pending} onClick={() => submit("publish")} className="bg-gold px-4 py-2 text-[13px] font-medium text-carbon hover:bg-gold-dim">
               {pending ? "Saving…" : live ? "Update" : "Publish"}
             </button>
           )}
@@ -196,7 +196,7 @@ export function PostEditor({ post, categories }: { post: EditorPost; categories:
               id="title"
               value={title}
               onChange={(ev) => { mark(setTitle)(ev.target.value); if (!slugTouched) setSlug(slugify(ev.target.value)); }}
-              className={cn(inputCls, "font-display text-[32px] font-extrabold uppercase leading-tight")}
+              className={cn(inputCls, "font-display text-[32px] font-semibold uppercase leading-tight")}
               placeholder="Article title"
               {...e("title")}
             />
@@ -204,7 +204,7 @@ export function PostEditor({ post, categories }: { post: EditorPost; categories:
           </div>
           <div>
             <label htmlFor="slug" className={labelCls}>URL slug</label>
-            <div className="flex items-center border border-graphite bg-charcoal focus-within:border-volt">
+            <div className="flex items-center border border-graphite bg-charcoal focus-within:border-gold">
               <span className="pl-3.5 text-[14px] text-steel">/journal/</span>
               <input id="slug" value={slug} onChange={(ev) => { setSlugTouched(true); mark(setSlug)(slugify(ev.target.value)); }} className="w-full bg-transparent px-1 py-2.5 text-[16px] outline-none" {...e("slug")} />
             </div>
@@ -235,12 +235,12 @@ export function PostEditor({ post, categories }: { post: EditorPost; categories:
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={cover.url} alt={cover.alt} data-testid="cover-preview" className="aspect-[4/3] w-full bg-charcoal object-cover" />
                 <div className="mt-2 flex gap-3 text-[13px]">
-                  <button type="button" onClick={() => setPicker("cover")} className="text-ash hover:text-volt">Change</button>
+                  <button type="button" onClick={() => setPicker("cover")} className="text-ash hover:text-gold">Change</button>
                   <button type="button" onClick={() => { setCover(null); setDirty(true); }} className="text-danger-soft">Remove</button>
                 </div>
               </div>
             ) : (
-              <button type="button" data-testid="choose-cover" onClick={() => setPicker("cover")} className={cn("flex aspect-[4/3] w-full items-center justify-center border border-dashed text-[14px] text-ash hover:border-volt hover:text-volt", errors.coverImageId ? "border-danger" : "border-graphite")}>
+              <button type="button" data-testid="choose-cover" onClick={() => setPicker("cover")} className={cn("flex aspect-[4/3] w-full items-center justify-center border border-dashed text-[14px] text-ash hover:border-gold hover:text-gold", errors.coverImageId ? "border-danger" : "border-graphite")}>
                 <ImagePlus size={18} className="mr-2" /> Upload or choose
               </button>
             )}
@@ -269,7 +269,7 @@ export function PostEditor({ post, categories }: { post: EditorPost; categories:
               <FieldError id="publishedAt-err" msg={errors.publishedAt} />
             </div>
             <label className="flex items-center gap-2.5 text-[14px]">
-              <input type="checkbox" checked={featured} onChange={(ev) => mark(setFeatured)(ev.target.checked)} className="h-4 w-4 accent-[#d4ff3a]" />
+              <input type="checkbox" checked={featured} onChange={(ev) => mark(setFeatured)(ev.target.checked)} className="h-4 w-4 accent-[#c8a45c]" />
               Feature at the top of the Journal
             </label>
           </section>
@@ -411,12 +411,12 @@ function Toolbar({ editor, onImage }: { editor: Editor | null; onImage: () => vo
 
 function B({ on, label, run, children, disabled }: { on?: boolean; label: string; run: () => void; children: React.ReactNode; disabled?: boolean }) {
   return (
-    <button type="button" title={label} aria-label={label} aria-pressed={on} disabled={disabled} onMouseDown={(ev) => ev.preventDefault()} onClick={run} className={cn("flex h-8 w-8 items-center justify-center disabled:opacity-30", on ? "bg-carbon text-volt" : "text-iron hover:bg-fog")}>
+    <button type="button" title={label} aria-label={label} aria-pressed={on} disabled={disabled} onMouseDown={(ev) => ev.preventDefault()} onClick={run} className={cn("flex h-8 w-8 items-center justify-center disabled:opacity-30", on ? "bg-carbon text-gold" : "text-iron hover:bg-fog")}>
       {children}
     </button>
   );
 }
 
 function Sep() {
-  return <span className="mx-1 h-5 w-px bg-[#d0d0cb]" aria-hidden />;
+  return <span className="mx-1 h-5 w-px bg-[#d6cdb9]" aria-hidden />;
 }
