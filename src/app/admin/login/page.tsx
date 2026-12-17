@@ -1,0 +1,23 @@
+import { redirect } from "next/navigation";
+import { Wordmark } from "@/components/ui/Logo";
+import { getAdminUser } from "@/lib/dal";
+import { LoginForm } from "@/components/admin/LoginForm";
+
+export const metadata = { title: "Sign in" };
+export const instant = false;
+
+export default async function LoginPage(props: PageProps<"/admin/login">) {
+  if (await getAdminUser()) redirect("/admin");
+  const sp = await props.searchParams;
+  const next = typeof sp.next === "string" && sp.next.startsWith("/admin") && !sp.next.startsWith("//") ? sp.next : "/admin";
+  return (
+    <main className="grid min-h-dvh place-items-center px-5 py-16">
+      <div className="w-full max-w-[420px]">
+        <Wordmark className="text-[22px]" />
+        <h1 className="display mt-12 text-[56px] leading-none">Admin sign in</h1>
+        <p className="mt-4 text-[15px] text-ash">For GYROSCOPE staff only. Accounts are created by the site owner.</p>
+        <LoginForm next={next} />
+      </div>
+    </main>
+  );
+}

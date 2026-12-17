@@ -12,7 +12,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { renderArticleHtml } from "../src/lib/render-core";
 import type { JSONContent } from "@tiptap/core";
-import { readingMinutes, slugify, textFromJson } from "../src/lib/content";
+import { readingMinutes, slugify, textFromJson } from "../src/lib/text";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 

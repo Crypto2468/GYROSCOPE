@@ -172,3 +172,18 @@
   background: var(--color-fog);
   padding: 0.1em 0.35em;
 }
+
+/* Admin editor */
+.prose-admin p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--color-steel);
+}
+.prose-admin img.ProseMirror-selectednode {
+  outline: 3px solid var(--color-volt);
+}
+.prose-admin > *:first-child {
+  margin-top: 0;
+}
