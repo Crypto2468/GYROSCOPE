@@ -50,7 +50,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       </PageHero>
 
       <section className="on-light bg-fog text-carbon" aria-labelledby="overview">
-        <div className="container-site section-y grid gap-14 lg:grid-cols-12">
+        <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionLabel index="01" tone="dark">Overview</SectionLabel>
             <h2 id="overview" className="display mt-6 text-[clamp(40px,4.6vw,72px)]">What you get</h2>
@@ -66,7 +66,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
               </div>
             </dl>
           </div>
-          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-5 lg:col-start-8">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:col-span-5 lg:col-start-8">
             <div>
               <h3 className="label-mono">Benefits</h3>
               <ul className="mt-5 space-y-4 text-[17px] leading-snug text-iron">
@@ -97,7 +97,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
         <div className="container-site section-y">
           <SectionLabel index="02">A typical week</SectionLabel>
           <h2 id="week" className="display mt-6 text-[clamp(40px,4.6vw,72px)]">What a week looks like</h2>
-          <ol className="mt-12 grid gap-px bg-graphite sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-12 grid grid-cols-1 gap-px bg-graphite sm:grid-cols-2 lg:grid-cols-3">
             {p.week.map((d, i) => (
               <Reveal as="li" key={i} delay={i * 0.05} className="bg-carbon p-7">
                 <p className="font-mono text-[13px] uppercase tracking-[0.14em] text-volt">{d.day}</p>
@@ -111,7 +111,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
 
       {related && (
         <section className="bg-charcoal" aria-labelledby="related-story">
-          <div className="container-site section-y grid items-center gap-12 lg:grid-cols-2">
+          <div className="container-site section-y grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div className="relative aspect-[4/3] overflow-hidden bg-graphite">
               <Photo src={related.after} alt={`${related.name} sample result`} fill sizes="(min-width:1024px) 45vw, 100vw" />
             </div>
@@ -129,7 +129,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       )}
 
       <section className="on-light bg-white text-carbon" aria-labelledby="faq">
-        <div className="container-site section-y grid gap-12 lg:grid-cols-12">
+        <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionLabel index="03" tone="dark">Questions</SectionLabel>
             <h2 id="faq" className="display mt-6 text-[clamp(40px,4.6vw,72px)]">FAQ</h2>

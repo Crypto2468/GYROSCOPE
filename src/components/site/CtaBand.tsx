@@ -17,7 +17,7 @@ export function CtaBand({
       <div className="container-site relative py-[clamp(100px,12vw,180px)] text-center">
         <p className="label-mono text-volt">[ Begin ]</p>
         <Reveal>
-          <h2 id="cta-title" className="display mx-auto mt-8 max-w-[1100px] text-[clamp(56px,9vw,150px)] leading-[0.88]">
+          <h2 id="cta-title" className="display mx-auto mt-8 max-w-[1100px] text-[clamp(40px,11vw,150px)] leading-[0.88]">
             {title}
           </h2>
         </Reveal>

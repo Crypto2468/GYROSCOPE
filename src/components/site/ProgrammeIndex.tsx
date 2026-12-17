@@ -20,7 +20,7 @@ export function ProgrammeIndex({
   const current = programmes.find((p) => p.slug === active)!;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
       <ul className="border-t border-graphite lg:col-span-8">
         {programmes.map((p, i) => {
           const on = p.slug === active;
@@ -40,7 +40,7 @@ export function ProgrammeIndex({
                 </span>
                 <span
                   className={cn(
-                    "font-display text-[clamp(28px,3.2vw,46px)] font-extrabold uppercase leading-none transition-colors",
+                    "font-display text-[clamp(22px,3.2vw,46px)] min-[380px]:text-[clamp(28px,3.2vw,46px)] font-extrabold uppercase leading-none transition-colors",
                     on ? "text-white" : "text-ash",
                   )}
                 >

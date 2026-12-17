@@ -50,7 +50,7 @@ export function MediaGrid({ items }: { items: Item[] }) {
                   defaultValue={m.alt}
                   placeholder="Alt text"
                   aria-label="Alt text"
-                  className={`${inputCls} py-1.5 text-[13px]`}
+                  className={`${inputCls} py-1.5`}
                   onBlur={async (e) => { if (e.target.value !== m.alt) { await updateMediaAlt(m.id, e.target.value); toast("Alt text saved."); } }}
                 />
                 <p className="font-mono text-[11px] text-steel">

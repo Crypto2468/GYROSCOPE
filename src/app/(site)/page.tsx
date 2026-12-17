@@ -84,7 +84,7 @@ export default function HomePage() {
               <span className="text-slate">We build the structure that keeps you moving on the days you want to, and the days you don’t.</span>
             </h2>
           </Reveal>
-          <div className="mt-20 grid gap-10 md:grid-cols-3 lg:mt-24">
+          <div className="mt-20 grid grid-cols-1 gap-10 md:grid-cols-3 lg:mt-24">
             {principles.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.1} className="border-t-2 border-carbon pt-6">
                 <h3 className="label-mono text-carbon">{p.title}</h3>
@@ -123,7 +123,7 @@ export default function HomePage() {
 
       {/* D · WHY GYROSCOPE */}
       <section className="on-light bg-white text-carbon" aria-labelledby="why-title">
-        <div className="container-site section-y grid gap-14 lg:grid-cols-2 lg:gap-24">
+        <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
             <div className="lg:sticky lg:top-28">
               <SectionLabel index="03" tone="dark">Why GYROSCOPE</SectionLabel>
@@ -170,7 +170,7 @@ export default function HomePage() {
             </div>
             <DemoBadge />
           </div>
-          <div className="grid gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <BeforeAfter before={story.before} after={story.after} afterLabel={`Week ${story.weeks}`} alt={`${story.name} sample transformation`} />
             </div>
@@ -248,7 +248,7 @@ async function LatestArticles() {
     return <p className="text-[17px] text-iron">New articles are on the way. Check back soon.</p>;
   }
   return (
-    <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4" data-testid="latest-articles">
+    <div className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4" data-testid="latest-articles">
       {posts.map((p) => (
         <JournalCard key={p.id} post={p} />
       ))}

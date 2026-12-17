@@ -39,7 +39,7 @@ export function StoryGrid({ stories }: { stories: Story[] }) {
       <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.14em] text-steel" role="status">
         {shown.length} {shown.length === 1 ? "story" : "stories"}
       </p>
-      <ul className="mt-8 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((s) => (
           <li key={s.slug} className="group relative">
             <div className="grid grid-cols-2 gap-1 overflow-hidden">

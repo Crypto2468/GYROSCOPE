@@ -77,12 +77,12 @@ export function Header() {
       >
         Skip to content
       </a>
-      <nav aria-label="Main" className="container-site flex h-[76px] items-center justify-between gap-6">
+      <nav aria-label="Main" className="container-site flex h-[76px] items-center justify-between gap-3 sm:gap-6">
         <Link href="/" className="text-white" aria-label="GYROSCOPE home">
-          <Wordmark className="text-[24px]" />
+          <Wordmark className="text-[19px] min-[380px]:text-[22px] sm:text-[24px]" />
         </Link>
 
-        <ul className="hidden items-center gap-9 lg:flex">
+        <ul className="hidden items-center gap-9 whitespace-nowrap xl:flex">
           {site.nav.map((item) =>
             item.href === "/programmes" ? (
               <li key={item.href} onMouseEnter={openMega} onMouseLeave={closeMega} className="relative">
@@ -127,7 +127,7 @@ export function Header() {
           <button
             ref={menuButton}
             type="button"
-            className="flex h-11 w-11 flex-col items-center justify-center gap-[7px] border border-white/30 lg:hidden"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-[7px] border border-white/30 xl:hidden"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -150,7 +150,7 @@ export function Header() {
             transition={{ duration: 0.25 }}
             onMouseEnter={openMega}
             onMouseLeave={closeMega}
-            className="absolute inset-x-0 top-full hidden border-b border-graphite bg-carbon lg:block"
+            className="absolute inset-x-0 top-full hidden border-b border-graphite bg-carbon xl:block"
           >
             <div className="container-site grid grid-cols-12 gap-8 py-10">
               <div className="col-span-7">
@@ -213,7 +213,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 bottom-0 top-[76px] overflow-y-auto bg-carbon lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[76px] overflow-y-auto bg-carbon xl:hidden"
           >
             <div className="container-site flex min-h-full flex-col justify-between gap-12 py-10">
               <ul className="flex flex-col">

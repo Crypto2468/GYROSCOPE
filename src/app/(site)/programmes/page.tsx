@@ -47,7 +47,7 @@ export default function ProgrammesPage() {
             aria-labelledby={`${p.slug}-title`}
             className={cn("scroll-mt-36", light ? "on-light bg-fog text-carbon" : "bg-carbon")}
           >
-            <div className="container-site section-y grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className={cn("lg:col-span-6", light && "lg:order-2")}>
                 <div className={cn("relative aspect-[4/5] overflow-hidden lg:sticky lg:top-40", light ? "bg-[#d9d9d5]" : "bg-charcoal")}>
                   <Photo
@@ -64,7 +64,7 @@ export default function ProgrammesPage() {
                   <p className={cn("label-mono", light ? "text-slate" : "text-volt")}>
                     0{i + 1} / 0{programmes.length} · {p.meta}
                   </p>
-                  <h2 id={`${p.slug}-title`} className="display mt-5 text-[clamp(48px,5.6vw,88px)]">
+                  <h2 id={`${p.slug}-title`} className="display mt-5 text-[clamp(36px,12vw,56px)] md:text-[clamp(48px,5.6vw,88px)]">
                     {p.name}
                   </h2>
                   <p className={cn("mt-6 text-[18px] leading-relaxed", light ? "text-iron" : "text-ash")}>{p.description}</p>
@@ -81,7 +81,7 @@ export default function ProgrammesPage() {
                   </div>
                 </dl>
 
-                <div className="mt-10 grid gap-10 sm:grid-cols-2">
+                <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2">
                   <div>
                     <h3 className="label-mono">Benefits</h3>
                     <ul className="mt-4 space-y-3 text-[16px] leading-snug">

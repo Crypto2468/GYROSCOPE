@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 type T = { quote: string; name: string; detail: string };
@@ -9,10 +9,24 @@ export function TestimonialSlider({ items }: { items: T[] }) {
   const [i, setI] = useState(0);
   const reduce = useReducedMotion();
   const go = (d: number) => setI((v) => (v + d + items.length) % items.length);
+  // Horizontal swipe on touch screens.
+  const start = useRef<{ x: number; y: number } | null>(null);
   const t = items[i];
   return (
     <div aria-roledescription="carousel" aria-label="Client testimonials">
-      <div className="min-h-[260px] sm:min-h-[300px]" aria-live="polite">
+      <div
+        className="min-h-[260px] touch-pan-y sm:min-h-[300px]"
+        aria-live="polite"
+        onPointerDown={(e) => { if (e.pointerType !== "mouse") start.current = { x: e.clientX, y: e.clientY }; }}
+        onPointerUp={(e) => {
+          const s0 = start.current;
+          start.current = null;
+          if (!s0) return;
+          const dx = e.clientX - s0.x;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - s0.y)) go(dx < 0 ? 1 : -1);
+        }}
+        onPointerCancel={() => { start.current = null; }}
+      >
         <AnimatePresence mode="wait" initial={false}>
           <motion.figure
             key={i}

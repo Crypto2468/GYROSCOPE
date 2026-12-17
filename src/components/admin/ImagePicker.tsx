@@ -58,7 +58,7 @@ export function ImagePicker({ open, onClose, onPick, title }: { open: boolean; o
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="flex max-h-[85vh] w-full max-w-3xl flex-col border border-graphite bg-carbon outline-none">
+      <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="flex max-h-[85dvh] w-full max-w-3xl flex-col border border-graphite bg-carbon outline-none">
         <div className="flex items-center justify-between border-b border-graphite px-5 py-4">
           <h2 className="font-display text-[24px] font-extrabold uppercase">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close"><X /></button>

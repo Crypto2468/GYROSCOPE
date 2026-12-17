@@ -29,10 +29,10 @@ const steps = [
 export default function GetStartedPage(props: PageProps<"/get-started">) {
   return (
     <section className="bg-carbon pb-24 pt-36 sm:pt-44">
-      <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0">
+      <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0">
         <div className="lg:col-span-5 lg:row-start-1">
           <SectionLabel tone="accent">[ Get started ]</SectionLabel>
-          <h1 className="display mt-7 text-[clamp(56px,8vw,120px)] leading-[0.88]">Book your free consultation.</h1>
+          <h1 className="display mt-7 text-[clamp(44px,11vw,96px)] lg:text-[clamp(56px,5.6vw,92px)] leading-[0.88]">Book your free consultation.</h1>
           <p className="mt-8 max-w-[460px] text-[18px] leading-relaxed text-ash">
             No contracts to sign today and no hard sell. Just a proper conversation about where you are and where you want to be.
           </p>
@@ -49,7 +49,7 @@ export default function GetStartedPage(props: PageProps<"/get-started">) {
               </li>
             ))}
           </ol>
-          <dl className="mt-12 grid gap-5 border-t border-graphite pt-8 text-[15px] sm:grid-cols-2">
+          <dl className="mt-12 grid grid-cols-1 gap-5 border-t border-graphite pt-8 text-[15px] sm:grid-cols-2">
             <div><dt className="label-mono text-steel">Email</dt><dd className="mt-1"><a href={`mailto:${site.contact.email}`} className="hover:text-volt">{site.contact.email}</a></dd></div>
             <div><dt className="label-mono text-steel">Phone</dt><dd className="mt-1"><a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`} className="hover:text-volt">{site.contact.phone}</a></dd></div>
             <div><dt className="label-mono text-steel">Studio</dt><dd className="mt-1">{site.contact.address}</dd></div>

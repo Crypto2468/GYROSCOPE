@@ -38,7 +38,7 @@ export default function JournalPage(props: PageProps<"/journal">) {
       </section>
 
       <section className="border-t border-graphite bg-charcoal" aria-labelledby="nl">
-        <div className="container-site grid items-end gap-10 py-20 lg:grid-cols-2">
+        <div className="container-site grid grid-cols-1 items-end gap-10 py-20 lg:grid-cols-2">
           <h2 id="nl" className="display text-[clamp(40px,4.4vw,68px)]">Get the Journal, once a fortnight.</h2>
           <NewsletterForm />
         </div>
@@ -51,7 +51,7 @@ async function Featured() {
   const post = await getFeaturedPost();
   if (!post) return null;
   return (
-    <div className="grid gap-10 border-t border-graphite pt-10 lg:grid-cols-12" data-testid="featured-article">
+    <div className="grid grid-cols-1 gap-10 border-t border-graphite pt-10 lg:grid-cols-12" data-testid="featured-article">
       <p className="label-mono text-volt lg:col-span-12">Featured</p>
       <div className="lg:col-span-12">
         <JournalCard post={post} size="lg" tone="dark" priority />
@@ -70,7 +70,7 @@ async function JournalGrid({ searchParams }: { searchParams: PageProps<"/journal
       {posts.length === 0 ? (
         <p className="py-20 text-[18px] text-iron">No articles yet. Check back soon.</p>
       ) : (
-        <div className="mt-12 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3" data-testid="journal-grid">
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3" data-testid="journal-grid">
           {posts.map((p) => (
             <JournalCard key={p.id} post={p} />
           ))}
@@ -83,7 +83,7 @@ async function JournalGrid({ searchParams }: { searchParams: PageProps<"/journal
 
 function GridSkeleton() {
   return (
-    <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3" aria-hidden>
+    <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3" aria-hidden>
       {Array.from({ length: 6 }).map((_, i) => (
         <div key={i} className="space-y-4">
           <div className="aspect-[4/3] animate-pulse bg-fog" />

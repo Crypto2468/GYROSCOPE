@@ -8,13 +8,13 @@ export function Footer() {
   return (
     <footer className="border-t border-graphite bg-charcoal">
       <div className="container-site pb-10 pt-24">
-        <div className="grid gap-14 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="display text-[32px] leading-[1.05]">Training notes, once a fortnight.</p>
             <p className="mt-3 text-[15px] text-steel">Evidence-based advice from our coaches. No spam, unsubscribe any time.</p>
             <NewsletterForm className="mt-6" />
           </div>
-          <div className="grid grid-cols-2 gap-10 text-[15px] text-ash sm:grid-cols-4 lg:col-span-8 lg:pl-10">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 text-[15px] text-ash min-[360px]:grid-cols-2 sm:grid-cols-4 sm:gap-x-10 lg:col-span-8 lg:pl-10">
             <FooterCol title="Explore">
               <FooterLink href="/about">About</FooterLink>
               <FooterLink href="/programmes">Programmes</FooterLink>
@@ -54,7 +54,7 @@ export function Footer() {
 
         <p
           aria-hidden
-          className="display mt-24 select-none whitespace-nowrap text-[clamp(56px,15.4vw,236px)] leading-[0.8] tracking-[0.04em] text-[#222428]"
+          className="display mt-24 select-none whitespace-nowrap overflow-hidden text-[min(15.4vw,236px)] leading-[0.8] tracking-[0.04em] text-[#222428]"
         >
           GYROSCOPE
         </p>
@@ -73,7 +73,7 @@ export function Footer() {
 
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-3 [overflow-wrap:anywhere]">
       <span className="label-mono mb-1 text-[11px] text-steel">{title}</span>
       {children}
     </div>

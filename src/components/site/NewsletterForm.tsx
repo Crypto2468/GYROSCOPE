@@ -21,7 +21,7 @@ export function NewsletterForm({ className }: { className?: string }) {
           placeholder="Your email"
           aria-invalid={state.status === "error"}
           aria-describedby="newsletter-status"
-          className="min-w-0 flex-1 bg-transparent py-4 text-[16px] text-white placeholder:text-steel focus:outline-none"
+          className="w-0 min-w-0 flex-1 bg-transparent py-4 text-[16px] text-white placeholder:text-steel focus:outline-none"
         />
         <button
           type="submit"

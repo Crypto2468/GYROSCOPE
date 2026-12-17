@@ -194,7 +194,7 @@ export function PostEditor({ post, categories }: { post: EditorPost; categories:
             <label htmlFor="slug" className={labelCls}>URL slug</label>
             <div className="flex items-center border border-graphite bg-charcoal focus-within:border-volt">
               <span className="pl-3.5 text-[14px] text-steel">/journal/</span>
-              <input id="slug" value={slug} onChange={(ev) => { setSlugTouched(true); mark(setSlug)(slugify(ev.target.value)); }} className="w-full bg-transparent px-1 py-2.5 text-[15px] outline-none" {...e("slug")} />
+              <input id="slug" value={slug} onChange={(ev) => { setSlugTouched(true); mark(setSlug)(slugify(ev.target.value)); }} className="w-full bg-transparent px-1 py-2.5 text-[16px] outline-none" {...e("slug")} />
             </div>
             <FieldError id="slug-err" msg={errors.slug} />
           </div>
@@ -388,7 +388,7 @@ function Toolbar({ editor, onImage }: { editor: Editor | null; onImage: () => vo
             onKeyDown={(ev) => { if (ev.key === "Enter") { ev.preventDefault(); applyLink(); } if (ev.key === "Escape") setLinkOpen(false); }}
             placeholder="https://… or /programmes"
             aria-label="Link address"
-            className="flex-1 border border-[#ccc] bg-white px-2.5 py-1.5 text-[14px] outline-none focus:border-carbon"
+            className="flex-1 border border-[#ccc] bg-white px-2.5 py-1.5 text-[16px] outline-none focus:border-carbon"
           />
           <button type="button" onClick={applyLink} className="bg-carbon px-3 text-[13px] text-white">Apply</button>
         </div>

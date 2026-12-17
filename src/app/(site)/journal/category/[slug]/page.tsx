@@ -62,7 +62,7 @@ async function CategoryGrid({
   if (posts.length === 0) return <p className="py-20 text-[18px] text-iron">No articles in this category yet.</p>;
   return (
     <>
-      <div className="mt-12 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((p) => (
           <JournalCard key={p.id} post={p} />
         ))}

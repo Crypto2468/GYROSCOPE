@@ -95,7 +95,7 @@ export default function PersonalTrainingPage() {
         <div className="container-site section-y">
           <SectionLabel index="01" tone="dark">How it works</SectionLabel>
           <h2 id="how" className="display mt-6 text-[clamp(48px,6vw,96px)]">Five steps to start.</h2>
-          <ol className="mt-16 grid gap-10 md:grid-cols-5 md:gap-6">
+          <ol className="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-8 xl:grid-cols-5 xl:gap-6">
             {steps.map((s, i) => (
               <Reveal as="li" key={s.n} delay={i * 0.07} className="relative border-t-2 border-carbon pt-6">
                 <p className="font-mono text-[13px] text-slate">{s.n}</p>
@@ -112,7 +112,7 @@ export default function PersonalTrainingPage() {
         const flip = i % 2 === 1;
         return (
           <section key={f.key} className={cn(i % 2 ? "bg-charcoal" : "bg-carbon")} aria-labelledby={`f-${f.key}`}>
-            <div className="container-site grid items-center gap-12 py-[clamp(72px,8vw,128px)] lg:grid-cols-2 lg:gap-20">
+            <div className="container-site grid grid-cols-1 items-center gap-12 py-[clamp(72px,8vw,128px)] lg:grid-cols-2 lg:gap-20">
               <div className={cn("relative aspect-[5/4] overflow-hidden bg-graphite", flip && "lg:order-2")}>
                 <Photo src={f.image} alt="" fill sizes="(min-width:1024px) 45vw, 100vw" keepColor={f.key === "nutrition"} />
               </div>
@@ -137,7 +137,7 @@ export default function PersonalTrainingPage() {
 
       {/* Progress dashboard sample */}
       <section className="on-light bg-white text-carbon" aria-labelledby="tracking">
-        <div className="container-site section-y grid gap-14 lg:grid-cols-12">
+        <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="02" tone="dark">Progress, made visible</SectionLabel>
             <h2 id="tracking" className="display mt-6 text-[clamp(44px,5vw,80px)]">Every four weeks, a clear report.</h2>
@@ -176,7 +176,7 @@ export default function PersonalTrainingPage() {
 
       {/* FAQ */}
       <section className="bg-carbon" aria-labelledby="pt-faq">
-        <div className="container-site section-y grid gap-12 lg:grid-cols-12">
+        <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionLabel index="03">Questions</SectionLabel>
             <h2 id="pt-faq" className="display mt-6 text-[clamp(44px,5vw,80px)]">FAQ</h2>

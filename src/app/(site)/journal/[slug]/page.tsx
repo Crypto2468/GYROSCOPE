@@ -102,7 +102,7 @@ export default async function ArticlePage(props: PageProps<"/journal/[slug]">) {
           </div>
         )}
 
-        <div className="container-site grid gap-12 pb-24 pt-10 lg:grid-cols-12">
+        <div className="container-site grid grid-cols-1 gap-12 pb-24 pt-10 lg:grid-cols-12">
           <aside className="lg:col-span-3">
             <div className="lg:sticky lg:top-28">
               {toc.length > 1 && (
@@ -134,7 +134,7 @@ export default async function ArticlePage(props: PageProps<"/journal/[slug]">) {
           <div className="container-site section-y">
             <SectionLabel tone="dark">Keep reading</SectionLabel>
             <h2 id="related" className="display mt-5 text-[clamp(40px,4.4vw,68px)] text-carbon">Related articles</h2>
-            <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => <JournalCard key={p.id} post={p} />)}
             </div>
           </div>

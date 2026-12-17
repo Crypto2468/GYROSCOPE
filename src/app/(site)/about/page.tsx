@@ -39,7 +39,7 @@ export default function AboutPage() {
 
       {/* Story */}
       <section className="on-light bg-fog text-carbon" aria-labelledby="story">
-        <div className="container-site section-y grid gap-14 lg:grid-cols-12">
+        <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="01" tone="dark">Our story</SectionLabel>
             <h2 id="story" className="display mt-6 text-[clamp(44px,5.4vw,84px)]">
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
       {/* Mission & vision */}
       <section className="bg-carbon" aria-label="Mission and vision">
-        <div className="container-site section-y grid gap-px bg-graphite md:grid-cols-2">
+        <div className="container-site section-y grid grid-cols-1 gap-px bg-graphite md:grid-cols-2">
           {[
             { label: "Mission", title: "Make progress predictable.", text: "To give every client a clear plan, expert coaching and honest measurement, so that effort turns reliably into results." },
             { label: "Vision", title: "Strong for life.", text: "A community of people who are stronger, healthier and more confident at fifty than they were at thirty, and who know exactly how they got there." },
@@ -104,7 +104,7 @@ export default function AboutPage() {
       {/* Methodology */}
       <section className="bg-carbon" aria-labelledby="method">
         <div className="container-site section-y">
-          <div className="grid gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <SectionLabel index="03">Training methodology</SectionLabel>
               <h2 id="method" className="display mt-6 text-[clamp(48px,6vw,96px)]">
@@ -118,7 +118,7 @@ export default function AboutPage() {
               phases. You always know what you’re doing, why, and what comes next.
             </p>
           </div>
-          <ol className="mt-20 grid gap-px bg-graphite sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-20 grid grid-cols-1 gap-px bg-graphite sm:grid-cols-2 lg:grid-cols-4">
             {method.map((m, i) => (
               <Reveal as="li" key={m.n} delay={i * 0.08} className="relative bg-carbon p-8 pt-10">
                 <span className="absolute left-0 top-0 h-0.5 w-12 bg-volt" aria-hidden />
@@ -138,7 +138,7 @@ export default function AboutPage() {
           <h2 id="values" className="display mt-6 text-[clamp(48px,6vw,96px)]">
             What we stand on.
           </h2>
-          <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {values.map((v, i) => (
               <Reveal key={v.title} delay={(i % 3) * 0.08} className="border-t-2 border-carbon pt-6">
                 <p className="font-mono text-[12px] text-slate">0{i + 1}</p>
@@ -152,7 +152,7 @@ export default function AboutPage() {
 
       {/* Coaches */}
       <section className="bg-charcoal" aria-labelledby="coaches">
-        <div className="container-site section-y grid items-center gap-14 lg:grid-cols-2">
+        <div className="container-site section-y grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
           <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
             <Photo src={images.coachPortrait} alt="GYROSCOPE coach in the studio" fill sizes="(min-width:1024px) 45vw, 100vw" />
           </div>

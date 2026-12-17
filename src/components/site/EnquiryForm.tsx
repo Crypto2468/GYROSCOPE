@@ -45,7 +45,7 @@ export function EnquiryForm({ defaultGoal, defaultMessage }: { defaultGoal?: str
           {state.message}
         </div>
       )}
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={label}>Full name *</label>
           <input id="name" name="name" autoComplete="name" required defaultValue={v.name} className={field("name")} {...a("name")} />

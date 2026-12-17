@@ -15,7 +15,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={push}>
       {children}
-      <div aria-live="polite" className="fixed bottom-5 right-5 z-50 flex flex-col gap-2">
+      <div aria-live="polite" className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 right-5 z-50 flex flex-col items-end gap-2 sm:left-auto">
         {toasts.map((t) => (
           <p key={t.id} data-testid="toast" className={cn("max-w-sm border px-4 py-3 text-[14px] shadow-xl", t.tone === "ok" ? "border-volt/40 bg-carbon text-white" : "border-danger bg-carbon text-danger-soft")}>
             {t.text}

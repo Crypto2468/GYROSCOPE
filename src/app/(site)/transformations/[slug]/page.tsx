@@ -52,7 +52,7 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
       </section>
 
       <section className="bg-carbon pb-[clamp(88px,10vw,160px)]" aria-label="Before and after">
-        <div className="container-site grid gap-12 lg:grid-cols-12">
+        <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <BeforeAfter before={s.before} after={s.after} afterLabel={`Week ${s.weeks}`} alt={`${s.name} (stock image)`} />
             <p className="mt-3 text-[13px] text-steel">Stock images of a model, used as demonstration content. Not a client result.</p>

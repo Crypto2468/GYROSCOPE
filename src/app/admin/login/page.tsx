@@ -11,7 +11,7 @@ export default async function LoginPage(props: PageProps<"/admin/login">) {
   const sp = await props.searchParams;
   const next = typeof sp.next === "string" && sp.next.startsWith("/admin") && !sp.next.startsWith("//") ? sp.next : "/admin";
   return (
-    <main className="grid min-h-dvh place-items-center px-5 py-16">
+    <main className="grid grid-cols-1 min-h-dvh place-items-center px-5 py-16">
       <div className="w-full max-w-[420px]">
         <Wordmark className="text-[22px]" />
         <h1 className="display mt-12 text-[56px] leading-none">Admin sign in</h1>

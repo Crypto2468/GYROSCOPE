@@ -11,7 +11,7 @@ export function EnquiryActions({ id, status }: { id: string; status: "NEW" | "CO
       <select
         aria-label="Status"
         defaultValue={status}
-        className={`${inputCls} w-auto py-1.5 text-[13px]`}
+        className={`${inputCls} w-auto py-1.5`}
         onChange={async (e) => { await setEnquiryStatus(id, e.target.value as typeof status); router.refresh(); }}
       >
         <option value="NEW">New</option>

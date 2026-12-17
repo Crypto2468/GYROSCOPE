@@ -41,7 +41,7 @@ export function StatusPill({ status }: { status: keyof typeof tones }) {
 }
 
 export const inputCls =
-  "w-full border border-graphite bg-charcoal px-3.5 py-2.5 text-[15px] text-white placeholder:text-steel outline-none focus:border-volt aria-[invalid=true]:border-danger";
+  "w-full border border-graphite bg-charcoal px-3.5 py-2.5 text-[16px] text-white placeholder:text-steel outline-none focus:border-volt aria-[invalid=true]:border-danger";
 export const labelCls = "mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-steel";
 
 export function FieldError({ id, msg }: { id: string; msg?: string }) {
