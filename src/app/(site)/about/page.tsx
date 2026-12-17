@@ -1,7 +1,7 @@
 /**
  * ABOUT PAGE (/about)
- * Sections: Hero → Our story → Mission & vision → The method → Values →
- * Coaches → Call to action.
+ * Sections: Hero → Our story (editorial) → Mission & vision → Philosophy
+ * quote → The method (four phases) → Values → Coaches → Call to action.
  * EDIT HERE: all copy is written directly in this file; photos come from
  * src/content/images.ts.
  */
@@ -9,8 +9,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Photo } from "@/components/ui/Photo";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { Reveal, ScaleIn } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
 import { images } from "@/content/images";
 
 export const metadata: Metadata = {
@@ -42,146 +41,124 @@ export default function AboutPage() {
         lines={["Elite is", "a standard."]}
         intro="Performance Elite is Chris Labrooy’s coaching practice: structured training, measured progress and personal accountability for people who are ready to commit."
         image={images.aboutHero}
+        position="center 30%"
       />
 
-      {/* Story */}
-      {/* ═════ OUR STORY ═════ */}
-      <section className="on-light bg-fog text-carbon" aria-labelledby="story">
-        <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionLabel index="01" tone="dark">Our story</SectionLabel>
-            <h2 id="story" className="display mt-6 text-[clamp(26px,5.4vw,84px)] lg:text-[clamp(40px,3.8vw,64px)]">
-              Elite isn’t a level. It’s a habit.
-            </h2>
+      {/* ═════ OUR STORY — a heading, a narrow column of text, then one wide photograph ═════ */}
+      <section className="section-y" aria-labelledby="story">
+        <div className="container-site">
+          <h2 id="story" className="t-h1 max-w-[11em]">
+            Elite isn’t a level. <em>It’s a habit.</em>
+          </h2>
+          {/* PLACEHOLDER STORY — replace with Chris’s own story, background and qualifications. */}
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12">
+            <div className="space-y-6 text-[17px] leading-[1.75] text-ash sm:text-[18px] lg:col-span-6 lg:col-start-5">
+              <p className="text-[19px] text-bone sm:text-[21px]">
+                Chris Labrooy built Performance Elite on a simple observation: most people don’t fail because they lack motivation.
+                They fail because motivation is all they have.
+              </p>
+              <p>
+                When work gets busy or life gets loud, the plan disappears. Elite athletes don’t rely on motivation. They rely on a
+                coach, a plan and standards they meet every week. Performance Elite brings that same approach to anyone ready to commit,
+                whatever their starting point.
+              </p>
+              <p>
+                Today our coaches work one-to-one with clients in the studio and online, combining strength training, practical
+                nutrition and weekly accountability into one measured system.
+              </p>
+            </div>
           </div>
-          <div className="space-y-6 text-[16px] sm:text-[18px] leading-relaxed text-iron lg:col-span-6 lg:col-start-7 lg:pt-14">
-            {/* PLACEHOLDER STORY — replace with Chris’s own story, background and qualifications. */}
-            <p>
-              Chris Labrooy built Performance Elite on a simple observation: most people don’t fail because they lack motivation.
-              They fail because motivation is all they have. When work gets busy or life gets loud, the plan disappears.
-            </p>
-            <p>
-              Elite athletes don’t rely on motivation. They rely on a coach, a plan and standards they meet every week. Performance
-              Elite brings that same approach to anyone ready to commit, whatever their starting point.
-            </p>
-            <p>
-              Today our coaches work one-to-one with clients in the studio and online, combining strength training, practical
-              nutrition and weekly accountability into one measured system.
-            </p>
-          </div>
-        </div>
-        <div className="container-site pb-[clamp(88px,10vw,160px)]">
-          <div className="relative aspect-[21/9] overflow-hidden bg-graphite">
-            <ScaleIn className="absolute inset-0">
-              <Photo src={images.aboutStory} alt="Three people training with barbells in the studio" fill sizes="100vw" />
-            </ScaleIn>
+          <div className="relative mt-[clamp(48px,6vw,88px)] aspect-[4/3] overflow-hidden bg-charcoal sm:aspect-[16/9] lg:aspect-[21/9]">
+            <Photo src={images.aboutStory} alt="Three people training with barbells in the studio" fill sizes="(min-width:1280px) 1136px, 100vw" />
           </div>
         </div>
       </section>
 
-      {/* Mission & vision */}
       {/* ═════ MISSION AND VISION ═════ */}
-      <section className="bg-carbon" aria-label="Mission and vision">
-        <div className="container-site section-y grid grid-cols-1 gap-px bg-graphite md:grid-cols-2">
+      <section className="border-t rule" aria-label="Mission and vision">
+        <div className="container-site section-y grid grid-cols-1 gap-x-16 gap-y-16 md:grid-cols-2">
           {[
             { label: "Mission", title: "Make progress predictable.", text: "To give every client a clear plan, expert coaching and honest measurement, so that effort turns reliably into results." },
             { label: "Vision", title: "Strong for life.", text: "A community of people who are stronger, healthier and more confident at fifty than they were at thirty, and who know exactly how they got there." },
           ].map((b) => (
-            <Reveal key={b.label} className="bg-carbon p-8 sm:p-12 lg:p-16">
+            <div key={b.label}>
               <p className="label-mono text-gold">{b.label}</p>
-              <h3 className="display mt-6 text-[clamp(26px,4.4vw,68px)]">{b.title}</h3>
-              <p className="mt-6 max-w-md text-[16px] sm:text-[18px] leading-relaxed text-ash">{b.text}</p>
-            </Reveal>
+              <h3 className="t-h2 mt-5">{b.title}</h3>
+              <p className="t-body mt-5 max-w-[26em]">{b.text}</p>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* Philosophy quote */}
-      {/* ═════ PHILOSOPHY QUOTE ═════ */}
-      <section className="border-y border-graphite bg-charcoal" aria-labelledby="philosophy">
-        <div className="container-site section-y">
-          <SectionLabel index="02">
-            <span id="philosophy">Fitness philosophy</span>
-          </SectionLabel>
+      {/* ═════ PHILOSOPHY — one large quotation ═════ */}
+      <section className="bg-charcoal" aria-label="Fitness philosophy">
+        <div className="container-site section-y text-center">
           <Reveal>
-            <p className="display mt-10 max-w-[1200px] text-[clamp(26px,4.8vw,72px)] font-medium normal-case! italic leading-[1.04]">
+            <p className="t-quote mx-auto max-w-[22em]">
               Train for strength. Eat for the life you actually live. Measure everything that matters. Repeat for years.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* Methodology */}
       {/* ═════ THE METHOD — assess, build, load, sustain ═════ */}
-      <section className="bg-carbon" aria-labelledby="method">
-        <div className="container-site section-y">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <SectionLabel index="03">Training methodology</SectionLabel>
-              <h2 id="method" className="display mt-6 text-[clamp(29px,6vw,96px)]">
-                Four phases.
-                <br />
-                No guesswork.
-              </h2>
-            </div>
-            <p className="text-[16px] sm:text-[18px] leading-relaxed text-ash lg:col-span-5 lg:col-start-8 lg:pt-12">
-              Every Performance Elite programme, from a 12-week strength block to ongoing personal training, moves through the same four
-              phases. You always know what you’re doing, why, and what comes next.
+      <section className="section-y" aria-labelledby="method">
+        <div className="container-site">
+          <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
+            <h2 id="method" className="t-h1">
+              Four phases. <em>No guesswork.</em>
+            </h2>
+            <p className="t-lead max-w-[26em]">
+              Every programme, from a 12-week strength block to ongoing personal training, moves through the same four phases.
             </p>
           </div>
-          <ol className="mt-20 grid grid-cols-1 gap-px bg-graphite sm:grid-cols-2 lg:grid-cols-4">
-            {method.map((m, i) => (
-              <Reveal as="li" key={m.n} delay={i * 0.08} className="relative bg-carbon p-8 pt-10">
-                <span className="absolute left-0 top-0 h-0.5 w-12 bg-gold" aria-hidden />
-                <p className="font-mono text-[13px] text-gold">{m.n}</p>
-                <h3 className="display mt-4 text-[30px] sm:text-[clamp(28px,2.8vw,44px)]">{m.name}</h3>
-                <p className="mt-4 text-[16px] leading-relaxed text-ash">{m.text}</p>
-              </Reveal>
+          <ol className="mt-[clamp(48px,6vw,88px)] grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {method.map((m) => (
+              <li key={m.n} className="border-t border-gold/60 pt-6">
+                <p className="text-[13px] tabular-nums tracking-[0.18em] text-gold">{m.n}</p>
+                <h3 className="t-h2 mt-4">{m.name}</h3>
+                <p className="t-body mt-4">{m.text}</p>
+              </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* Values */}
-      {/* ═════ VALUES ═════ */}
-      <section className="on-light bg-bone text-carbon" aria-labelledby="values">
+      {/* ═════ VALUES — a plain two-column list ═════ */}
+      <section className="border-t rule bg-charcoal" aria-labelledby="values">
         <div className="container-site section-y">
-          <SectionLabel index="04" tone="dark">Brand values</SectionLabel>
-          <h2 id="values" className="display mt-6 text-[clamp(29px,6vw,96px)]">
-            What we stand on.
+          <h2 id="values" className="t-h2">
+            What we <em>stand on.</em>
           </h2>
-          <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((v, i) => (
-              <Reveal key={v.title} delay={(i % 3) * 0.08} className="border-t-2 border-carbon pt-6">
-                <p className="font-mono text-[12px] text-slate">0{i + 1}</p>
-                <h3 className="mt-3 font-display text-[26px] sm:text-[34px] font-semibold uppercase leading-none">{v.title}</h3>
-                <p className="mt-4 text-[16px] sm:text-[17px] leading-relaxed text-iron">{v.text}</p>
-              </Reveal>
+          <dl className="mt-[clamp(32px,4vw,56px)] border-b rule">
+            {values.map((v) => (
+              <div key={v.title} className="grid grid-cols-1 gap-x-12 gap-y-3 border-t rule py-7 md:grid-cols-12">
+                <dt className="t-h3 md:col-span-4">{v.title}</dt>
+                <dd className="t-body max-w-[34em] md:col-span-7 md:col-start-6">{v.text}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Coaches */}
       {/* ═════ COACHES ═════ */}
-      <section className="bg-charcoal" aria-labelledby="coaches">
-        <div className="container-site section-y grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
-            <Photo src={images.coachPortrait} alt="Performance Elite coach in the studio" fill sizes="(min-width:1024px) 45vw, 100vw" />
+      <section className="section-y" aria-labelledby="coaches">
+        <div className="container-site grid grid-cols-1 items-center gap-x-20 gap-y-12 lg:grid-cols-12">
+          <div className="relative aspect-[4/5] overflow-hidden bg-charcoal lg:col-span-5">
+            <Photo src={images.coachPortrait} alt="Performance Elite coach in the studio" fill sizes="(min-width:1024px) 40vw, 100vw" />
           </div>
-          <div>
-            <SectionLabel index="05">Our coaches</SectionLabel>
-            <h2 id="coaches" className="display mt-6 text-[clamp(26px,5vw,80px)]">
-              Coaching is a craft.
+          <div className="lg:col-span-6 lg:col-start-7">
+            <h2 id="coaches" className="t-h1">
+              Coaching is <em>a craft.</em>
             </h2>
-            <p className="mt-6 max-w-lg text-[16px] sm:text-[18px] leading-relaxed text-ash">
-              Every Performance Elite coach holds recognised qualifications in personal training and nutrition, completes ongoing education
-              every year, and is reviewed on one thing above all: the progress of the people they coach.
+            <p className="t-lead mt-6">
+              Every Performance Elite coach holds recognised qualifications in personal training and nutrition, completes ongoing
+              education every year, and is reviewed on one thing above all: the progress of the people they coach.
             </p>
-            <ul className="mt-8 space-y-3 font-mono text-[13px] uppercase tracking-[0.12em]">
+            <ul className="mt-9 border-t rule">
               {["Level 3+ personal training qualification", "Nutrition coaching certification", "Ongoing education every quarter", "First aid and CPR certified"].map((x) => (
-                <li key={x} className="flex gap-3">
-                  <span className="text-gold">—</span>
+                <li key={x} className="flex gap-4 border-b rule py-4 text-[16px] text-bone">
+                  <span aria-hidden className="mt-[0.65em] h-1 w-1 shrink-0 rounded-full bg-gold" />
                   {x}
                 </li>
               ))}

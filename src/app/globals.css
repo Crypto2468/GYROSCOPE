@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
-/* ─── Performance Elite design tokens ─────────────────────────────────────────────
+/* ─── Chris Labrooy | Performance Elite — design system ───────────────────────────
    GLOBAL STYLES. Change a colour here and it updates across the whole site.
    Each colour becomes a class: --color-gold → bg-gold / text-gold / border-gold.
-   carbon…bone = the black-to-off-white scale; gold = the lime accent
-   (buttons, highlights); gold-soft = hover state; danger = error messages.
+   carbon…bone = the black-to-off-white scale; gold = the single accent
+   (primary button, one italic word per heading, small markers).
    ───────────────────────────────────────────────────────────────────────── */
 @theme {
   /* Colours: warm blacks, warm neutrals and a muted gold accent */
@@ -24,16 +24,16 @@
   --color-danger-soft: #ff8a7d;
 
   /* Fonts (loaded in src/app/layout.tsx): display = Bodoni Moda serif for
-     headings, sans = Jost for body text. "mono" is kept as a name for small
-     labels and numbers, and now uses Jost with even-width digits. */
+     headings, sans = Jost for body text and small labels. */
   --font-display: var(--font-display-face), "Didot", "Bodoni 72", Georgia, serif;
   --font-sans: var(--font-body-face), system-ui, sans-serif;
   --font-mono: var(--font-body-face), system-ui, sans-serif;
 
-  /* Corner radius, animation easing and maximum page width */
   --radius-xs: 2px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --container-site: 1440px;
+
+  /* One page width, one side padding, one vertical rhythm. */
+  --container-site: 1280px;
 }
 
 /* ─── Base: page defaults, focus outlines for keyboard users ─────────────── */
@@ -42,9 +42,10 @@
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
   }
   body {
-    @apply bg-carbon font-sans text-white antialiased;
+    @apply bg-carbon font-sans text-bone antialiased;
     text-rendering: optimizeLegibility;
   }
   ::selection {
@@ -58,15 +59,11 @@
   .font-display {
     font-variation-settings: "opsz" 16;
   }
-
 }
 
-/* ─── ALTERNATE SECTIONS (class "on-light") ─────────────────────────────
-   The site is about 80% black. Sections marked "on-light" were light in the
-   original design; these rules turn them into a slightly lifted warm black
-   (#14120f) with ivory text, so the classes inside them (text-carbon,
-   border-carbon, bg-fog, text-iron, ...) keep working without edits.
-   To bring back light sections, delete this block. */
+/* ─── ADMIN PREVIEW ONLY (class "on-light") ───────────────────────────────
+   The admin article preview still uses these rules to show an article on a
+   lifted warm black. The public site no longer uses them. */
 .on-light {
   --color-fog: #14120f;
   --color-bone: #14120f;
@@ -76,7 +73,7 @@
   --rule: rgba(241, 234, 219, 0.14);
   color: var(--ink);
 }
-.on-light .text-carbon:not(.btn-sheen):not([class*="bg-gold"]),
+.on-light .text-carbon:not([class*="bg-gold"]),
 .on-light .hover\:text-carbon:hover,
 .on-light .focus\:text-carbon:focus {
   color: var(--ink);
@@ -90,220 +87,168 @@
 .on-light .border-carbon\/30 {
   border-color: var(--rule);
 }
+.on-light .accent {
+  color: #9c7a35;
+}
 
-/* ─── Reusable helpers: .container-site (page width + side padding),
-   .section-y (vertical section spacing), .label-mono, .display (big headings) */
+/* ─── Layout helpers ──────────────────────────────────────────────────────
+   .container-site  page width + side padding (every section uses it)
+   .section-y       standard vertical spacing between sections
+   .section-tight   a tighter version for short sections
+   ───────────────────────────────────────────────────────────────────────── */
 @layer utilities {
   .container-site {
     width: 100%;
     max-width: var(--container-site);
     margin-inline: auto;
-    padding-inline: clamp(20px, 4vw, 56px);
+    padding-inline: clamp(20px, 5vw, 72px);
   }
   .section-y {
-    padding-block: clamp(88px, 10vw, 160px);
+    padding-block: clamp(80px, 10vw, 144px);
   }
+  .section-tight {
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+  /* Small spaced capitals: used sparingly, for one eyebrow or metadata line. */
   .label-mono {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 500;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
   }
-  /* Even-width numbers wherever the "mono" font is used (counters, stats). */
   .font-mono {
     font-variant-numeric: tabular-nums;
   }
+  /* Legacy all-caps heading style (admin screens). */
   .display {
     font-family: var(--font-display);
-    /* Bodoni's hairlines get very thin at large sizes; a smaller optical
-       size keeps every stroke visible. */
     font-variation-settings: "opsz" 16;
     font-weight: 600;
     text-transform: uppercase;
     line-height: 0.98;
     letter-spacing: 0.005em;
-    /* Words are never split. Long CMS titles get "break-words" where they are shown. */
   }
 }
 
-/* ─── Luxury details ─────────────────────────────────────────────────────
-   .gold-metal    metallic gold text (use on dark backgrounds)
-   .accent        italic serif accent word inside headings, e.g. <em className="accent">
-   .hairline-gold thin gold line that fades out at both ends
-   .grain         fine film-grain texture laid over the whole site
-   .btn-sheen     light sweep across gold buttons on hover
-   .marquee       slow scrolling ribbon of words
+/* ─── Public type scale ───────────────────────────────────────────────────
+   One serif (Bodoni Moda) for headings in sentence case, one sans (Jost)
+   for everything else. Sizes are fluid: they step down smoothly from desktop
+   to phone, so a heading never needs a per-page override.
+     t-hero   the home headline only
+     t-h1     page titles and big statements
+     t-h2     section headings
+     t-h3     item titles
+     t-lead   the intro paragraph under a heading
+   Gold is used on one italic word per heading (<em>), nowhere else in type.
    ───────────────────────────────────────────────────────────────────────── */
 @layer components {
-  .gold-metal {
-    background: linear-gradient(100deg, #dcbc78 0%, #efd89c 35%, #fbefc8 50%, #e8cc88 70%, #d6b46c 100%);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .t-hero,
+  .t-h1,
+  .t-h2,
+  .t-h3,
+  .t-quote {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 18;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
   }
+  .t-hero {
+    font-size: clamp(52px, 9.4vw, 148px);
+    line-height: 0.96;
+  }
+  .t-h1 {
+    font-size: clamp(40px, 6.6vw, 96px);
+    line-height: 1;
+  }
+  .t-h2 {
+    font-size: clamp(32px, 4.4vw, 62px);
+    line-height: 1.06;
+  }
+  .t-h3 {
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+  .t-quote {
+    font-size: clamp(26px, 3.6vw, 52px);
+    line-height: 1.16;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .t-hero em,
+  .t-h1 em,
+  .t-h2 em,
+  .t-h3 em,
+  .t-quote em,
   .accent {
     font-style: italic;
-    font-weight: 700;
-    letter-spacing: 0;
-    /* Small optical size = sturdier thin strokes, so gold words stay
-       readable over photos. */
-    font-variation-settings: "opsz" 12;
+    font-weight: 500;
+    color: var(--color-gold);
+    letter-spacing: -0.005em;
   }
-  .on-light .accent {
-    color: #9c7a35;
+  .t-lead {
+    font-size: clamp(17px, 1.5vw, 20px);
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--color-ash);
+    max-width: 34em;
   }
-  .hairline-gold {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(200, 164, 92, 0.7) 20%, rgba(200, 164, 92, 0.7) 80%, transparent);
+  .t-body {
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--color-ash);
   }
-  .grain {
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    opacity: 0.045;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  .gold-metal {
+    color: var(--color-gold);
   }
-  .btn-sheen {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
+  /* Text link with a gold underline that fills on hover. */
+  .link-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75em;
+    padding-block: 0.4em;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-bone);
+    background: linear-gradient(var(--color-gold), var(--color-gold)) left bottom / 100% 1px no-repeat;
+    transition: color 0.25s, background-size 0.4s var(--ease-out-expo);
   }
-  .btn-sheen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(115deg, transparent 30%, rgba(255, 245, 215, 0.55) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform 0.9s var(--ease-out-expo);
-  }
-  .btn-sheen:hover::after {
-    transform: translateX(120%);
-  }
-  .marquee {
-    display: flex;
-    width: max-content;
-    animation: marquee 48s linear infinite;
-  }
-  .kenburns {
-    animation: kenburns 2.6s var(--ease-out-expo) both;
-  }
-  .scroll-cue {
-    animation: scroll-cue 2.4s var(--ease-out-expo) infinite;
-  }
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@keyframes kenburns {
-  from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-@keyframes scroll-cue {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  45% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  55% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
+  .link-line:hover {
+    color: var(--color-gold);
   }
 }
 
-/* ─── Home hero crest (components/site/Crest.tsx) ────────────────────────
-   The ring of words turns once every 90 seconds. */
-@layer components {
-  .crest-spin {
-    transform-origin: 200px 200px;
-    animation: crest-spin 90s linear infinite;
-  }
-}
-@keyframes crest-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .crest-spin {
-    animation: none !important;
-  }
-}
-
-/* ─── First-visit intro: wordmark draws in, then the curtain lifts.
-   Shown once per browser tab session (see components/site/Intro.tsx). It
-   finishes on its own with CSS, so the page never gets stuck behind it. */
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-carbon);
-  animation: intro-out 0.9s var(--ease-out-expo) 1.25s forwards;
-  pointer-events: none;
-}
-.intro-mark {
-  animation: intro-in 1.1s var(--ease-out-expo) both;
-}
-.intro-line {
-  animation: intro-line 1.1s var(--ease-out-expo) 0.15s both;
-  transform-origin: left;
-}
-html[data-intro-seen] .intro {
-  display: none;
-}
-@keyframes intro-in {
+/* ─── Scroll-in for key blocks ────────────────────────────────────────────
+   Pure CSS, so content is never hidden while JavaScript loads. Browsers that
+   don't support scroll-driven animation simply show the content immediately;
+   visitors who prefer reduced motion never see the movement. */
+@keyframes reveal-in {
   from {
     opacity: 0;
-    letter-spacing: 0.4em;
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
+    transform: none;
   }
 }
-@keyframes intro-line {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-@keyframes intro-out {
-  to {
-    transform: translateY(-100%);
-    visibility: hidden;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 38%;
+    }
   }
 }
 
-/* Lenis smooth scrolling (components/site/SmoothScroll.tsx) */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
+/* Hairline between related blocks. */
+.rule {
+  border-color: rgba(238, 232, 219, 0.14);
 }
 
 /* ─── Respect visitors who turn off animations in their device settings ── */
@@ -318,16 +263,13 @@ html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .intro {
-    display: none;
-  }
 }
 
 /* ─── Article body (rendered from the CMS) ────────────────────────────────
    Typography for Journal articles written in the admin editor: headings,
    paragraphs, links, lists, quotes, images. Edit here to restyle articles. */
 .prose-elite {
-  color: var(--color-iron);
+  color: var(--color-ash);
   font-size: 17px;
   line-height: 1.75;
 }
@@ -344,7 +286,7 @@ html.lenis body {
   font-weight: 600;
   font-size: clamp(28px, 3vw, 38px);
   line-height: 1.12;
-  color: var(--ink, var(--color-carbon));
+  color: var(--ink, var(--color-bone));
   margin-top: 1.8em;
   scroll-margin-top: 110px;
 }
@@ -353,12 +295,12 @@ html.lenis body {
   font-weight: 600;
   font-size: 24px;
   line-height: 1.2;
-  color: var(--ink, var(--color-carbon));
+  color: var(--ink, var(--color-bone));
   margin-top: 1.6em;
   scroll-margin-top: 110px;
 }
 .prose-elite a {
-  color: var(--ink, var(--color-carbon));
+  color: var(--ink, var(--color-bone));
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -367,7 +309,7 @@ html.lenis body {
   text-decoration-thickness: 2px;
 }
 .prose-elite strong {
-  color: var(--ink, var(--color-carbon));
+  color: var(--ink, var(--color-bone));
   font-weight: 600;
 }
 .prose-elite ul,
@@ -394,7 +336,7 @@ html.lenis body {
   font-style: italic;
   font-size: clamp(22px, 2.4vw, 30px);
   line-height: 1.3;
-  color: var(--ink, var(--color-carbon));
+  color: var(--ink, var(--color-bone));
 }
 .prose-elite blockquote p {
   margin: 0;
@@ -406,13 +348,13 @@ html.lenis body {
 }
 .prose-elite hr {
   border: 0;
-  border-top: 1px solid var(--rule, #ddd5c4);
+  border-top: 1px solid var(--rule, rgba(238, 232, 219, 0.14));
   margin-block: 2.5em;
 }
 .prose-elite code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--color-fog);
+  background: var(--color-graphite);
   padding: 0.1em 0.35em;
 }
 

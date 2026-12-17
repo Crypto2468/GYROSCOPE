@@ -38,14 +38,14 @@ export function BeforeAfter({
       onPointerUp={() => { dragging.current = false; }}
       onPointerCancel={() => { dragging.current = false; }}
     >
-      <Image src={after} alt={`${alt}: after`} fill sizes={sizes} draggable={false} className="object-cover grayscale contrast-[1.05]" />
+      <Image src={after} alt={`${alt}: after`} fill sizes={sizes} draggable={false} className="object-cover grayscale-[0.85] sepia-[0.15] contrast-[1.05]" />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-        <Image src={before} alt={`${alt}: before`} fill sizes={sizes} draggable={false} className="object-cover grayscale brightness-[0.85]" />
+        <Image src={before} alt={`${alt}: before`} fill sizes={sizes} draggable={false} className="object-cover grayscale-[0.85] sepia-[0.15] brightness-[0.9]" />
       </div>
-      <span className="absolute left-4 top-4 bg-carbon px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em]">{beforeLabel}</span>
-      <span className="absolute right-4 top-4 bg-gold px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-carbon">{afterLabel}</span>
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 z-[1] w-0.5 -translate-x-1/2 bg-gold" style={{ left: `${pos}%` }}>
-        <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-[16px] font-semibold text-carbon">
+      <span className="absolute bottom-4 left-4 text-[12px] uppercase tracking-[0.18em] text-bone drop-shadow">{beforeLabel}</span>
+      <span className="absolute bottom-4 right-4 text-[12px] uppercase tracking-[0.18em] text-gold drop-shadow">{afterLabel}</span>
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 z-[1] w-px -translate-x-1/2 bg-gold" style={{ left: `${pos}%` }}>
+        <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-gold bg-carbon/70 text-[15px] text-gold backdrop-blur-sm">
           ↔
         </span>
       </div>

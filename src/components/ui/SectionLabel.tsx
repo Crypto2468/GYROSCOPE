@@ -1,30 +1,19 @@
 /**
- * Small spaced-out label above headings, e.g. "02 ── PROGRAMMES"
- * (the number, a short gold rule, then the text).
+ * Small spaced-out label above a heading. Used sparingly: only where a
+ * heading needs a short category, not on every section.
  */
 import { cn } from "@/lib/cn";
 
 export function SectionLabel({
-  index,
   children,
   className,
   tone = "muted",
 }: {
+  /** Kept for older call sites; no longer shown. */
   index?: string;
   children: React.ReactNode;
   className?: string;
   tone?: "muted" | "accent" | "dark";
 }) {
-  const color = tone === "accent" ? "text-gold" : tone === "dark" ? "text-slate" : "text-steel";
-  return (
-    <p className={cn("label-mono flex items-center", color, className)}>
-      {index ? (
-        <>
-          <span className="text-gold">{index}</span>
-          <span aria-hidden className="mx-3 inline-block h-px w-8 bg-gold/60" />
-        </>
-      ) : null}
-      <span>{children}</span>
-    </p>
-  );
+  return <p className={cn("label-mono", tone === "accent" ? "text-gold" : "text-steel", className)}>{children}</p>;
 }

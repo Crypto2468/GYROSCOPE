@@ -11,10 +11,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
 import { programmes } from "@/content/programmes";
 import { images } from "@/content/images";
-import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: "Programmes",
@@ -30,135 +28,121 @@ export default function ProgrammesPage() {
         lines={["Six ways", "to train."]}
         intro="Every programme uses the same method: assess, build, load, sustain. Choose the format and focus that fit your goal, and we’ll do the rest."
         image={images.method}
+        position="center 35%"
       />
 
       {/* Sticky in-page index */}
-      <nav aria-label="Programmes on this page" className="sticky top-[76px] z-30 border-b border-graphite bg-carbon/95 backdrop-blur">
-        <ul className="container-site flex gap-7 overflow-x-auto py-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ash [scrollbar-width:none]">
-          {programmes.map((p, i) => (
+      <nav aria-label="Programmes on this page" className="sticky top-[72px] z-30 border-b border-bone/10 bg-carbon/95 backdrop-blur-sm">
+        <ul className="container-site flex gap-8 overflow-x-auto [scrollbar-width:none]">
+          {programmes.map((p) => (
             <li key={p.slug} className="shrink-0">
-              <a href={`#${p.slug}`} className="hover:text-gold">
-                <span className="text-slate">0{i + 1}</span> {p.name}
+              <a href={`#${p.slug}`} className="flex min-h-12 items-center text-[12px] font-medium uppercase tracking-[0.16em] text-ash transition-colors hover:text-gold">
+                {p.name}
               </a>
             </li>
           ))}
         </ul>
       </nav>
 
-      {programmes.map((p, i) => {
-        const light = i % 2 === 1;
-        return (
-          /* ═════ ONE BLOCK PER PROGRAMME (content from src/content/programmes.ts) ═════ */
-          <section
-            key={p.slug}
-            id={p.slug}
-            aria-labelledby={`${p.slug}-title`}
-            className={cn("scroll-mt-36", light ? "on-light bg-fog text-carbon" : "bg-carbon")}
-          >
-            <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-              <div className={cn("lg:col-span-6", light && "lg:order-2")}>
-                <div className={cn("relative aspect-[4/5] overflow-hidden lg:sticky lg:top-40", light ? "bg-graphite" : "bg-charcoal")}>
-                  <Photo
-                    src={images.programmes[p.slug]}
-                    alt={`${p.name} at Performance Elite`}
-                    fill
-                    sizes="(min-width:1024px) 45vw, 100vw"
-                    keepColor={p.slug === "nutrition-guidance"}
-                  />
-                </div>
-              </div>
-              <div className={cn("lg:col-span-6", light && "lg:order-1")}>
-                <Reveal>
-                  <p className={cn("label-mono", light ? "text-slate" : "text-gold")}>
-                    0{i + 1} / 0{programmes.length} · {p.meta}
-                  </p>
-                  <h2 id={`${p.slug}-title`} className="display mt-5 text-[min(56px,calc((100vw_-_40px)/12))] md:text-[clamp(26px,3.3vw,52px)]">
-                    {p.name}
-                  </h2>
-                  <p className={cn("mt-6 text-[16px] sm:text-[18px] leading-relaxed", light ? "text-iron" : "text-ash")}>{p.description}</p>
-                </Reveal>
-
-                <dl className={cn("mt-10 grid grid-cols-2 border-t font-mono text-[12px] uppercase tracking-[0.12em]", light ? "border-carbon/20" : "border-graphite")}>
-                  <div className={cn("border-b py-4 pr-4", light ? "border-carbon/20" : "border-graphite")}>
-                    <dt className={light ? "text-slate" : "text-steel"}>Duration</dt>
-                    <dd className="mt-1.5">{p.duration}</dd>
-                  </div>
-                  <div className={cn("border-b py-4 pl-4", light ? "border-carbon/20" : "border-graphite")}>
-                    <dt className={light ? "text-slate" : "text-steel"}>Format</dt>
-                    <dd className="mt-1.5">{p.format}</dd>
-                  </div>
-                </dl>
-
-                <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2">
-                  <div>
-                    <h3 className="label-mono">Benefits</h3>
-                    <ul className="mt-4 space-y-3 text-[16px] leading-snug">
-                      {p.benefits.map((b) => (
-                        <li key={b} className="flex gap-3">
-                          <span aria-hidden className={light ? "text-carbon" : "text-gold"}>+</span>
-                          <span className={light ? "text-iron" : "text-ash"}>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="label-mono">Who it’s for</h3>
-                    <ul className="mt-4 space-y-3 text-[16px] leading-snug">
-                      {p.audience.map((a) => (
-                        <li key={a} className="flex gap-3">
-                          <span aria-hidden className={light ? "text-slate" : "text-steel"}>—</span>
-                          <span className={light ? "text-iron" : "text-ash"}>{a}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="mt-12 flex flex-wrap gap-3.5">
-                  <ButtonLink href={`/get-started?programme=${p.slug}`} variant={light ? "dark" : "primary"} arrow>
-                    Start {p.name}
-                  </ButtonLink>
-                  <ButtonLink href={`/programmes/${p.slug}`} variant={light ? "outline-dark" : "ghost"}>
-                    Programme details
-                  </ButtonLink>
-                </div>
+      {/* ═════ ONE BLOCK PER PROGRAMME (content from src/content/programmes.ts) ═════ */}
+      {programmes.map((p, i) => (
+        <section key={p.slug} id={p.slug} aria-labelledby={`${p.slug}-title`} className="scroll-mt-28 border-b rule last:border-b-0">
+          <div className="container-site grid grid-cols-1 gap-x-16 gap-y-10 py-[clamp(56px,7vw,104px)] lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="label-mono text-gold">
+                {String(i + 1).padStart(2, "0")} · {p.meta}
+              </p>
+              <h2 id={`${p.slug}-title`} className="t-h1 mt-4 text-[clamp(36px,4.6vw,64px)]">
+                {p.name}
+              </h2>
+              <div className="relative mt-8 aspect-[4/3] overflow-hidden bg-charcoal">
+                <Photo
+                  src={images.programmes[p.slug]}
+                  alt={`${p.name} at Performance Elite`}
+                  fill
+                  sizes="(min-width:1024px) 40vw, 100vw"
+                  keepColor={p.slug === "nutrition-guidance"}
+                />
               </div>
             </div>
-          </section>
-        );
-      })}
+            <div className="lg:col-span-6 lg:col-start-7 lg:pt-10">
+              <p className="t-lead text-bone/90">{p.description}</p>
+              <dl className="mt-8 grid grid-cols-2 gap-x-8 border-t rule pt-6 text-[15px]">
+                <div>
+                  <dt className="text-[12px] uppercase tracking-[0.16em] text-steel">Duration</dt>
+                  <dd className="mt-1.5 text-bone">{p.duration}</dd>
+                </div>
+                <div>
+                  <dt className="text-[12px] uppercase tracking-[0.16em] text-steel">Format</dt>
+                  <dd className="mt-1.5 text-bone">{p.format}</dd>
+                </div>
+              </dl>
+              <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-8 border-t rule pt-6 sm:grid-cols-2">
+                <div>
+                  <h3 className="text-[12px] uppercase tracking-[0.16em] text-steel">Benefits</h3>
+                  <ul className="mt-4 space-y-3 text-[15.5px] leading-snug text-ash">
+                    {p.benefits.map((b) => (
+                      <li key={b} className="flex gap-3">
+                        <span aria-hidden className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-gold" />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="text-[12px] uppercase tracking-[0.16em] text-steel">Who it’s for</h3>
+                  <ul className="mt-4 space-y-3 text-[15.5px] leading-snug text-ash">
+                    {p.audience.map((a) => (
+                      <li key={a} className="flex gap-3">
+                        <span aria-hidden className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-steel" />
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+                <ButtonLink href={`/get-started?programme=${p.slug}`} arrow className="w-full sm:w-auto">
+                  Start {p.name}
+                </ButtonLink>
+                <ButtonLink href={`/programmes/${p.slug}`} variant="text">
+                  Programme details
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+        </section>
+      ))}
 
-      {/* Comparison */}
       {/* ═════ COMPARISON TABLE ═════ */}
-      <section className="bg-charcoal" aria-labelledby="compare">
+      <section className="border-t rule bg-charcoal" aria-labelledby="compare">
         <div className="container-site section-y">
-          <p className="label-mono text-steel">Compare</p>
-          <h2 id="compare" className="display mt-6 text-[clamp(26px,5.4vw,84px)]">
-            Which programme fits?
+          <h2 id="compare" className="t-h2">
+            Which programme <em>fits?</em>
           </h2>
-          <div className="relative mt-12 overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse text-left">
+          <div className="relative mt-10 overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-graphite font-mono text-[11px] uppercase tracking-[0.16em] text-steel">
-                  <th scope="col" className="py-4 pr-6 font-normal">Programme</th>
-                  <th scope="col" className="py-4 pr-6 font-normal">Duration</th>
-                  <th scope="col" className="py-4 pr-6 font-normal">Format</th>
-                  <th scope="col" className="py-4 font-normal">
+                <tr className="border-b rule text-[12px] uppercase tracking-[0.16em] text-steel">
+                  <th scope="col" className="py-4 pr-6 font-medium">Programme</th>
+                  <th scope="col" className="py-4 pr-6 font-medium">Duration</th>
+                  <th scope="col" className="py-4 pr-6 font-medium">Format</th>
+                  <th scope="col" className="py-4 font-medium">
                     <span className="sr-only">Link</span>
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {programmes.map((p) => (
-                  <tr key={p.slug} className="border-b border-graphite text-[15px] text-ash">
-                    <th scope="row" className="py-5 pr-6 font-display text-[26px] font-semibold uppercase leading-none text-white">
+                  <tr key={p.slug} className="border-b rule text-[15px] text-ash">
+                    <th scope="row" className="py-5 pr-6 font-display text-[22px] font-medium leading-tight text-bone">
                       {p.name}
                     </th>
                     <td className="py-5 pr-6">{p.duration}</td>
                     <td className="py-5 pr-6">{p.format}</td>
                     <td className="py-5 text-right">
-                      <Link href={`/programmes/${p.slug}`} className="label-mono text-[11px] text-gold hover:text-white">
-                        Details →
+                      <Link href={`/programmes/${p.slug}`} className="link-line">
+                        Details
                       </Link>
                     </td>
                   </tr>

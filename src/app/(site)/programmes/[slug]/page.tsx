@@ -8,10 +8,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/site/PageHero";
+import { Faq } from "@/components/site/Faq";
 import { CtaBand } from "@/components/site/CtaBand";
 import { ButtonLink } from "@/components/ui/Button";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { Reveal } from "@/components/ui/Reveal";
 import { DemoBadge } from "@/components/ui/DemoBadge";
 import { Photo } from "@/components/ui/Photo";
 import { programmes, getProgramme } from "@/content/programmes";
@@ -40,57 +39,58 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
   return (
     <>
       <PageHero
-        label={`Programme 0${idx + 1} · ${p.meta}`}
+        label={`Programme ${String(idx + 1).padStart(2, "0")} · ${p.meta}`}
         lines={p.name.split(" ")}
         intro={p.summary}
         image={images.programmes[p.slug]}
       >
-        <div className="mt-10 flex flex-wrap gap-3.5">
-          <ButtonLink href={`/get-started?programme=${p.slug}`} size="lg" arrow>
+        <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+          <ButtonLink href={`/get-started?programme=${p.slug}`} size="lg" arrow className="w-full sm:w-auto">
             Get started
           </ButtonLink>
-          <ButtonLink href="/programmes" variant="ghost" size="lg">
+          <ButtonLink href="/programmes" variant="text">
             All programmes
           </ButtonLink>
         </div>
       </PageHero>
 
-      {/* ═════ OVERVIEW — description, benefits, who it's for ═════ */}
-      <section className="on-light bg-fog text-carbon" aria-labelledby="overview">
-        <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
+      {/* ═════ OVERVIEW — description, facts, benefits, who it's for ═════ */}
+      <section className="section-y" aria-labelledby="overview">
+        <div className="container-site grid grid-cols-1 gap-x-20 gap-y-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionLabel index="01" tone="dark">Overview</SectionLabel>
-            <h2 id="overview" className="display mt-6 text-[clamp(26px,4.6vw,72px)]">What you get</h2>
-            <p className="mt-6 text-[16px] sm:text-[18px] leading-relaxed text-iron">{p.description}</p>
-            <dl className="mt-10 grid grid-cols-2 border-t border-carbon/20 font-mono text-[12px] uppercase tracking-[0.12em]">
-              <div className="border-b border-carbon/20 py-4 pr-4">
-                <dt className="text-slate">Duration</dt>
-                <dd className="mt-1.5">{p.duration}</dd>
+            <h2 id="overview" className="t-h2">
+              What you <em>get.</em>
+            </h2>
+            <p className="t-lead mt-6 text-bone/90">{p.description}</p>
+            <dl className="mt-9 grid grid-cols-2 gap-x-8 border-t rule pt-6 text-[15px]">
+              <div>
+                <dt className="text-[12px] uppercase tracking-[0.16em] text-steel">Duration</dt>
+                <dd className="mt-1.5 text-bone">{p.duration}</dd>
               </div>
-              <div className="border-b border-carbon/20 py-4 pl-4">
-                <dt className="text-slate">Format</dt>
-                <dd className="mt-1.5">{p.format}</dd>
+              <div>
+                <dt className="text-[12px] uppercase tracking-[0.16em] text-steel">Format</dt>
+                <dd className="mt-1.5 text-bone">{p.format}</dd>
               </div>
             </dl>
           </div>
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:col-span-5 lg:col-start-8">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-5 lg:col-start-8 lg:pt-3">
             <div>
-              <h3 className="label-mono">Benefits</h3>
-              <ul className="mt-5 space-y-4 text-[16px] sm:text-[17px] leading-snug text-iron">
+              <h3 className="text-[12px] uppercase tracking-[0.16em] text-steel">Benefits</h3>
+              <ul className="mt-5 space-y-4 text-[16px] leading-snug text-ash">
                 {p.benefits.map((b) => (
                   <li key={b} className="flex gap-3">
-                    <span aria-hidden className="text-carbon">+</span>
+                    <span aria-hidden className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-gold" />
                     {b}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h3 className="label-mono">Who it’s for</h3>
-              <ul className="mt-5 space-y-4 text-[16px] sm:text-[17px] leading-snug text-iron">
+              <h3 className="text-[12px] uppercase tracking-[0.16em] text-steel">Who it’s for</h3>
+              <ul className="mt-5 space-y-4 text-[16px] leading-snug text-ash">
                 {p.audience.map((a) => (
                   <li key={a} className="flex gap-3">
-                    <span aria-hidden className="text-slate">—</span>
+                    <span aria-hidden className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-steel" />
                     {a}
                   </li>
                 ))}
@@ -101,35 +101,36 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       </section>
 
       {/* ═════ SAMPLE WEEK ═════ */}
-      <section className="bg-carbon" aria-labelledby="week">
+      <section className="border-t rule bg-charcoal" aria-labelledby="week">
         <div className="container-site section-y">
-          <SectionLabel index="02">A typical week</SectionLabel>
-          <h2 id="week" className="display mt-6 text-[clamp(26px,4.6vw,72px)]">What a week looks like</h2>
-          <ol className="mt-12 grid grid-cols-1 gap-px bg-graphite sm:grid-cols-2 lg:grid-cols-3">
+          <h2 id="week" className="t-h2">
+            What a week <em>looks like.</em>
+          </h2>
+          <ol className="mt-[clamp(32px,4vw,56px)] border-b rule">
             {p.week.map((d, i) => (
-              <Reveal as="li" key={i} delay={i * 0.05} className="bg-carbon p-7">
-                <p className="font-mono text-[13px] uppercase tracking-[0.14em] text-gold">{d.day}</p>
-                <p className="mt-3 font-display text-[24px] sm:text-[30px] font-semibold uppercase leading-none">{d.focus}</p>
-              </Reveal>
+              <li key={i} className="grid grid-cols-[88px_1fr] items-baseline gap-x-6 border-t rule py-5 sm:grid-cols-[140px_1fr]">
+                <span className="text-[13px] uppercase tracking-[0.16em] text-gold">{d.day}</span>
+                <span className="font-display text-[clamp(20px,2.2vw,28px)] leading-snug text-bone">{d.focus}</span>
+              </li>
             ))}
           </ol>
-          <p className="mt-6 text-[14px] text-steel">Sample week. Your coach adapts the schedule to your goal, experience and availability.</p>
+          <p className="mt-5 text-[14px] text-steel">Sample week. Your coach adapts the schedule to your goal, experience and availability.</p>
         </div>
       </section>
 
       {related && (
         /* ═════ RELATED STORY ═════ */
-        <section className="bg-charcoal" aria-labelledby="related-story">
-          <div className="container-site section-y grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-            <div className="relative aspect-[4/3] overflow-hidden bg-graphite">
-              <Photo src={related.after} alt={`${related.name} sample result`} fill sizes="(min-width:1024px) 45vw, 100vw" />
+        <section className="section-y" aria-labelledby="related-story">
+          <div className="container-site grid grid-cols-1 items-center gap-x-20 gap-y-10 lg:grid-cols-12">
+            <div className="relative aspect-[4/3] overflow-hidden bg-charcoal lg:col-span-6">
+              <Photo src={related.after} alt={`${related.name} sample result`} fill sizes="(min-width:1024px) 46vw, 100vw" />
             </div>
-            <div>
+            <div className="lg:col-span-5 lg:col-start-8">
               <DemoBadge />
-              <h2 id="related-story" className="display mt-6 text-[clamp(26px,4.6vw,72px)]">{related.name}</h2>
-              <p className="label-mono mt-3 text-steel">{related.programme} · {related.weeks} weeks</p>
-              <blockquote className="mt-6 text-[20px] leading-normal">“{related.quote}”</blockquote>
-              <ButtonLink href={`/transformations/${related.slug}`} variant="text" size="sm" arrow className="mt-6">
+              <h2 id="related-story" className="t-h2 mt-5">{related.name}</h2>
+              <p className="mt-2 text-[14px] text-steel">{related.programme} · {related.weeks} weeks</p>
+              <blockquote className="t-quote mt-6 text-[clamp(22px,2.2vw,30px)]">“{related.quote}”</blockquote>
+              <ButtonLink href={`/transformations/${related.slug}`} variant="text" arrow className="mt-8">
                 Read the story
               </ButtonLink>
             </div>
@@ -138,26 +139,15 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       )}
 
       {/* ═════ FAQ ═════ */}
-      <section className="on-light bg-bone text-carbon" aria-labelledby="faq">
-        <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionLabel index="03" tone="dark">Questions</SectionLabel>
-            <h2 id="faq" className="display mt-6 text-[clamp(26px,4.6vw,72px)]">FAQ</h2>
-          </div>
+      <section className="border-t rule" aria-labelledby="faq">
+        <div className="container-site section-y grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-12">
+          <h2 id="faq" className="t-h2 lg:col-span-4">Questions</h2>
           <div className="lg:col-span-7 lg:col-start-6">
-            {p.faq.map((f) => (
-              <details key={f.q} className="group border-t border-carbon py-6 last:border-b">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[22px] sm:text-[28px] font-semibold uppercase leading-tight">
-                  {f.q}
-                  <span aria-hidden className="font-mono text-[20px] transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-4 max-w-2xl text-[16px] sm:text-[17px] leading-relaxed text-iron">{f.a}</p>
-              </details>
-            ))}
-            <Link href={`/programmes/${next.slug}`} className="group mt-14 flex items-baseline justify-between gap-6 border-t-2 border-carbon pt-6">
-              <span className="label-mono text-slate">Next programme</span>
-              <span className="min-w-0 text-right font-display text-[clamp(20px,3.4vw,52px)] font-semibold uppercase leading-none">
-                {next.name} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-2">→</span>
+            <Faq items={p.faq} />
+            <Link href={`/programmes/${next.slug}`} className="group mt-14 flex items-baseline justify-between gap-6">
+              <span className="text-[12px] uppercase tracking-[0.16em] text-steel">Next programme</span>
+              <span className="t-h2 min-w-0 text-right text-[clamp(22px,3vw,40px)] transition-colors group-hover:text-gold">
+                {next.name} <span aria-hidden>→</span>
               </span>
             </Link>
           </div>

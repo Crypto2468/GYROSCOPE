@@ -2,20 +2,19 @@
 
 /**
  * SITE HEADER — top navigation on every public page.
- * Desktop (≥1280px): logo, menu links, "Programmes" dropdown with photo preview,
- * and the Get started button. Smaller screens: logo + menu button that opens a
- * full-screen menu. The header turns solid after scrolling 80px.
+ * Desktop (≥1280px): logo, menu links, a "Programmes" dropdown and the Get
+ * started button. Smaller screens: logo + menu button that opens a full-screen
+ * menu. The bar is transparent over the top of a page and turns solid black
+ * once you scroll.
  * EDIT HERE: menu links come from `site.nav` in src/content/site.ts.
  */
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Wordmark } from "@/components/ui/Logo";
-import { buttonClass, Arrow } from "@/components/ui/Button";
+import { buttonClass } from "@/components/ui/Button";
 import { programmes } from "@/content/programmes";
-import { images } from "@/content/images";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
@@ -23,34 +22,29 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
-  const [preview, setPreview] = useState(programmes[0].slug);
   const reduce = useReducedMotion();
   const menuButton = useRef<HTMLButtonElement>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menus on navigation (adjusting state during render, not in an effect).
+  // Close the menu on navigation (adjusting state during render, not in an effect).
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setMenuOpen(false);
-    setMegaOpen(false);
   }
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (menuOpen) menuButton.current?.focus();
+      if (e.key === "Escape" && menuOpen) {
+        menuButton.current?.focus();
         setMenuOpen(false);
-        setMegaOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -60,26 +54,15 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  const openMega = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setMegaOpen(true);
-  };
-  const closeMega = () => {
-    closeTimer.current = setTimeout(() => setMegaOpen(false), 120);
-  };
-
-  const solid = scrolled || megaOpen || menuOpen;
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(href + "/");
+  const solid = scrolled || menuOpen;
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500",
-          solid
-            ? "border-b border-gold/15 bg-carbon/95 backdrop-blur-md"
-            : "border-b border-white/10 bg-transparent",
+          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300",
+          solid ? "border-bone/10 bg-carbon/95 backdrop-blur-sm" : "border-transparent bg-transparent",
         )}
       >
         <a
@@ -88,182 +71,91 @@ export function Header() {
         >
           Skip to content
         </a>
-        <nav
-          aria-label="Main"
-          className="container-site flex h-[76px] items-center justify-between gap-3 sm:gap-6"
-        >
-          <Link href="/" className="text-white" aria-label="Performance Elite home">
-            <Wordmark className="text-[15px] min-[360px]:text-[16px] min-[400px]:text-[17px] sm:text-[19px]" />
+        <nav aria-label="Main" className="container-site flex h-[72px] items-center justify-between gap-4">
+          <Link href="/" className="text-bone" aria-label="Chris Labrooy | Performance Elite, home">
+            <Wordmark className="text-[14px] min-[380px]:text-[15px] sm:text-[17px]" />
           </Link>
 
           <ul className="hidden items-center gap-9 whitespace-nowrap xl:flex">
             {site.nav.map((item) =>
               item.href === "/programmes" ? (
-                <li
-                  key={item.href}
-                  onMouseEnter={openMega}
-                  onMouseLeave={closeMega}
-                  className="relative"
-                >
+                <li key={item.href} className="group relative">
                   <Link
                     href={item.href}
-                    aria-expanded={megaOpen}
-                    aria-controls="mega-programmes"
-                    onFocus={openMega}
+                    aria-current={pathname === item.href ? "page" : undefined}
                     className={cn(
-                      "label-mono flex items-center gap-2 py-7 text-[12px] tracking-[0.14em] transition-colors hover:text-white",
-                      isActive(item.href) ? "text-white" : "text-ash",
+                      "flex items-center gap-2 py-6 text-[12.5px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-gold",
+                      isActive(item.href) ? "text-gold" : "text-bone",
                     )}
                   >
                     {item.label}
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "text-[9px] transition-transform",
-                        megaOpen && "rotate-180",
-                      )}
-                    >
-                      ▼
-                    </span>
+                    <svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
+                      <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                    </svg>
                   </Link>
+                  {/* Dropdown: opens on hover and on keyboard focus, no script needed. */}
+                  <div className="invisible absolute left-1/2 top-full w-[620px] -translate-x-1/2 opacity-0 transition-[opacity,visibility] duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="border border-bone/10 bg-carbon p-3 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]">
+                      <ul className="grid grid-cols-2">
+                        {programmes.map((p) => (
+                          <li key={p.slug}>
+                            <Link href={`/programmes/${p.slug}`} className="block px-5 py-4 transition-colors hover:bg-charcoal">
+                              <span className="block font-display text-[19px] leading-tight text-bone">{p.name}</span>
+                              <span className="mt-1 block text-[13px] text-steel">{p.meta}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="border-t border-bone/10 px-5 pb-2 pt-4">
+                        <Link href="/programmes" className="link-line">
+                          Compare all programmes <span aria-hidden>→</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
                 </li>
               ) : (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     className={cn(
-                      "label-mono relative py-7 text-[12px] tracking-[0.14em] transition-colors hover:text-white",
-                      isActive(item.href) ? "text-white" : "text-ash",
+                      "py-6 text-[12.5px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-gold",
+                      isActive(item.href) ? "text-gold" : "text-bone",
                     )}
                     aria-current={isActive(item.href) ? "page" : undefined}
                   >
                     {item.label}
-                    {isActive(item.href) && (
-                      <span className="absolute inset-x-0 bottom-5 h-px bg-gold" />
-                    )}
                   </Link>
                 </li>
               ),
             )}
           </ul>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <span className="hidden sm:block">
-              <Link
-                href="/get-started"
-                className={buttonClass("primary", "sm")}
-              >
-                Get started <Arrow />
+              <Link href="/get-started" className={buttonClass("primary", "sm")}>
+                Get started
               </Link>
             </span>
             <button
               ref={menuButton}
               type="button"
-              className="flex h-11 w-11 flex-col items-center justify-center gap-[7px] border border-white/30 xl:hidden"
+              className="flex h-11 w-11 flex-col items-center justify-center gap-[7px] xl:hidden"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((v) => !v)}
             >
-              <span
-                className={cn(
-                  "h-px w-5 bg-white transition-transform",
-                  menuOpen && "translate-y-[4px] rotate-45",
-                )}
-              />
-              <span
-                className={cn(
-                  "h-px w-5 bg-white transition-transform",
-                  menuOpen && "-translate-y-[4px] -rotate-45",
-                )}
-              />
+              <span className={cn("h-px w-6 bg-bone transition-transform duration-300", menuOpen && "translate-y-[4px] rotate-45")} />
+              <span className={cn("h-px w-6 bg-bone transition-transform duration-300", menuOpen && "-translate-y-[4px] -rotate-45")} />
             </button>
           </div>
         </nav>
-
-        {/* Desktop mega panel for programmes */}
-        <AnimatePresence>
-          {megaOpen && (
-            <motion.div
-              id="mega-programmes"
-              initial={reduce ? false : { opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              onMouseEnter={openMega}
-              onMouseLeave={closeMega}
-              className="absolute inset-x-0 top-full hidden border-b border-gold/15 bg-carbon shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] xl:block"
-            >
-              <div className="container-site grid grid-cols-12 gap-8 py-10">
-                <div className="col-span-7">
-                  <p className="label-mono mb-6 flex items-center text-steel">
-                    <span className="text-gold">02</span>
-                    <span aria-hidden className="mx-3 inline-block h-px w-8 bg-gold/60" />
-                    Programmes
-                  </p>
-                  <ul className="grid grid-cols-2 gap-x-8">
-                    {programmes.map((p, i) => (
-                      <li key={p.slug}>
-                        <Link
-                          href={`/programmes/${p.slug}`}
-                          onMouseEnter={() => setPreview(p.slug)}
-                          onFocus={() => {
-                            openMega();
-                            setPreview(p.slug);
-                          }}
-                          onBlur={closeMega}
-                          className="group flex items-center gap-4 border-b border-graphite py-5"
-                        >
-                          <span
-                            className={cn(
-                              "font-mono text-[12px]",
-                              preview === p.slug ? "text-gold" : "text-slate",
-                            )}
-                          >
-                            0{i + 1}
-                          </span>
-                          <span
-                            className={cn(
-                              "whitespace-nowrap font-display text-[clamp(17px,1.5vw,22px)] font-semibold uppercase leading-none tracking-[0.03em] transition-colors group-hover:text-white",
-                              preview === p.slug ? "text-white" : "text-ash",
-                            )}
-                          >
-                            {p.name}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href="/programmes"
-                    className={buttonClass("text", "sm", "mt-6")}
-                  >
-                    Compare all programmes <Arrow />
-                  </Link>
-                </div>
-                <div className="relative col-span-5 aspect-[16/10] overflow-hidden bg-charcoal">
-                  <Image
-                    src={images.programmes[preview]}
-                    alt=""
-                    fill
-                    sizes="40vw"
-                    className="object-cover grayscale"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-carbon/90 to-transparent p-6">
-                    <p className="max-w-sm text-[15px] leading-relaxed text-ash">
-                      {programmes.find((p) => p.slug === preview)?.summary}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
       {/* Mobile menu. Rendered OUTSIDE <header> on purpose: the header's
           backdrop blur would otherwise trap this fixed panel inside the
-          76px-tall header, so it would open with zero height on phones. */}
+          72px-tall header, so it would open with zero height on phones. */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -274,36 +166,35 @@ export function Header() {
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto overscroll-contain bg-carbon xl:hidden"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto overscroll-contain bg-carbon xl:hidden"
           >
-            <div className="container-site flex min-h-full flex-col justify-between gap-12 py-10">
+            <div className="container-site flex min-h-full flex-col justify-between gap-10 py-8">
               <ul className="flex flex-col">
-                {[
-                  { label: "Home", href: "/" },
-                  ...site.nav,
-                  { label: "Get started", href: "/get-started" },
-                ].map((item, i) => (
-                  <li key={item.href} className="border-b border-graphite">
+                {[{ label: "Home", href: "/" }, ...site.nav].map((item) => (
+                  <li key={item.href} className="border-b border-bone/10">
                     <Link
                       href={item.href}
-                      className="flex items-baseline gap-5 py-4 sm:py-5"
+                      className={cn(
+                        "flex items-center justify-between py-[18px] font-display text-[30px] leading-none sm:text-[38px]",
+                        pathname === item.href ? "text-gold" : "text-bone",
+                      )}
                       aria-current={pathname === item.href ? "page" : undefined}
                     >
-                      <span className="font-mono text-[12px] text-gold">
-                        0{i + 1}
-                      </span>
-                      <span className="font-display text-[28px] font-medium leading-none min-[380px]:text-[31px] sm:text-[40px]">
-                        {item.label}
-                      </span>
+                      {item.label}
+                      <span aria-hidden className="text-[18px] text-steel">→</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-              <div className="space-y-2 text-[15px] text-ash">
-                <p>{site.contact.phone}</p>
-                <p>{site.contact.email}</p>
-                <p className="text-steel">{site.contact.address}</p>
+              <div>
+                <Link href="/get-started" className={buttonClass("primary", "lg", "w-full")}>
+                  Get started
+                </Link>
+                <div className="mt-8 space-y-1.5 text-[15px] text-ash">
+                  <p>{site.contact.phone}</p>
+                  <p>{site.contact.email}</p>
+                </div>
               </div>
             </div>
           </motion.div>

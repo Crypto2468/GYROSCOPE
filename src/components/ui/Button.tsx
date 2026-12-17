@@ -1,7 +1,9 @@
 /**
  * BUTTONS — the site's button styles in one place.
- * Variants: primary (gold), ghost (outline on dark), dark, outline-dark, text.
- * Sizes: sm, md, lg. Use <ButtonLink href="..."> for links that look like buttons.
+ * Variants: primary (solid gold, the one main action on a screen), ghost
+ * (thin outline), dark, outline-dark, text (underlined link).
+ * Sizes: sm, md, lg. All are at least 44px tall for touch.
+ * Use <ButtonLink href="..."> for links that look like buttons.
  */
 import Link from "next/link";
 import { cn } from "@/lib/cn";
@@ -10,24 +12,24 @@ type Variant = "primary" | "ghost" | "dark" | "outline-dark" | "text";
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "group inline-flex items-center justify-center gap-3 font-mono font-medium uppercase tracking-[0.2em] rounded-xs transition-[transform,background-color,color,border-color] duration-300 ease-out-expo hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50 max-w-full text-center min-[400px]:whitespace-nowrap";
+  "group inline-flex items-center justify-center gap-3 font-sans font-medium uppercase tracking-[0.16em] transition-[background-color,color,border-color] duration-300 disabled:pointer-events-none disabled:opacity-50 max-w-full text-center";
 
 const variants: Record<Variant, string> = {
-  primary: "btn-sheen bg-[linear-gradient(135deg,#d9b974_0%,#c8a45c_45%,#a8863f_100%)] text-carbon shadow-[0_10px_30px_-12px_rgba(200,164,92,0.55)] hover:shadow-[0_16px_40px_-12px_rgba(200,164,92,0.7)]",
-  ghost: "border border-gold/50 text-white backdrop-blur-sm hover:border-gold hover:bg-gold/10 hover:text-gold-soft",
-  dark: "bg-carbon text-white hover:bg-graphite",
-  "outline-dark": "border border-carbon text-carbon hover:bg-carbon hover:text-white",
-  text: "text-gold hover:text-white px-0! hover:translate-y-0",
+  primary: "bg-gold text-carbon hover:bg-gold-soft",
+  ghost: "border border-bone/30 text-bone hover:border-gold hover:text-gold",
+  dark: "bg-carbon text-bone hover:bg-graphite",
+  "outline-dark": "border border-bone/30 text-bone hover:border-gold hover:text-gold",
+  text: "link-line px-0! py-1.5! tracking-[0.18em]",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "text-[11px] px-4 py-3",
-  md: "text-[12px] px-6 py-4",
-  lg: "text-[13px] px-8 py-5",
+  sm: "min-h-11 px-5 text-[11.5px]",
+  md: "min-h-[52px] px-7 text-[12.5px]",
+  lg: "min-h-14 px-9 text-[13px]",
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
-  return cn(base, variants[variant], sizes[size], className);
+  return cn(base, variants[variant], variant === "text" ? "text-[12.5px]" : sizes[size], className);
 }
 
 export function Arrow({ className }: { className?: string }) {

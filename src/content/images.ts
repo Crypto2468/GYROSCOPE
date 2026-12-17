@@ -9,11 +9,13 @@
  * Any https image URL works, e.g. one copied from Admin → Media library.
  * The site shows photos in black and white (see components/ui/Photo.tsx).
  */
-const u = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80`;
+// w=2200 asks Unsplash for a web-sized file (not the multi-megabyte original), so pages load fast.
+const u = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=2200`;
 
 export const images = {
-  hero: u("1605296867724-fa87a8ef53fd"),
-  heroAlt: "Athlete standing over a loaded barbell in a dark gym",
+  // Home hero: a tightly framed athlete, warm light, dark gym. Swap for Chris's own portrait.
+  hero: u("1574680088814-c9e8a10d8a4d"),
+  heroAlt: "Athlete gripping a loaded barbell in a dark gym",
   cta: u("1778828494354-9b717d36dc99"),
   coaching: u("1648542036561-e1d66a5ae2b1"),
   coachingAlt: "Coach guiding a client through a kettlebell lift",

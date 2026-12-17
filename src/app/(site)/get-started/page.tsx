@@ -10,7 +10,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { getProgramme } from "@/content/programmes";
 import { site } from "@/content/site";
 
@@ -37,42 +36,56 @@ const steps = [
 
 export default function GetStartedPage(props: PageProps<"/get-started">) {
   return (
-    /* ═════ GET STARTED — intro, steps, contact details and the form ═════ */
-    <section className="bg-carbon pb-24 pt-36 sm:pt-44">
-      <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0">
-        <div className="lg:col-span-5 lg:row-start-1">
-          <SectionLabel tone="accent">Get started</SectionLabel>
-          <h1 className="display mt-7 text-[clamp(26px,8.2vw,80px)] leading-[0.92] lg:text-[clamp(34px,3.2vw,46px)]">Book your free consultation.</h1>
-          <p className="mt-8 max-w-[460px] text-[16px] sm:text-[18px] leading-relaxed text-ash">
+    /* ═════ GET STARTED — heading, form, then the steps and contact details ═════ */
+    <section className="pb-[clamp(72px,9vw,128px)] pt-36 sm:pt-44">
+      <div className="container-site grid grid-cols-1 gap-x-20 gap-y-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="label-mono text-gold">Get started</p>
+          <h1 className="t-h1 mt-5 text-[clamp(38px,5.2vw,72px)]">
+            Book your free <em>consultation.</em>
+          </h1>
+          <p className="t-lead mt-6">
             No contracts to sign today and no hard sell. Just a proper conversation about where you are and where you want to be.
           </p>
-        </div>
-        <div className="order-2 lg:order-none lg:col-span-5 lg:row-start-2">
-          <ol className="space-y-6 border-t border-graphite pt-8 lg:mt-12">
+
+          <ol className="mt-12 hidden border-t rule lg:block">
             {steps.map(([t, d], i) => (
-              <li key={t} className="grid grid-cols-[48px_1fr] gap-2">
-                <span className="font-mono text-[13px] text-gold">0{i + 1}</span>
+              <li key={t} className="grid grid-cols-[40px_1fr] gap-2 border-b rule py-5">
+                <span className="pt-1 text-[13px] tabular-nums tracking-[0.1em] text-gold">0{i + 1}</span>
                 <div>
-                  <p className="font-display text-[22px] font-semibold uppercase">{t}</p>
-                  <p className="mt-1 text-[15px] text-steel">{d}</p>
+                  <p className="font-display text-[20px] leading-tight text-bone">{t}</p>
+                  <p className="mt-1.5 text-[15px] text-steel">{d}</p>
                 </div>
               </li>
             ))}
           </ol>
-          <dl className="mt-12 grid grid-cols-1 gap-5 border-t border-graphite pt-8 text-[15px] sm:grid-cols-2">
-            <div><dt className="label-mono text-steel">Email</dt><dd className="mt-1"><a href={`mailto:${site.contact.email}`} className="hover:text-gold">{site.contact.email}</a></dd></div>
-            <div><dt className="label-mono text-steel">Phone</dt><dd className="mt-1"><a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`} className="hover:text-gold">{site.contact.phone}</a></dd></div>
-            <div><dt className="label-mono text-steel">Studio</dt><dd className="mt-1">{site.contact.address}</dd></div>
-            <div><dt className="label-mono text-steel">Hours</dt><dd className="mt-1">{site.contact.hours}</dd></div>
-          </dl>
         </div>
-        <div className="order-1 lg:order-none lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
-          <div className="border border-graphite bg-charcoal/40 p-6 sm:p-10">
-            <Suspense fallback={<EnquiryForm />}>
-              <PrefilledForm searchParams={props.searchParams} />
-            </Suspense>
-          </div>
+
+        <div className="lg:col-span-6 lg:col-start-7 lg:pt-4">
+          <Suspense fallback={<EnquiryForm />}>
+            <PrefilledForm searchParams={props.searchParams} />
+          </Suspense>
         </div>
+
+        {/* Steps for smaller screens, after the form */}
+        <ol className="border-t rule lg:hidden">
+          {steps.map(([t, d], i) => (
+            <li key={t} className="grid grid-cols-[40px_1fr] gap-2 border-b rule py-5">
+              <span className="pt-1 text-[13px] tabular-nums tracking-[0.1em] text-gold">0{i + 1}</span>
+              <div>
+                <p className="font-display text-[20px] leading-tight text-bone">{t}</p>
+                <p className="mt-1.5 text-[15px] text-steel">{d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <dl className="grid grid-cols-1 gap-x-8 gap-y-6 text-[15.5px] sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
+          <div><dt className="text-[12px] uppercase tracking-[0.16em] text-steel">Email</dt><dd className="mt-1.5"><a href={`mailto:${site.contact.email}`} className="transition-colors hover:text-gold">{site.contact.email}</a></dd></div>
+          <div><dt className="text-[12px] uppercase tracking-[0.16em] text-steel">Phone</dt><dd className="mt-1.5"><a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`} className="transition-colors hover:text-gold">{site.contact.phone}</a></dd></div>
+          <div><dt className="text-[12px] uppercase tracking-[0.16em] text-steel">Studio</dt><dd className="mt-1.5">{site.contact.address}</dd></div>
+          <div><dt className="text-[12px] uppercase tracking-[0.16em] text-steel">Hours</dt><dd className="mt-1.5">{site.contact.hours}</dd></div>
+        </dl>
       </div>
     </section>
   );

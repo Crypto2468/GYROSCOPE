@@ -3,80 +3,75 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Programme } from "@/content/programmes";
 import { cn } from "@/lib/cn";
 
-/** Editorial index of programmes; hovering a row slides its photo in. */
+/**
+ * Programme showcase: the six programme names set large across the full
+ * width. Hovering or focusing a row fades that programme's photograph in
+ * behind the whole section (desktop only); on phones it is simply the list.
+ * `heading` is the section heading, shown above the list.
+ */
 export function ProgrammeIndex({
   programmes,
   images,
+  heading,
 }: {
   programmes: Pick<Programme, "slug" | "name" | "meta" | "summary">[];
   images: Record<string, string>;
+  heading: React.ReactNode;
 }) {
   const [active, setActive] = useState(programmes[0].slug);
-  const reduce = useReducedMotion();
-  const current = programmes.find((p) => p.slug === active)!;
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-      <ul className="border-t border-graphite lg:col-span-8">
-        {programmes.map((p, i) => {
-          const on = p.slug === active;
-          return (
-            <li key={p.slug}>
-              <Link
-                href={`/programmes/${p.slug}`}
-                onMouseEnter={() => setActive(p.slug)}
-                onFocus={() => setActive(p.slug)}
-                className={cn(
-                  "group grid grid-cols-[40px_minmax(0,1fr)_28px] items-center gap-4 border-b border-graphite px-2 py-6 transition-colors duration-300 sm:grid-cols-[56px_minmax(0,1fr)_auto_32px] sm:px-3 sm:py-7",
-                  on && "bg-charcoal",
-                )}
-              >
-                <span className={cn("font-mono text-[13px] transition-colors", on ? "text-gold" : "text-slate")}>
-                  0{i + 1}
-                </span>
-                <span
-                  className={cn(
-                    "font-display text-[16px] font-semibold uppercase min-[360px]:text-[19px] min-[380px]:text-[22px] sm:text-[clamp(28px,3.2vw,46px)] leading-none transition-colors",
-                    on ? "text-white" : "text-ash",
-                  )}
-                >
-                  {p.name}
-                </span>
-                <span className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-steel sm:block">{p.meta}</span>
-                <span
-                  aria-hidden
-                  className={cn("text-[22px] transition-all duration-300 group-hover:translate-x-1.5", on ? "text-gold" : "text-slate")}
-                >
-                  →
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="hidden lg:col-span-4 lg:block">
-        <div className="sticky top-28">
-          <div className="relative aspect-[4/5] overflow-hidden bg-charcoal">
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={active}
-                className="absolute inset-0"
-                initial={reduce ? false : { clipPath: "inset(0 0 0 100%)" }}
-                animate={{ clipPath: "inset(0 0 0 0%)" }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <Image src={images[active]} alt="" fill sizes="(min-width:1024px) 30vw, 0px" className="object-cover grayscale contrast-[1.08]" />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-          <p className="mt-5 text-[16px] leading-relaxed text-ash">{current.summary}</p>
-        </div>
+    <section className="relative isolate overflow-hidden border-t rule bg-charcoal" aria-labelledby="programmes-title">
+      {/* Backdrop photographs, one per programme; only the active one shows. */}
+      <div aria-hidden className="absolute inset-0 -z-10 hidden lg:block">
+        {programmes.map((p) => (
+          <Image
+            key={p.slug}
+            src={images[p.slug]}
+            alt=""
+            fill
+            sizes="100vw"
+            className={cn(
+              "object-cover grayscale-[0.85] sepia-[0.15] transition-opacity duration-700",
+              p.slug === active ? "opacity-[0.4]" : "opacity-0",
+            )}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/40 to-charcoal" />
       </div>
-    </div>
+
+      <div className="container-site section-y">
+        <div className="mb-[clamp(36px,5vw,64px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">{heading}</div>
+        <ul>
+          {programmes.map((p) => {
+            const on = p.slug === active;
+            return (
+              <li key={p.slug} className="border-t rule last:border-b">
+                <Link
+                  href={`/programmes/${p.slug}`}
+                  onMouseEnter={() => setActive(p.slug)}
+                  onFocus={() => setActive(p.slug)}
+                  className="group grid min-h-[84px] grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_auto] lg:py-7"
+                >
+                  <span className={cn("t-h2 text-[clamp(28px,3.7vw,54px)] transition-colors duration-300", on ? "text-bone" : "text-ash")}>
+                    {p.name}
+                  </span>
+                  <span className="col-span-1 row-start-2 text-[13px] uppercase tracking-[0.16em] text-steel lg:col-start-2 lg:row-start-1 lg:normal-case lg:tracking-normal lg:text-[15.5px] lg:leading-snug lg:text-ash">
+                    <span className="lg:hidden">{p.meta}</span>
+                    <span className={cn("hidden transition-opacity duration-300 lg:inline", on ? "opacity-100" : "opacity-0")}>{p.summary}</span>
+                  </span>
+                  <span aria-hidden className={cn("row-span-2 text-[22px] transition-all duration-300 group-hover:translate-x-1.5 lg:row-span-1", on ? "text-gold" : "text-steel")}>
+                    →
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
   );
 }

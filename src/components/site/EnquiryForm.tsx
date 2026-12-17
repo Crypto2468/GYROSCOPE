@@ -28,33 +28,33 @@ export function EnquiryForm({ defaultGoal, defaultMessage }: { defaultGoal?: str
 
   if (state.status === "success") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" data-testid="enquiry-success" className="border border-gold/50 bg-gold/5 p-8 outline-none">
+      <div ref={statusRef} tabIndex={-1} role="status" data-testid="enquiry-success" className="border-l-2 border-gold py-2 pl-6 outline-none">
         <p className="label-mono text-gold">Request received</p>
-        <p className="display mt-5 text-[30px] sm:text-[44px] leading-[0.95]">You’re in.</p>
-        <p className="mt-5 text-[16px] sm:text-[17px] leading-relaxed text-ash">{state.message}</p>
+        <p className="t-h2 mt-4">You’re <em>in.</em></p>
+        <p className="t-body mt-4">{state.message}</p>
       </div>
     );
   }
 
   const field = (name: string) =>
     cn(
-      "mt-2 w-full border bg-charcoal px-4 py-3.5 text-[16px] text-white outline-none placeholder:text-slate focus:border-gold",
-      err[name] ? "border-danger" : "border-graphite",
+      "mt-1 w-full rounded-none border-0 border-b bg-transparent px-0 py-3.5 text-[16px] text-bone outline-none transition-colors placeholder:text-slate focus:border-gold focus-visible:outline-none [&>option]:bg-charcoal",
+      err[name] ? "border-danger" : "border-bone/25",
     );
-  const label = "label-mono text-steel";
+  const label = "text-[12px] font-medium uppercase tracking-[0.16em] text-steel";
   const a = (name: string) => ({
     "aria-invalid": Boolean(err[name]) || undefined,
     "aria-describedby": err[name] ? `${name}-error` : undefined,
   });
 
   return (
-    <form action={action} noValidate className="space-y-6" data-testid="enquiry-form">
+    <form action={action} noValidate className="space-y-8" data-testid="enquiry-form">
       {state.status === "error" && (
-        <div ref={statusRef} tabIndex={-1} role="alert" className="border-l-2 border-danger bg-danger/10 px-4 py-3 text-[15px] text-danger-soft outline-none">
+        <div ref={statusRef} tabIndex={-1} role="alert" className="border-l-2 border-danger px-4 py-3 text-[15px] text-danger-soft outline-none">
           {state.message}
         </div>
       )}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={label}>Full name *</label>
           <input id="name" name="name" autoComplete="name" required defaultValue={v.name} className={field("name")} {...a("name")} />
@@ -89,11 +89,11 @@ export function EnquiryForm({ defaultGoal, defaultMessage }: { defaultGoal?: str
         <label htmlFor="company">Company</label>
         <input id="company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[340px] text-[13px] leading-relaxed text-steel">
-          We use your details only to arrange your consultation. See our <a href="/privacy" className="underline hover:text-white">privacy notice</a>.
+      <div className="flex flex-col gap-5">
+        <p className="order-last max-w-[380px] text-[13px] leading-relaxed text-steel">
+          We use your details only to arrange your consultation. See our <a href="/privacy" className="underline transition-colors hover:text-gold">privacy notice</a>.
         </p>
-        <button type="submit" disabled={pending} className={buttonClass("primary", "lg", "justify-center disabled:opacity-60")}>
+        <button type="submit" disabled={pending} className={buttonClass("primary", "lg", "w-full justify-center whitespace-nowrap disabled:opacity-60 sm:w-fit")}>
           {pending ? "Sending…" : "Book my consultation"}
         </button>
       </div>
