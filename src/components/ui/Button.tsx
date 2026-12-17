@@ -10,11 +10,11 @@ type Variant = "primary" | "ghost" | "dark" | "outline-dark" | "text";
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "group inline-flex items-center justify-center gap-3 font-mono font-medium uppercase tracking-[0.16em] rounded-xs transition-[transform,background-color,color,border-color] duration-300 ease-out-expo hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50 max-w-full text-center min-[400px]:whitespace-nowrap";
+  "group inline-flex items-center justify-center gap-3 font-mono font-medium uppercase tracking-[0.2em] rounded-xs transition-[transform,background-color,color,border-color] duration-300 ease-out-expo hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50 max-w-full text-center min-[400px]:whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-gold text-carbon hover:bg-gold-soft",
-  ghost: "border border-white/50 text-white hover:bg-white hover:text-carbon hover:border-white",
+  primary: "btn-sheen bg-[linear-gradient(135deg,#d9b974_0%,#c8a45c_45%,#a8863f_100%)] text-carbon shadow-[0_10px_30px_-12px_rgba(200,164,92,0.55)] hover:shadow-[0_16px_40px_-12px_rgba(200,164,92,0.7)]",
+  ghost: "border border-gold/50 text-white backdrop-blur-sm hover:border-gold hover:bg-gold/10 hover:text-gold-soft",
   dark: "bg-carbon text-white hover:bg-graphite",
   "outline-dark": "border border-carbon text-carbon hover:bg-carbon hover:text-white",
   text: "text-gold hover:text-white px-0! hover:translate-y-0",

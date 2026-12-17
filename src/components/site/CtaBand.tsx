@@ -8,16 +8,22 @@ import { Reveal } from "@/components/ui/Reveal";
 import { images } from "@/content/images";
 
 export function CtaBand({
-  title = "Find your axis.",
+  title = (
+    <>
+      Find your <em className="accent gold-metal">axis.</em>
+    </>
+  ),
   text = "Book a free consultation. We’ll assess where you are, agree where you’re going, and show you the plan to get there.",
 }: {
-  title?: string;
+  title?: React.ReactNode;
   text?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-carbon" aria-labelledby="cta-title">
       <Photo src={images.cta} alt="" fill sizes="100vw" className="opacity-40" />
       <div className="absolute inset-0 bg-carbon/60" aria-hidden />
+      <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_50%,rgba(200,164,92,0.12),transparent_70%)]" aria-hidden />
+      <span aria-hidden className="hairline-gold absolute inset-x-0 top-0" />
       <div className="container-site relative py-[clamp(100px,12vw,180px)] text-center">
         <p className="label-mono text-gold">Begin</p>
         <Reveal>

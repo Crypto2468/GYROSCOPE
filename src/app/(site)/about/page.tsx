@@ -144,7 +144,7 @@ export default function AboutPage() {
 
       {/* Values */}
       {/* ═════ VALUES ═════ */}
-      <section className="on-light bg-white text-carbon" aria-labelledby="values">
+      <section className="on-light bg-bone text-carbon" aria-labelledby="values">
         <div className="container-site section-y">
           <SectionLabel index="04" tone="dark">Brand values</SectionLabel>
           <h2 id="values" className="display mt-6 text-[clamp(29px,6vw,96px)]">

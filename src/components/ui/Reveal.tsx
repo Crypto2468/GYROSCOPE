@@ -36,7 +36,7 @@ export function Reveal({
 }
 
 /** Headline that rises out of a mask, line by line. */
-export function MaskLines({ lines, className, delay = 0 }: { lines: string[]; className?: string; delay?: number }) {
+export function MaskLines({ lines, className, delay = 0 }: { lines: ReactNode[]; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
   return (
     <span className={className}>

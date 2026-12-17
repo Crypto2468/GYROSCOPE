@@ -38,7 +38,7 @@ export default function JournalPage(props: PageProps<"/journal">) {
       </section>
 
       {/* ═════ ALL ARTICLES — category tabs, grid, pagination ═════ */}
-      <section className="on-light bg-white text-carbon" aria-label="All articles">
+      <section className="on-light bg-bone text-carbon" aria-label="All articles">
         <div className="container-site section-y">
           <Suspense fallback={<GridSkeleton />}>
             <JournalGrid searchParams={props.searchParams} />

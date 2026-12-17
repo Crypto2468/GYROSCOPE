@@ -13,7 +13,7 @@ export function LegalPage({ label, title, updated, children }: { label: string; 
           <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.14em] text-steel">Last updated {updated}</p>
         </div>
       </section>
-      <section className="on-light bg-white text-carbon">
+      <section className="on-light bg-bone text-carbon">
         <div className="container-site py-20">
           <div className="prose-gyro mx-auto max-w-[760px]">
             <p className="border-l-2 border-carbon bg-fog px-4 py-3 text-[15px]">

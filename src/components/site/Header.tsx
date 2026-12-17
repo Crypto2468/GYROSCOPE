@@ -78,8 +78,8 @@ export function Header() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500",
           solid
-            ? "border-b border-graphite bg-carbon/95 backdrop-blur"
-            : "border-b border-white/15 bg-transparent",
+            ? "border-b border-gold/15 bg-carbon/85 backdrop-blur-md"
+            : "border-b border-white/10 bg-transparent",
         )}
       >
         <a

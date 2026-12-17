@@ -94,6 +94,163 @@
   }
 }
 
+/* ─── Luxury details ─────────────────────────────────────────────────────
+   .gold-metal    metallic gold text (use on dark backgrounds)
+   .accent        italic serif accent word inside headings, e.g. <em className="accent">
+   .hairline-gold thin gold line that fades out at both ends
+   .grain         fine film-grain texture laid over the whole site
+   .btn-sheen     light sweep across gold buttons on hover
+   .marquee       slow scrolling ribbon of words
+   ───────────────────────────────────────────────────────────────────────── */
+@layer components {
+  .gold-metal {
+    background: linear-gradient(100deg, #c9a45a 0%, #e6cd8e 35%, #f6e6b4 50%, #d8b66d 70%, #c19b52 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .accent {
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .on-light .accent {
+    color: #9c7a35;
+  }
+  .hairline-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 164, 92, 0.7) 20%, rgba(200, 164, 92, 0.7) 80%, transparent);
+  }
+  .grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 245, 215, 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+  .btn-sheen:hover::after {
+    transform: translateX(120%);
+  }
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+  .kenburns {
+    animation: kenburns 2.6s var(--ease-out-expo) both;
+  }
+  .scroll-cue {
+    animation: scroll-cue 2.4s var(--ease-out-expo) infinite;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* ─── First-visit intro: wordmark draws in, then the curtain lifts.
+   Shown once per browser tab session (see components/site/Intro.tsx). It
+   finishes on its own with CSS, so the page never gets stuck behind it. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-carbon);
+  animation: intro-out 0.9s var(--ease-out-expo) 1.25s forwards;
+  pointer-events: none;
+}
+.intro-mark {
+  animation: intro-in 1.1s var(--ease-out-expo) both;
+}
+.intro-line {
+  animation: intro-line 1.1s var(--ease-out-expo) 0.15s both;
+  transform-origin: left;
+}
+html[data-intro-seen] .intro {
+  display: none;
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.4em;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-out {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+/* Lenis smooth scrolling (components/site/SmoothScroll.tsx) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 /* ─── Respect visitors who turn off animations in their device settings ── */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -105,6 +262,9 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .intro {
+    display: none;
   }
 }
 

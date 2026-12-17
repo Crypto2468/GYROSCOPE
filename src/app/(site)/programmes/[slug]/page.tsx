@@ -138,7 +138,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       )}
 
       {/* ═════ FAQ ═════ */}
-      <section className="on-light bg-white text-carbon" aria-labelledby="faq">
+      <section className="on-light bg-bone text-carbon" aria-labelledby="faq">
         <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionLabel index="03" tone="dark">Questions</SectionLabel>

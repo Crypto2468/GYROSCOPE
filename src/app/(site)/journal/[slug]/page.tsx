@@ -76,7 +76,7 @@ export default async function ArticlePage(props: PageProps<"/journal/[slug]">) {
       <ViewTracker slug={post.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
-      <article className="on-light bg-white text-carbon" data-testid="article">
+      <article className="on-light bg-bone text-carbon" data-testid="article">
         <header className="bg-carbon pb-14 pt-36 text-white sm:pt-44">
           <div className="container-site">
             <nav aria-label="Breadcrumb" className="label-mono text-steel">

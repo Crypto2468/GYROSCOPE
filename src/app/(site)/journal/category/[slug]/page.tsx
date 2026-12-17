@@ -44,7 +44,7 @@ export default async function CategoryPage(props: PageProps<"/journal/category/[
         </div>
       </section>
       {/* ═════ ARTICLES IN THIS CATEGORY ═════ */}
-      <section className="on-light bg-white text-carbon">
+      <section className="on-light bg-bone text-carbon">
         <div className="container-site section-y">
           <JournalNav categories={categories} active={cat.slug} />
           <Suspense fallback={<div className="mt-12 h-96 animate-pulse bg-fog" />}>

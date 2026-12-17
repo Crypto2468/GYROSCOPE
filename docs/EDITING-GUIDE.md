@@ -73,6 +73,14 @@ Each page's text is written in its page file. Each file starts with a comment de
 ### Colours and fonts
 **`src/app/globals.css`**: the colours at the top (e.g. `--color-gold: #c8a45c;` is the gold accent) change across the whole site. Fonts are loaded in `src/app/layout.tsx`.
 
+### Luxury details (intro, ribbon, gold accents)
+
+- **Intro curtain** (wordmark + gold line on first visit): `src/components/site/Intro.tsx`. Remove `<Intro />` from `src/app/(site)/layout.tsx` to turn it off.
+- **Scrolling word ribbon** on the home page: edit the `words` list in `src/components/site/Marquee.tsx`.
+- **Gold italic words in headings**: wrap a word in `<em className="accent gold-metal">…</em>` on dark sections, or `<em className="accent">…</em>` on light ones. Inner page headers make their last line gold automatically.
+- **Smooth scrolling**: `src/components/site/SmoothScroll.tsx` (off on phones and for people who prefer reduced motion).
+- **Film grain, gold hairlines, button shine**: classes `.grain`, `.hairline-gold`, `.btn-sheen` in `src/app/globals.css`.
+
 ### Search engine and sharing text
 - Default site title and description: `src/app/layout.tsx` (`metadata`)
 - Each page's title and description: the `metadata` near the top of its page file

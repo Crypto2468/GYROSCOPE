@@ -60,7 +60,7 @@ export function Footer() {
 
         <p
           aria-hidden
-          className="display mt-24 select-none whitespace-nowrap overflow-hidden text-[min(15.4vw,236px)] leading-[0.8] tracking-[0.04em] text-[#1d1a15]"
+          className="display mt-24 select-none whitespace-nowrap overflow-hidden text-[min(15.4vw,236px)] leading-[0.86] tracking-[0.04em] bg-[linear-gradient(180deg,#3a3023_0%,#14120f_85%)] bg-clip-text text-transparent"
         >
           GYROSCOPE
         </p>

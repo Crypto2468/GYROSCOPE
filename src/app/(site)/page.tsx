@@ -19,6 +19,7 @@ import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { TestimonialSlider } from "@/components/site/TestimonialSlider";
 import { JournalCard } from "@/components/site/JournalCard";
 import { CtaBand } from "@/components/site/CtaBand";
+import { Marquee } from "@/components/site/Marquee";
 import { images } from "@/content/images";
 import { programmes } from "@/content/programmes";
 import { stories, testimonials } from "@/content/stories";
@@ -51,15 +52,29 @@ export default function HomePage() {
       {/* A · HERO */}
       {/* ═════ HERO — headline, intro and the two main buttons ═════ */}
       <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-carbon">
-        <Photo src={images.hero} alt={images.heroAlt} fill priority sizes="100vw" className="object-[70%_center]" />
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,12,0.94)_0%,rgba(11,11,12,0.6)_55%,rgba(11,11,12,0.25)_100%)]" />
-        <Gimbal className="pointer-events-none absolute -right-40 top-24 hidden h-[760px] w-[760px] opacity-50 md:block" />
+        <div className="kenburns absolute inset-0">
+          <Photo src={images.hero} alt={images.heroAlt} fill priority sizes="100vw" className="object-[70%_center]" />
+        </div>
+        {/* Cinematic shading: dark on the left for the text, a vignette at the
+            edges and a fade into the next section at the bottom. */}
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,9,8,0.95)_0%,rgba(10,9,8,0.7)_45%,rgba(10,9,8,0.2)_100%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_90%_at_70%_40%,transparent_40%,rgba(10,9,8,0.75)_100%)]" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-carbon to-transparent" />
+        <Gimbal className="pointer-events-none absolute -right-40 top-24 hidden h-[760px] w-[760px] opacity-35 md:block" />
         <div className="container-site relative pt-40">
           <SectionLabel tone="accent">Performance &amp; transformation coaching</SectionLabel>
-          <h1 className="display mt-7 text-[clamp(46px,12vw,184px)] leading-[0.86]">
-            <MaskLines lines={["Stay", "on axis."]} />
+          <h1 className="display mt-7 text-[clamp(46px,12vw,184px)] leading-[0.9]">
+            <MaskLines
+              lines={[
+                "Stay",
+                <>
+                  on <em className="accent gold-metal pr-[0.06em]">axis.</em>
+                </>,
+              ]}
+            />
           </h1>
-          <p className="mt-9 max-w-[520px] text-[17px] sm:text-[19px] leading-relaxed text-ash">
+          <span aria-hidden className="hairline-gold mt-9 block w-[min(70%,420px)]" />
+          <p className="mt-8 max-w-[520px] text-[17px] font-light leading-relaxed text-ash sm:text-[19px]">
             Structured training, one-to-one coaching and measured progress for people who are done starting over.
           </p>
           <div className="mt-10 flex flex-wrap gap-3.5">
@@ -70,6 +85,13 @@ export default function HomePage() {
               Explore programmes
             </ButtonLink>
           </div>
+        </div>
+        {/* Scroll cue (desktop) */}
+        <div aria-hidden className="absolute bottom-28 right-[clamp(20px,4vw,56px)] hidden flex-col items-center gap-4 lg:flex">
+          <span className="label-mono text-[10px] text-steel [writing-mode:vertical-rl]">Scroll</span>
+          <span className="relative block h-16 w-px overflow-hidden bg-white/15">
+            <span className="scroll-cue absolute inset-0 bg-gold" />
+          </span>
         </div>
         <div className="container-site relative mt-20 sm:mt-24">
           <ol className="grid grid-cols-2 border-t border-white/20 md:grid-cols-4">
@@ -83,6 +105,9 @@ export default function HomePage() {
           </ol>
         </div>
       </section>
+
+      {/* RIBBON of brand words (src/components/site/Marquee.tsx) */}
+      <Marquee />
 
       {/* B · PHILOSOPHY */}
       {/* ═════ PHILOSOPHY — intro statement and three principles ═════ */}
@@ -119,7 +144,7 @@ export default function HomePage() {
               <h2 id="programmes-title" className="display mt-6 text-[clamp(29px,7vw,112px)]">
                 Six ways to train.
                 <br />
-                One standard.
+                <em className="accent gold-metal">One standard.</em>
               </h2>
             </div>
             <ButtonLink href="/programmes" variant="ghost" arrow>
@@ -135,7 +160,7 @@ export default function HomePage() {
 
       {/* D · WHY GYROSCOPE */}
       {/* ═════ WHY GYROSCOPE — four reasons ═════ */}
-      <section className="on-light bg-white text-carbon" aria-labelledby="why-title">
+      <section className="on-light bg-bone text-carbon" aria-labelledby="why-title">
         <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
             <div className="lg:sticky lg:top-28">
@@ -143,7 +168,7 @@ export default function HomePage() {
               <h2 id="why-title" className="display mt-6 text-[clamp(29px,6vw,96px)]">
                 Strength is a system.
                 <br />
-                We built one.
+                <em className="accent">We built one.</em>
               </h2>
               <div className="relative mt-10 aspect-square overflow-hidden bg-fog">
                 <ScaleIn className="absolute inset-0">
@@ -179,7 +204,7 @@ export default function HomePage() {
             <div>
               <SectionLabel index="04">Transformations</SectionLabel>
               <h2 id="stories-title" className="display mt-6 text-[clamp(29px,7vw,112px)]">
-                Measured change.
+                Measured <em className="accent gold-metal">change.</em>
               </h2>
             </div>
             <DemoBadge />
@@ -235,13 +260,13 @@ export default function HomePage() {
 
       {/* G · LATEST ARTICLES (live from the CMS) */}
       {/* ═════ LATEST JOURNAL ARTICLES — newest 4 published posts from the CMS ═════ */}
-      <section className="on-light bg-white text-carbon" aria-labelledby="journal-title">
+      <section className="on-light bg-bone text-carbon" aria-labelledby="journal-title">
         <div className="container-site section-y">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
             <div>
               <SectionLabel index="06" tone="dark">The Journal</SectionLabel>
               <h2 id="journal-title" className="display mt-6 text-[clamp(29px,7vw,112px)]">
-                Latest articles.
+                Latest <em className="accent">articles.</em>
               </h2>
             </div>
             <ButtonLink href="/journal" variant="outline-dark" arrow>

@@ -146,7 +146,7 @@ export default function PersonalTrainingPage() {
 
       {/* Progress dashboard sample */}
       {/* ═════ SAMPLE PROGRESS REPORT ═════ */}
-      <section className="on-light bg-white text-carbon" aria-labelledby="tracking">
+      <section className="on-light bg-bone text-carbon" aria-labelledby="tracking">
         <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel index="02" tone="dark">Progress, made visible</SectionLabel>

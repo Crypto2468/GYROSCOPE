@@ -2,7 +2,8 @@ import Image, { type ImageProps } from "next/image";
 import { cn } from "@/lib/cn";
 
 /**
- * Brand photo treatment: desaturated, slightly crushed blacks.
+ * Brand photo treatment: mostly black-and-white with a faint warm (gold)
+ * tint and slightly deeper blacks.
  * Pass `keepColor` to keep the original colours (e.g. food photography).
  */
 export function Photo({
@@ -15,7 +16,7 @@ export function Photo({
     <Image
       {...props}
       alt={alt}
-      className={cn("object-cover", !keepColor && "grayscale contrast-[1.08] brightness-[0.92]", className)}
+      className={cn("object-cover", !keepColor && "grayscale-[0.9] sepia-[0.18] contrast-[1.08] brightness-[0.9]", className)}
     />
   );
 }
