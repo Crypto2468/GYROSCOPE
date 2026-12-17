@@ -1,3 +1,9 @@
+/**
+ * SITE FOOTER — newsletter sign-up, link columns (Explore, Programmes,
+ * Contact, Follow), large wordmark and legal line.
+ * EDIT HERE: contact details and social links come from src/content/site.ts;
+ * programme links from src/content/programmes.ts.
+ */
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { NewsletterForm } from "./NewsletterForm";

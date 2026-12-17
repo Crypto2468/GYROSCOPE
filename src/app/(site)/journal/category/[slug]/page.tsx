@@ -1,3 +1,8 @@
+/**
+ * JOURNAL CATEGORY PAGE (/journal/category/<slug>)
+ * Same grid as the Journal, filtered to one category. Categories are managed in
+ * the admin (/admin/categories).
+ */
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -30,6 +35,7 @@ export default async function CategoryPage(props: PageProps<"/journal/category/[
   if (!cat) notFound();
   return (
     <>
+      {/* ═════ CATEGORY HERO ═════ */}
       <section className="bg-carbon pb-16 pt-36 sm:pt-44">
         <div className="container-site">
           <SectionLabel tone="accent">[ The Journal ] — Category</SectionLabel>
@@ -37,6 +43,7 @@ export default async function CategoryPage(props: PageProps<"/journal/category/[
           {cat.description && <p className="mt-8 max-w-[560px] text-[19px] leading-relaxed text-ash">{cat.description}</p>}
         </div>
       </section>
+      {/* ═════ ARTICLES IN THIS CATEGORY ═════ */}
       <section className="on-light bg-white text-carbon">
         <div className="container-site section-y">
           <JournalNav categories={categories} active={cat.slug} />

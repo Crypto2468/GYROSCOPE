@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * SITE HEADER — top navigation on every public page.
+ * Desktop (≥1280px): logo, menu links, "Programmes" dropdown with photo preview,
+ * and the Get started button. Smaller screens: logo + menu button that opens a
+ * full-screen menu. The header turns solid after scrolling 80px.
+ * EDIT HERE: menu links come from `site.nav` in src/content/site.ts.
+ */
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";

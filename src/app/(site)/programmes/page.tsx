@@ -1,3 +1,10 @@
+/**
+ * PROGRAMMES PAGE (/programmes)
+ * Lists all six programmes with description, benefits, who it's for, duration,
+ * format and a "Start" button, followed by a comparison table.
+ * EDIT HERE: programme details live in src/content/programmes.ts (one place
+ * for this page, the home page, the menu and each programme's own page).
+ */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
@@ -41,6 +48,7 @@ export default function ProgrammesPage() {
       {programmes.map((p, i) => {
         const light = i % 2 === 1;
         return (
+          /* ═════ ONE BLOCK PER PROGRAMME (content from src/content/programmes.ts) ═════ */
           <section
             key={p.slug}
             id={p.slug}
@@ -121,6 +129,7 @@ export default function ProgrammesPage() {
       })}
 
       {/* Comparison */}
+      {/* ═════ COMPARISON TABLE ═════ */}
       <section className="bg-charcoal" aria-labelledby="compare">
         <div className="container-site section-y">
           <p className="label-mono text-steel">Compare</p>

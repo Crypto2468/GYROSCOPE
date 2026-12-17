@@ -1,3 +1,7 @@
+/**
+ * PRIVACY NOTICE (/privacy) — TEMPLATE TEXT. Have it reviewed and completed
+ * with the business's legal details before launch.
+ */
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/LegalPage";
 import { site } from "@/content/site";

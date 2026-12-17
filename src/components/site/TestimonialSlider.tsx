@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * TESTIMONIAL SLIDER — one quote at a time with previous/next buttons and
+ * swipe on touch screens. Quotes come from `testimonials` in
+ * src/content/stories.ts (currently sample quotes, labelled as such).
+ */
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 

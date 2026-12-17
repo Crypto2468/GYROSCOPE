@@ -1,3 +1,9 @@
+/**
+ * ROOT LAYOUT — wraps every page (public site and admin).
+ * Sets the fonts, the default page title/description used for SEO and social
+ * sharing, the browser theme colour, and the page language (en-GB).
+ * EDIT HERE: default site title/description (metadata), fonts.
+ */
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";

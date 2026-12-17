@@ -1,3 +1,7 @@
+/**
+ * NEW ARTICLE (/admin/posts/new) — opens the editor with an empty article.
+ * The author defaults to the signed-in admin's name.
+ */
 import { listCategories } from "@/lib/admin-data";
 import { requireAdmin } from "@/lib/dal";
 import { PostEditor } from "@/components/admin/PostEditor";

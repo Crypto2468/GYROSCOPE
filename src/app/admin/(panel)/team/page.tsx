@@ -1,3 +1,7 @@
+/**
+ * TEAM (/admin/team) — who can sign in to the admin. Owners can add or remove
+ * admins; everyone can change their own password here.
+ */
 import { listTeam } from "@/lib/admin-data";
 import { requireAdmin } from "@/lib/dal";
 import { PageHeader } from "@/components/admin/ui";

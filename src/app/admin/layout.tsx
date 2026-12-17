@@ -1,3 +1,7 @@
+/**
+ * ADMIN ROOT LAYOUT — dark background for every /admin page and tells search
+ * engines never to index the admin area.
+ */
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

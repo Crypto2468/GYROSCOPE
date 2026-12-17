@@ -1,3 +1,9 @@
+/**
+ * SINGLE PROGRAMME PAGE (/programmes/<slug>, e.g. /programmes/strength-training)
+ * One page is generated per entry in src/content/programmes.ts: overview,
+ * sample week, related story, FAQ and a link to the next programme.
+ * EDIT HERE: change the content in src/content/programmes.ts, not in this file.
+ */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,6 +55,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
         </div>
       </PageHero>
 
+      {/* ═════ OVERVIEW — description, benefits, who it's for ═════ */}
       <section className="on-light bg-fog text-carbon" aria-labelledby="overview">
         <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -93,6 +100,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
         </div>
       </section>
 
+      {/* ═════ SAMPLE WEEK ═════ */}
       <section className="bg-carbon" aria-labelledby="week">
         <div className="container-site section-y">
           <SectionLabel index="02">A typical week</SectionLabel>
@@ -110,6 +118,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       </section>
 
       {related && (
+        /* ═════ RELATED STORY ═════ */
         <section className="bg-charcoal" aria-labelledby="related-story">
           <div className="container-site section-y grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div className="relative aspect-[4/3] overflow-hidden bg-graphite">
@@ -128,6 +137,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
         </section>
       )}
 
+      {/* ═════ FAQ ═════ */}
       <section className="on-light bg-white text-carbon" aria-labelledby="faq">
         <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">

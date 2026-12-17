@@ -1,3 +1,7 @@
+/**
+ * RSS FEED (/journal/rss.xml) — the 20 latest published Journal articles,
+ * for feed readers and newsletter tools. Drafts are never included.
+ */
 import { getLatestPosts } from "@/lib/posts";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";

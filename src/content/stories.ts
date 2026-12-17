@@ -6,6 +6,14 @@ import { images } from "./images";
  * transformations will be presented. The photos are stock images of
  * models, not results. Replace every entry with real, consented client
  * stories before launch.
+ *
+ * `stories` feeds /transformations, each story page (/transformations/<slug>)
+ * and the home page. `testimonials` feeds the quote sliders.
+ * To edit: change the text in quotes. To add a story: copy a whole { ... }
+ * block, give it a unique `slug`, and set `before`/`after` to photo URLs
+ * (upload photos in Admin → Media library and use "Copy URL").
+ * Once real stories are in place, remove the "Demonstration content" labels
+ * (search the code for DemoBadge).
  */
 export type Story = {
   slug: string;

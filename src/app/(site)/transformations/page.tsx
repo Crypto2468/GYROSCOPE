@@ -1,3 +1,10 @@
+/**
+ * TRANSFORMATIONS PAGE (/transformations)
+ * Grid of client stories (with goal/length filters) and testimonials.
+ * IMPORTANT: the current stories are DEMONSTRATION CONTENT and are labelled as
+ * such on the page. Replace them in src/content/stories.ts with real,
+ * consented client stories before launch.
+ */
 import type { Metadata } from "next";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
@@ -31,12 +38,14 @@ export default function TransformationsPage() {
         </div>
       </PageHero>
 
+      {/* ═════ CLIENT STORIES GRID with filters (demo content) ═════ */}
       <section className="bg-carbon" aria-label="Client stories">
         <div className="container-site section-y">
           <StoryGrid stories={stories} />
         </div>
       </section>
 
+      {/* ═════ TESTIMONIALS ═════ */}
       <section className="border-t border-graphite bg-charcoal" aria-labelledby="voices">
         <div className="container-site section-y">
           <SectionLabel className="mb-10">

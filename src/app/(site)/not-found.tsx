@@ -1,8 +1,13 @@
+/**
+ * 404 PAGE — shown for any address that doesn't exist, and for draft or
+ * unpublished articles. EDIT HERE: the message and buttons.
+ */
 import { ButtonLink } from "@/components/ui/Button";
 import { Gimbal } from "@/components/site/Gimbal";
 
 export default function NotFound() {
   return (
+    /* ═════ 404 MESSAGE ═════ */
     <section className="bg-carbon pb-28 pt-40">
       <div className="container-site grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <div>

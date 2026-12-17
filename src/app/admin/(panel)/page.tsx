@@ -1,3 +1,9 @@
+/**
+ * ADMIN DASHBOARD (/admin)
+ * Counts (published, drafts, scheduled, categories, views, new enquiries),
+ * quick actions, a 30-day views chart, recently published, recently edited and
+ * most-read articles. Data comes from getDashboard() in src/lib/admin-data.ts.
+ */
 import Link from "next/link";
 import { FilePlus2, ImagePlus, Inbox, Tags } from "lucide-react";
 import { getDashboard, displayStatus } from "@/lib/admin-data";

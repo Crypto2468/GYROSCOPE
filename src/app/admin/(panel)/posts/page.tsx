@@ -1,3 +1,9 @@
+/**
+ * ADMIN ARTICLES LIST (/admin/posts)
+ * Every article with its status, category, date and views. Filter by status,
+ * category or title. Row actions: feature, edit, preview/view, publish or
+ * unpublish, delete.
+ */
 import Link from "next/link";
 import { listCategories, listPosts, displayStatus } from "@/lib/admin-data";
 import { PageHeader, StatusPill, fmt, inputCls } from "@/components/admin/ui";

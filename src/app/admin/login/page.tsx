@@ -1,3 +1,9 @@
+/**
+ * ADMIN SIGN-IN PAGE (/admin/login)
+ * There is deliberately NO public sign-up page. Accounts are created with
+ * `npm run admin:create` or by an Owner in Admin → Team.
+ * Already signed-in admins are sent straight to the dashboard.
+ */
 import { redirect } from "next/navigation";
 import { Wordmark } from "@/components/ui/Logo";
 import { getAdminUser } from "@/lib/dal";

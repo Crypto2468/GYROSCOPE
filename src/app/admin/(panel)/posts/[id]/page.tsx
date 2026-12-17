@@ -1,3 +1,7 @@
+/**
+ * EDIT ARTICLE (/admin/posts/<id>) — loads the article into the editor
+ * (src/components/admin/PostEditor.tsx).
+ */
 import { notFound } from "next/navigation";
 import type { JSONContent } from "@tiptap/core";
 import { getPostForEdit, listCategories } from "@/lib/admin-data";

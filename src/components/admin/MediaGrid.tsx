@@ -1,4 +1,10 @@
 "use client";
+
+/**
+ * MEDIA LIBRARY GRID — drag-and-drop or click to upload images (JPG, PNG,
+ * WebP, GIF up to 5 MB), edit alt text (saved when you leave the field), copy
+ * an image's URL, or delete it.
+ */
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Upload, Copy } from "lucide-react";

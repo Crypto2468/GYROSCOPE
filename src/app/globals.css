@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
-/* ─── GYROSCOPE design tokens ─────────────────────────────── */
+/* ─── GYROSCOPE design tokens ─────────────────────────────────────────────
+   GLOBAL STYLES. Change a colour here and it updates across the whole site.
+   Each colour becomes a class: --color-volt → bg-volt / text-volt / border-volt.
+   carbon…bone = the black-to-off-white scale; volt = the lime accent
+   (buttons, highlights); danger = error messages.
+   ───────────────────────────────────────────────────────────────────────── */
 @theme {
+  /* Colours */
   --color-carbon: #0b0b0c;
   --color-charcoal: #161719;
   --color-graphite: #2a2c30;
@@ -16,15 +22,19 @@
   --color-danger: #ff6b5b;
   --color-danger-soft: #ff8a7d;
 
+  /* Fonts (loaded in src/app/layout.tsx): display = big uppercase headings,
+     sans = body text, mono = small labels. */
   --font-display: var(--font-display-face), "Arial Narrow", sans-serif;
   --font-sans: var(--font-body-face), system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
 
+  /* Corner radius, animation easing and maximum page width */
   --radius-xs: 2px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --container-site: 1440px;
 }
 
+/* ─── Base: page defaults, focus outlines for keyboard users ─────────────── */
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -48,6 +58,8 @@
   }
 }
 
+/* ─── Reusable helpers: .container-site (page width + side padding),
+   .section-y (vertical section spacing), .label-mono, .display (big headings) */
 @layer utilities {
   .container-site {
     width: 100%;
@@ -75,6 +87,7 @@
   }
 }
 
+/* ─── Respect visitors who turn off animations in their device settings ── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -88,7 +101,9 @@
   }
 }
 
-/* ─── Article body (rendered from the CMS) ─────────────────── */
+/* ─── Article body (rendered from the CMS) ────────────────────────────────
+   Typography for Journal articles written in the admin editor: headings,
+   paragraphs, links, lists, quotes, images. Edit here to restyle articles. */
 .prose-gyro {
   color: #2a2c30;
   font-size: 18px;

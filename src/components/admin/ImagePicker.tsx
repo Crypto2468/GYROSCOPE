@@ -1,4 +1,10 @@
 "use client";
+
+/**
+ * IMAGE PICKER (admin) — pop-up used for the article cover and for images
+ * inside the article. Tab 1 uploads a new image (with alt text); tab 2 picks
+ * one from the media library. uploadImage() sends files to /api/admin/upload.
+ */
 import { useEffect, useRef, useState } from "react";
 import { X, Upload } from "lucide-react";
 import { listMediaForPicker } from "@/app/actions/admin";

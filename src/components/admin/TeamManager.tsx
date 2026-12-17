@@ -1,4 +1,8 @@
 "use client";
+
+/**
+ * Team list, "Add an admin" form (owners only) and "Change your password".
+ */
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createTeamMember, removeTeamMember } from "@/app/actions/admin";

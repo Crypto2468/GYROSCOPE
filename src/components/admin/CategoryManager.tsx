@@ -1,4 +1,8 @@
 "use client";
+
+/**
+ * Categories table and the add/edit category form.
+ */
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { deleteCategory, saveCategory } from "@/app/actions/admin";

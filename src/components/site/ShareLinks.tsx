@@ -1,4 +1,8 @@
 "use client";
+
+/**
+ * Share buttons on articles: X, LinkedIn, Facebook and Copy link.
+ */
 import { useState } from "react";
 
 export function ShareLinks({ url, title }: { url: string; title: string }) {

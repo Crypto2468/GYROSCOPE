@@ -1,3 +1,7 @@
+/**
+ * ENQUIRIES INBOX (/admin/enquiries) — consultation requests sent from the
+ * Get Started form. Mark them New / Contacted / Closed, or delete them.
+ */
 import Link from "next/link";
 import { listEnquiries } from "@/lib/admin-data";
 import { PageHeader, StatusPill, fmt } from "@/components/admin/ui";

@@ -1,6 +1,14 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ─────────────────────────────────────────────────────────────
+#  GYROSCOPE — files that must NOT be committed to Git
+# ─────────────────────────────────────────────────────────────
 
-# dependencies
+# Secrets & environment variables (passwords, keys, database URL).
+# Only the blank template .env.example is committed.
+.env
+.env.*
+!.env.example
+
+# Dependencies (reinstalled with `npm install`)
 /node_modules
 /.pnp
 .pnp.*
@@ -10,47 +18,48 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# Build output & caches (recreated by `npm run build` / `npm run dev`)
 /.next/
 /out/
-
-# production
 /build
+*.tsbuildinfo
+next-env.d.ts
 
-# misc
-.DS_Store
-*.pem
+# Generated Prisma client (recreated by `npm install` → `prisma generate`)
+/src/generated
 
-# debug
+# Uploaded images when STORAGE_DRIVER=local (user content, back up separately)
+/storage
+/public/uploads
+
+# Test results
+/coverage
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
+
+# Hosting
+.vercel
+
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# Local database files (e.g. embedded Postgres used for local testing)
+/gyroscope-db
+*.pgdata
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-/src/generated/prisma
-
-!.env.example
-
-# generated prisma client
-/src/generated
-
-# local image uploads (development storage driver)
-/public/uploads
-
-# playwright
-/test-results
-/playwright-report
-/storage
+# Editor / OS / AI-assistant tooling
+.DS_Store
+Thumbs.db
+*.pem
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.agents/
+.claude/
+.windsurf/

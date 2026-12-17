@@ -1,4 +1,8 @@
 "use client";
+
+/**
+ * Status dropdown and delete button for one enquiry.
+ */
 import { useRouter } from "next/navigation";
 import { deleteEnquiry, setEnquiryStatus } from "@/app/actions/admin";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";

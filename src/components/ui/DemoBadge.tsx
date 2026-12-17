@@ -1,3 +1,7 @@
+/**
+ * "Demonstration content" label used on sample transformations/testimonials.
+ * Remove it once real client stories are in place.
+ */
 import { cn } from "@/lib/cn";
 
 export function DemoBadge({ className, onLight = false }: { className?: string; onLight?: boolean }) {

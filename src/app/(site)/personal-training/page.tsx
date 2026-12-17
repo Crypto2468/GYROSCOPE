@@ -1,3 +1,10 @@
+/**
+ * PERSONAL TRAINING PAGE (/personal-training)
+ * Sections: Hero → What's included → Five steps to start → Sample progress
+ * report → FAQ → Call to action.
+ * EDIT HERE: the `steps`, `features` and `faq` lists near the top of this file
+ * hold most of the text; headings are in the JSX below.
+ */
 import type { Metadata } from "next";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
@@ -91,6 +98,7 @@ export default function PersonalTrainingPage() {
       </PageHero>
 
       {/* How it works */}
+      {/* ═════ FIVE STEPS TO START (the `steps` list above) ═════ */}
       <section className="on-light bg-fog text-carbon" aria-labelledby="how">
         <div className="container-site section-y">
           <SectionLabel index="01" tone="dark">How it works</SectionLabel>
@@ -111,6 +119,7 @@ export default function PersonalTrainingPage() {
       {features.map((f, i) => {
         const flip = i % 2 === 1;
         return (
+          /* ═════ FEATURE BLOCKS — one per item in the `features` list above ═════ */
           <section key={f.key} className={cn(i % 2 ? "bg-charcoal" : "bg-carbon")} aria-labelledby={`f-${f.key}`}>
             <div className="container-site grid grid-cols-1 items-center gap-12 py-[clamp(72px,8vw,128px)] lg:grid-cols-2 lg:gap-20">
               <div className={cn("relative aspect-[5/4] overflow-hidden bg-graphite", flip && "lg:order-2")}>
@@ -136,6 +145,7 @@ export default function PersonalTrainingPage() {
       })}
 
       {/* Progress dashboard sample */}
+      {/* ═════ SAMPLE PROGRESS REPORT ═════ */}
       <section className="on-light bg-white text-carbon" aria-labelledby="tracking">
         <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -175,6 +185,7 @@ export default function PersonalTrainingPage() {
       </section>
 
       {/* FAQ */}
+      {/* ═════ FAQ (the `faq` list above) ═════ */}
       <section className="bg-carbon" aria-labelledby="pt-faq">
         <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">

@@ -1,3 +1,8 @@
+/**
+ * BUTTONS — the site's button styles in one place.
+ * Variants: primary (lime), ghost (outline on dark), dark, outline-dark, text.
+ * Sizes: sm, md, lg. Use <ButtonLink href="..."> for links that look like buttons.
+ */
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 

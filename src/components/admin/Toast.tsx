@@ -1,4 +1,8 @@
 "use client";
+
+/**
+ * Small pop-up messages ("Draft saved.", "Published.") in the admin.
+ */
 import { createContext, useCallback, useContext, useState } from "react";
 import { cn } from "@/lib/cn";
 

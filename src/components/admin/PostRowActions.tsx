@@ -1,4 +1,9 @@
 "use client";
+
+/**
+ * Action buttons on each row of the Articles list (feature, edit, preview,
+ * publish/unpublish, delete with confirmation).
+ */
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Star } from "lucide-react";

@@ -3,6 +3,11 @@
  * licence). Replace these with GYROSCOPE's own brand shoot when ready:
  * either change the URLs here, or upload new images in /admin/media and
  * paste their URLs.
+ *
+ * Each line is "name: URL". The *Alt lines are descriptions read by screen
+ * readers and search engines; update them when you change a photo.
+ * Any https image URL works, e.g. one copied from Admin → Media library.
+ * The site shows photos in black and white (see components/ui/Photo.tsx).
  */
 const u = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80`;
 

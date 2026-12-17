@@ -1,3 +1,7 @@
+/**
+ * CALL-TO-ACTION BAND — the full-width "Find your axis." block near the
+ * bottom of most pages. Pass `title`/`text` to change it per page.
+ */
 import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";

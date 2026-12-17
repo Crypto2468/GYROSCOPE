@@ -1,3 +1,9 @@
+/**
+ * SINGLE STORY PAGE (/transformations/<slug>)
+ * Generated from each entry in src/content/stories.ts: before/after slider,
+ * results, week-by-week journey and quote.
+ * EDIT HERE: change the content in src/content/stories.ts.
+ */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,6 +32,7 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
 
   return (
     <>
+      {/* ═════ STORY HERO ═════ */}
       <section className="bg-carbon pb-16 pt-36 sm:pt-44">
         <div className="container-site">
           <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.16em] text-steel">
@@ -51,6 +58,7 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
         </div>
       </section>
 
+      {/* ═════ BEFORE / AFTER SLIDER AND RESULTS ═════ */}
       <section className="bg-carbon pb-[clamp(88px,10vw,160px)]" aria-label="Before and after">
         <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -79,6 +87,7 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
         </div>
       </section>
 
+      {/* ═════ WEEK-BY-WEEK JOURNEY ═════ */}
       <section className="on-light bg-fog text-carbon" aria-labelledby="journey">
         <div className="container-site section-y">
           <SectionLabel tone="dark">The journey</SectionLabel>

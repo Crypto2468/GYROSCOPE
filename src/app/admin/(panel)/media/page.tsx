@@ -1,3 +1,7 @@
+/**
+ * MEDIA LIBRARY (/admin/media) — every uploaded image. Upload, edit alt text,
+ * copy an image URL or delete (images used as a cover can't be deleted).
+ */
 import { listMedia } from "@/lib/admin-data";
 import { PageHeader } from "@/components/admin/ui";
 import { MediaGrid } from "@/components/admin/MediaGrid";

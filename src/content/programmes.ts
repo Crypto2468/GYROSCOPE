@@ -1,14 +1,40 @@
+/**
+ * ─────────────────────────────────────────────────────────────────────────
+ *  PROGRAMMES — the six coaching programmes.
+ * ─────────────────────────────────────────────────────────────────────────
+ * This one list feeds: the home page programme list, the Programmes page,
+ * each programme's own page (/programmes/<slug>), the menu dropdown, the
+ * footer links and the comparison table.
+ *
+ * To EDIT a programme: change the text between the quotes below.
+ * To ADD one: copy a whole { ... } block, paste it, and give it a new unique
+ *   `slug`, then add a photo for that slug in src/content/images.ts
+ *   (`programmes` map). Its page is created automatically.
+ * To REMOVE one: delete its whole { ... } block (and links to it in copy).
+ * Photos are set in src/content/images.ts, not here.
+ */
 export type Programme = {
+  /** Web address part: /programmes/<slug>. Lowercase letters and hyphens only. Changing it changes the URL. */
   slug: string;
+  /** Programme name as shown everywhere. */
   name: string;
+  /** Short label under the name in lists, e.g. "1:1 · Ongoing". */
   meta: string;
+  /** "Duration" line. */
   duration: string;
+  /** "Format" line (where/how often). */
   format: string;
+  /** One-sentence summary for cards and the menu. */
   summary: string;
+  /** Full paragraph on the Programmes page and the programme's own page. */
   description: string;
+  /** "Benefits" bullet points. */
   benefits: string[];
+  /** "Who it's for" bullet points. */
   audience: string[];
+  /** "A sample week" table on the programme's page. */
   week: { day: string; focus: string }[];
+  /** Questions and answers at the bottom of the programme's page. */
   faq: { q: string; a: string }[];
 };
 
@@ -184,6 +210,7 @@ export const programmes: Programme[] = [
   },
 ];
 
+/** Finds one programme by its slug (used by the programme pages). */
 export function getProgramme(slug: string) {
   return programmes.find((p) => p.slug === slug);
 }

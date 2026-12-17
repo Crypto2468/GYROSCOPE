@@ -1,3 +1,9 @@
+/**
+ * SITEMAP (/sitemap.xml) — tells search engines which pages exist.
+ * Static pages are listed by hand below; programmes, stories, Journal
+ * categories and published articles are added automatically.
+ * EDIT HERE: add a new static page's path to the `pages` list.
+ */
 import type { MetadataRoute } from "next";
 import { programmes } from "@/content/programmes";
 import { stories } from "@/content/stories";

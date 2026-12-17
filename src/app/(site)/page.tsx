@@ -1,3 +1,12 @@
+/**
+ * HOME PAGE (/)
+ * Sections, top to bottom: Hero → method strip → Philosophy → Programmes list →
+ * Why GYROSCOPE → Transformations (demo) → Testimonials → Latest Journal
+ * articles (live from the CMS) → Call to action.
+ * EDIT HERE: headlines and paragraphs are written directly in the JSX below.
+ * Programme names come from src/content/programmes.ts, stories and quotes
+ * from src/content/stories.ts, photos from src/content/images.ts.
+ */
 import Link from "next/link";
 import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
@@ -40,6 +49,7 @@ export default function HomePage() {
   return (
     <>
       {/* A · HERO */}
+      {/* ═════ HERO — headline, intro and the two main buttons ═════ */}
       <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-carbon">
         <Photo src={images.hero} alt={images.heroAlt} fill priority sizes="100vw" className="object-[70%_center]" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,12,0.94)_0%,rgba(11,11,12,0.6)_55%,rgba(11,11,12,0.25)_100%)]" />
@@ -75,6 +85,7 @@ export default function HomePage() {
       </section>
 
       {/* B · PHILOSOPHY */}
+      {/* ═════ PHILOSOPHY — intro statement and three principles ═════ */}
       <section className="on-light bg-fog text-carbon" aria-labelledby="philosophy">
         <div className="container-site section-y">
           <SectionLabel index="01" tone="dark">Philosophy</SectionLabel>
@@ -99,6 +110,7 @@ export default function HomePage() {
       </section>
 
       {/* C · PROGRAMMES */}
+      {/* ═════ PROGRAMMES — list of the six programmes (from src/content/programmes.ts) ═════ */}
       <section className="bg-carbon" aria-labelledby="programmes-title">
         <div className="container-site section-y">
           <div className="mb-16 flex flex-wrap items-end justify-between gap-8">
@@ -122,6 +134,7 @@ export default function HomePage() {
       </section>
 
       {/* D · WHY GYROSCOPE */}
+      {/* ═════ WHY GYROSCOPE — four reasons ═════ */}
       <section className="on-light bg-white text-carbon" aria-labelledby="why-title">
         <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
@@ -159,6 +172,7 @@ export default function HomePage() {
       </section>
 
       {/* E · TRANSFORMATIONS */}
+      {/* ═════ TRANSFORMATIONS — featured demo story with before/after slider ═════ */}
       <section className="bg-charcoal" aria-labelledby="stories-title">
         <div className="container-site section-y">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
@@ -209,6 +223,7 @@ export default function HomePage() {
       </section>
 
       {/* F · TESTIMONIALS */}
+      {/* ═════ TESTIMONIALS — quote slider (src/content/stories.ts) ═════ */}
       <section className="border-t border-graphite bg-carbon" aria-labelledby="voices-title">
         <div className="container-site section-y">
           <SectionLabel index="05" className="mb-10">
@@ -219,6 +234,7 @@ export default function HomePage() {
       </section>
 
       {/* G · LATEST ARTICLES (live from the CMS) */}
+      {/* ═════ LATEST JOURNAL ARTICLES — newest 4 published posts from the CMS ═════ */}
       <section className="on-light bg-white text-carbon" aria-labelledby="journal-title">
         <div className="container-site section-y">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">

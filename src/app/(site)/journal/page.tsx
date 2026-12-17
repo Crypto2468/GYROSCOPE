@@ -1,3 +1,10 @@
+/**
+ * JOURNAL (BLOG) LISTING (/journal)
+ * Featured article, category tabs, a paginated grid of articles (9 per page)
+ * and a newsletter sign-up. Everything is loaded live from the database, so
+ * articles are managed in the admin (/admin/posts), not here.
+ * Only PUBLISHED articles (and scheduled ones whose time has come) appear.
+ */
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { JournalCard } from "@/components/site/JournalCard";
@@ -16,6 +23,7 @@ export const metadata: Metadata = {
 export default function JournalPage(props: PageProps<"/journal">) {
   return (
     <>
+      {/* ═════ JOURNAL HERO + FEATURED ARTICLE ═════ */}
       <section className="bg-carbon pb-20 pt-36 sm:pt-44">
         <div className="container-site">
           <SectionLabel tone="accent">[ The Journal ]</SectionLabel>
@@ -29,6 +37,7 @@ export default function JournalPage(props: PageProps<"/journal">) {
         </div>
       </section>
 
+      {/* ═════ ALL ARTICLES — category tabs, grid, pagination ═════ */}
       <section className="on-light bg-white text-carbon" aria-label="All articles">
         <div className="container-site section-y">
           <Suspense fallback={<GridSkeleton />}>
@@ -37,6 +46,7 @@ export default function JournalPage(props: PageProps<"/journal">) {
         </div>
       </section>
 
+      {/* ═════ NEWSLETTER SIGN-UP ═════ */}
       <section className="border-t border-graphite bg-charcoal" aria-labelledby="nl">
         <div className="container-site grid grid-cols-1 items-end gap-10 py-20 lg:grid-cols-2">
           <h2 id="nl" className="display text-[clamp(40px,4.4vw,68px)]">Get the Journal, once a fortnight.</h2>

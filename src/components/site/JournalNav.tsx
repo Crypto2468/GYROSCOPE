@@ -1,3 +1,7 @@
+/**
+ * JOURNAL CATEGORY TABS — "All" plus each category that has published
+ * articles, with article counts.
+ */
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 

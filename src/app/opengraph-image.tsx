@@ -1,3 +1,8 @@
+/**
+ * DEFAULT SOCIAL SHARE IMAGE (1200×630) — shown when a page without its own
+ * image is shared on WhatsApp, LinkedIn, X, etc. Articles use their cover image.
+ * EDIT HERE: text and colours of the share card.
+ */
 import { ImageResponse } from "next/og";
 
 export const alt = "GYROSCOPE — Personal training and coaching. Stay on axis.";

@@ -2,6 +2,8 @@
 
 Premium personal training and coaching website with a built-in Journal CMS.
 
+> **Editing content?** See [docs/EDITING-GUIDE.md](docs/EDITING-GUIDE.md) for where every piece of text, photo and setting lives.
+
 - **Public site:** Home, About, Programmes (6 programme pages), Personal Training, Transformations (demo content, clearly labelled), Journal (listing, categories, articles, RSS), Get Started (consultation form), Privacy, Terms.
 - **Admin (`/admin`):** secure sign-in, dashboard with stats and view trends, article editor (rich text, cover images, categories, SEO, drafts, scheduling, featured article, preview), media library, categories, enquiries inbox, team management.
 
@@ -25,6 +27,7 @@ prisma/
   migrations/            SQL migrations
   seed.ts                6 categories + 6 sample articles
 scripts/create-admin.ts  Creates or resets an admin account (server-side only)
+docs/EDITING-GUIDE.md    Where to edit content (for the site owner)
 e2e/admin-blog.spec.ts   End-to-end admin → public workflow test
 src/
   proxy.ts               Fast gate: /admin without a session cookie → /admin/login

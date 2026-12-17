@@ -1,4 +1,10 @@
 "use client";
+
+/**
+ * ADMIN SIGN-IN FORM — sends email + password to Better Auth. Shows
+ * "Email or password is incorrect" on failure and a wait message after too
+ * many attempts (5 per minute). No credentials are stored in this code.
+ */
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";

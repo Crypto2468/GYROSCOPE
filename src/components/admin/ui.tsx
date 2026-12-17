@@ -1,3 +1,7 @@
+/**
+ * Shared admin building blocks: page header, panels, status pills, input
+ * styles, field error text and a date formatter.
+ */
 import { cn } from "@/lib/cn";
 
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: React.ReactNode }) {

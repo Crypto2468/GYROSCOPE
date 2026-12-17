@@ -1,4 +1,10 @@
 "use client";
+
+/**
+ * ADMIN SIDEBAR — navigation for the admin area, "New article" button,
+ * "View site" link, the signed-in admin's name and Sign out. On phones it
+ * becomes a top bar with a menu button.
+ */
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";

@@ -1,3 +1,6 @@
+/**
+ * Shared layout for the Privacy and Terms pages (heading, date, text).
+ */
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export function LegalPage({ label, title, updated, children }: { label: string; title: string; updated: string; children: React.ReactNode }) {

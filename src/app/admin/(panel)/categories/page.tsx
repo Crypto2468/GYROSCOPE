@@ -1,3 +1,7 @@
+/**
+ * CATEGORIES (/admin/categories) — add, rename or delete Journal categories.
+ * Deleting a category keeps its articles (they become uncategorised).
+ */
 import { listCategories } from "@/lib/admin-data";
 import { PageHeader } from "@/components/admin/ui";
 import { CategoryManager } from "@/components/admin/CategoryManager";

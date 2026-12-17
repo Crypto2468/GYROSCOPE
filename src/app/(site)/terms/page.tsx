@@ -1,3 +1,6 @@
+/**
+ * TERMS OF USE (/terms) — TEMPLATE TEXT. Have it reviewed before launch.
+ */
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/LegalPage";
 

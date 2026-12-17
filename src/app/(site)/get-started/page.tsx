@@ -1,3 +1,12 @@
+/**
+ * GET STARTED / CONTACT PAGE (/get-started)
+ * Left: intro, the four "what happens next" steps and contact details.
+ * Right: the consultation form (src/components/site/EnquiryForm.tsx).
+ * Opening /get-started?programme=<slug> pre-fills the goal and message.
+ * Submissions are saved to the database and appear in /admin/enquiries.
+ * EDIT HERE: the `steps` list and headings below. Contact details come from
+ * src/content/site.ts.
+ */
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
@@ -28,6 +37,7 @@ const steps = [
 
 export default function GetStartedPage(props: PageProps<"/get-started">) {
   return (
+    /* ═════ GET STARTED — intro, steps, contact details and the form ═════ */
     <section className="bg-carbon pb-24 pt-36 sm:pt-44">
       <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0">
         <div className="lg:col-span-5 lg:row-start-1">

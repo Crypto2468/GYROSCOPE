@@ -1,3 +1,7 @@
+/**
+ * JOURNAL ARTICLE CARD — cover, category, reading time, title, short
+ * description, author, date and "Read more". size="lg" is the featured layout.
+ */
 import Link from "next/link";
 import Image from "next/image";
 import type { PostCard } from "@/lib/posts";

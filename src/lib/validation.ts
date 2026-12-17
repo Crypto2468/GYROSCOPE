@@ -1,3 +1,8 @@
+/**
+ * FORM VALIDATION RULES (shared by the browser and the server).
+ * EDIT HERE: required fields, length limits and error messages for the contact
+ * form, newsletter, articles, categories and team members.
+ */
 import { z } from "zod";
 import { fitnessGoals } from "@/content/site";
 

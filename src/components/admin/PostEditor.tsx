@@ -1,4 +1,16 @@
 "use client";
+
+/**
+ * ARTICLE EDITOR (admin) — used for new and existing articles.
+ * Main column: title, URL slug (auto-filled from the title), short
+ * description, and the rich-text content (TipTap) with a toolbar for headings,
+ * bold/italic/underline/strike, lists, quotes, dividers, links and images.
+ * Side column: cover image, category, author, publication date (a future date
+ * schedules the article), "featured", SEO title/description with a Google
+ * preview, and delete.
+ * Buttons: Save draft · Publish/Update · Schedule · Unpublish · Preview.
+ * Everything is saved through savePost() in src/app/actions/admin.ts.
+ */
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

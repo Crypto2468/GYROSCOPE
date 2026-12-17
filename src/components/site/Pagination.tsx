@@ -1,3 +1,6 @@
+/**
+ * Page numbers ("Newer / 1 2 3 / Older") under the Journal grid.
+ */
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 

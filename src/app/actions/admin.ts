@@ -1,5 +1,13 @@
 "use server";
 
+/**
+ * ADMIN SERVER ACTIONS — every change made in the admin goes through here:
+ * articles (save draft, publish, schedule, unpublish, delete, feature),
+ * categories, media, enquiries and team members.
+ * SECURITY: each action first calls requireAdmin() / requireOwner(), which
+ * checks the signed-in session against the database. After a change, the
+ * public pages are refreshed with updateTag("posts") so edits appear at once.
+ */
 import { randomUUID } from "node:crypto";
 import { updateTag } from "next/cache";
 import { hashPassword } from "better-auth/crypto";

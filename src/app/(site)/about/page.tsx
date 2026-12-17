@@ -1,3 +1,10 @@
+/**
+ * ABOUT PAGE (/about)
+ * Sections: Hero → Our story → Mission & vision → The method → Values →
+ * Coaches → Call to action.
+ * EDIT HERE: all copy is written directly in this file; photos come from
+ * src/content/images.ts.
+ */
 import type { Metadata } from "next";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
@@ -38,6 +45,7 @@ export default function AboutPage() {
       />
 
       {/* Story */}
+      {/* ═════ OUR STORY ═════ */}
       <section className="on-light bg-fog text-carbon" aria-labelledby="story">
         <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -72,6 +80,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & vision */}
+      {/* ═════ MISSION AND VISION ═════ */}
       <section className="bg-carbon" aria-label="Mission and vision">
         <div className="container-site section-y grid grid-cols-1 gap-px bg-graphite md:grid-cols-2">
           {[
@@ -88,6 +97,7 @@ export default function AboutPage() {
       </section>
 
       {/* Philosophy quote */}
+      {/* ═════ PHILOSOPHY QUOTE ═════ */}
       <section className="border-y border-graphite bg-charcoal" aria-labelledby="philosophy">
         <div className="container-site section-y">
           <SectionLabel index="02">
@@ -102,6 +112,7 @@ export default function AboutPage() {
       </section>
 
       {/* Methodology */}
+      {/* ═════ THE METHOD — assess, build, load, sustain ═════ */}
       <section className="bg-carbon" aria-labelledby="method">
         <div className="container-site section-y">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -132,6 +143,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
+      {/* ═════ VALUES ═════ */}
       <section className="on-light bg-white text-carbon" aria-labelledby="values">
         <div className="container-site section-y">
           <SectionLabel index="04" tone="dark">Brand values</SectionLabel>
@@ -151,6 +163,7 @@ export default function AboutPage() {
       </section>
 
       {/* Coaches */}
+      {/* ═════ COACHES ═════ */}
       <section className="bg-charcoal" aria-labelledby="coaches">
         <div className="container-site section-y grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
           <div className="relative aspect-[4/5] overflow-hidden bg-graphite">

@@ -1,5 +1,13 @@
 "use server";
 
+/**
+ * PUBLIC FORM ACTIONS (run on the server)
+ * - submitEnquiry: the Get Started form. Validates, blocks bots (hidden
+ *   "company" field) and floods (5 per 10 minutes per visitor), then saves the
+ *   enquiry so it appears in /admin/enquiries.
+ * - subscribe: the newsletter form. Saves the email to the `subscriber` table.
+ * EDIT HERE: the thank-you and error messages shown to visitors.
+ */
 import { updateTag } from "next/cache";
 import { db } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";

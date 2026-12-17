@@ -1,3 +1,12 @@
+/**
+ * JOURNAL ARTICLE PAGE (/journal/<slug>)
+ * Shows one published article: title, author, date, reading time, cover,
+ * table of contents (built from the article's headings), content, share links,
+ * related articles and a call to action. Also adds SEO data (title, description,
+ * social image, Article structured data) and counts a view.
+ * Drafts and unpublished articles show the "Page not found" page instead.
+ * Content is written in the admin editor, not in this file.
+ */
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -130,6 +139,7 @@ export default async function ArticlePage(props: PageProps<"/journal/[slug]">) {
       </article>
 
       {related.length > 0 && (
+        /* ═════ RELATED ARTICLES ═════ */
         <section className="on-light border-t border-fog bg-bone text-carbon" aria-labelledby="related">
           <div className="container-site section-y">
             <SectionLabel tone="dark">Keep reading</SectionLabel>

@@ -1,5 +1,8 @@
 "use client";
 
+/**
+ * Transformations grid with Goal and Length filters (runs in the browser).
+ */
 import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState } from "react";

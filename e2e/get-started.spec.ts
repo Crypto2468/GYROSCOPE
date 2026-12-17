@@ -1,3 +1,7 @@
+/**
+ * END-TO-END TEST: the Get Started form pre-fills from ?programme=, shows
+ * validation errors, and shows the thank-you message after a valid submission.
+ */
 import { test, expect } from "@playwright/test";
 
 test("Get Started form validates and submits", async ({ page }) => {

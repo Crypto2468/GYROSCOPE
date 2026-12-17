@@ -1,3 +1,6 @@
+/**
+ * Small mono label above headings, e.g. "[02] — PROGRAMMES".
+ */
 import { cn } from "@/lib/cn";
 
 export function SectionLabel({

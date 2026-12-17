@@ -1,4 +1,13 @@
 "use client";
+
+/**
+ * CONSULTATION FORM (used on /get-started)
+ * Fields: name, email, phone (optional), main goal, message (optional).
+ * Validation runs on the server (rules in src/lib/validation.ts); errors show
+ * under each field and a success message replaces the form.
+ * EDIT HERE: field labels and placeholder text. The goal options come from
+ * `fitnessGoals` in src/content/site.ts.
+ */
 import { useActionState, useEffect, useRef } from "react";
 import { submitEnquiry, type FormState } from "@/app/actions/public";
 import { fitnessGoals } from "@/content/site";

@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * NEWSLETTER SIGN-UP — email field + Subscribe. Saves to the `subscriber`
+ * table (see subscribe() in src/app/actions/public.ts).
+ */
 import { useActionState } from "react";
 import { subscribe, type FormState } from "@/app/actions/public";
 import { cn } from "@/lib/cn";
