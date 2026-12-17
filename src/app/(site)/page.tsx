@@ -63,13 +63,13 @@ export default function HomePage() {
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-carbon to-transparent" />
         {/* Slowly turning gyroscope: a centred emblem above the text on phones and tablets,
             on the right on larger screens. Always fully on screen. */}
-        <Gimbal className="pointer-events-none absolute left-1/2 top-[92px] w-[min(44vw,320px)] -translate-x-1/2 lg:left-auto lg:right-[4vw] lg:top-1/2 lg:w-[30vw] xl:w-[38vw] lg:max-w-[560px] lg:translate-x-0 lg:-translate-y-1/2 lg:opacity-80" />
+        <Gimbal className="pointer-events-none absolute left-1/2 top-[92px] w-[min(44vw,320px)] -translate-x-1/2 lg:left-auto lg:right-[4vw] lg:top-1/2 lg:w-[30vw] xl:right-[4vw] xl:w-[34vw] lg:max-w-[560px] lg:translate-x-0 lg:-translate-y-1/2 lg:opacity-80" />
         <div className="container-site relative pt-[calc(104px+min(44vw,320px))] text-center lg:pt-40 lg:text-left">
           <SectionLabel tone="accent" className="justify-center lg:justify-start">
             <span className="lg:hidden">Performance coaching</span>
             <span className="hidden lg:inline">Performance &amp; transformation coaching</span>
           </SectionLabel>
-          <h1 className="display mt-5 text-[clamp(48px,13vw,184px)] leading-[0.92] lg:mt-7">
+          <h1 className="display mt-5 text-[clamp(48px,13vw,184px)] leading-[0.92] lg:mt-7 lg:text-[min(12vw,184px)]">
             <MaskLines
               lines={[
                 "Stay",
