@@ -13,9 +13,12 @@ import { db } from "@/lib/db";
  * - Sign-in is rate limited.
  */
 export const auth = betterAuth({
-  appName: "GYROSCOPE",
+  appName: "Chris Labrooy Performance Elite",
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.BETTER_AUTH_URL,
+  // Extra site addresses allowed to sign in (comma-separated), e.g. an old
+  // vercel.app address kept alongside the main domain.
+  trustedOrigins: process.env.BETTER_AUTH_TRUSTED_ORIGINS?.split(",").map((o) => o.trim()).filter(Boolean),
   database: prismaAdapter(db, { provider: "postgresql" }),
   emailAndPassword: {
     enabled: true,

@@ -81,7 +81,7 @@ export function PostEditor({ post, categories }: { post: EditorPost; categories:
     content: post.contentJson ?? "",
     immediatelyRender: false,
     editorProps: {
-      attributes: { class: "prose-gyro prose-admin min-h-[420px] px-6 py-6 outline-none", "aria-label": "Article content", "data-testid": "editor" },
+      attributes: { class: "prose-elite prose-admin min-h-[420px] px-6 py-6 outline-none", "aria-label": "Article content", "data-testid": "editor" },
     },
     onUpdate: () => setDirty(true),
   });
@@ -285,8 +285,8 @@ export function PostEditor({ post, categories }: { post: EditorPost; categories:
               <textarea id="seoDescription" rows={3} maxLength={170} value={seoDescription} placeholder={excerpt} onChange={(ev) => mark(setSeoDescription)(ev.target.value)} className={inputCls} />
             </div>
             <div className="border border-graphite bg-white p-3.5 text-carbon">
-              <p className="truncate text-[12px] text-[#4d5156]">gyroscope.example › journal › {slug || "…"}</p>
-              <p className="truncate text-[17px] text-[#1a0dab]">{seoTitle || title || "Article title"} | GYROSCOPE</p>
+              <p className="truncate text-[12px] text-[#4d5156]">yourdomain.co.uk › journal › {slug || "…"}</p>
+              <p className="truncate text-[17px] text-[#1a0dab]">{seoTitle || title || "Article title"} | Performance Elite</p>
               <p className="line-clamp-2 text-[13px] text-[#4d5156]">{seoDescription || excerpt || "Description shown in search results."}</p>
             </div>
           </section>

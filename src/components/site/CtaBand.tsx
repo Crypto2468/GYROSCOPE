@@ -1,5 +1,5 @@
 /**
- * CALL-TO-ACTION BAND — the full-width "Find your axis." block near the
+ * CALL-TO-ACTION BAND — the full-width "Start your elite era." block near the
  * bottom of most pages. Pass `title`/`text` to change it per page.
  */
 import { Photo } from "@/components/ui/Photo";
@@ -11,7 +11,7 @@ import { fitFont, words } from "@/lib/fit";
 export function CtaBand({
   title = (
     <>
-      Find your <em className="accent gold-metal">axis.</em>
+      Train with <em className="accent gold-metal">Chris.</em>
     </>
   ),
   text = "Book a free consultation. We’ll assess where you are, agree where you’re going, and show you the plan to get there.",
@@ -31,7 +31,7 @@ export function CtaBand({
           <h2
             id="cta-title"
             className="display mx-auto mt-8 max-w-[1100px] leading-[0.92]"
-            style={{ fontSize: fitFont(typeof title === "string" ? words(title) : ["axis.", "Find"], 150, "min(100vw - 2 * clamp(20px, 4vw, 56px), 1100px)") }}
+            style={{ fontSize: fitFont(typeof title === "string" ? words(title) : ["Train", "Chris."], 150, "min(100vw - 2 * clamp(20px, 4vw, 56px), 1100px)") }}
           >
             {title}
           </h2>

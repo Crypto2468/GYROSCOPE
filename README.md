@@ -1,4 +1,4 @@
-# GYROSCOPE
+# Chris Labrooy | Performance Elite
 
 Premium personal training and coaching website with a built-in Journal CMS.
 
@@ -116,7 +116,7 @@ The test signs in, creates an article with a cover, rich content and category, s
 
 1. **Database and storage:** create a Supabase project. Copy the **Session pooler** connection string for `DATABASE_URL`. In Storage, create a **public** bucket called `media`.
 2. **Push the code** to a private GitHub repository and import it in Vercel.
-3. **Environment variables** in Vercel: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL` (your domain, e.g. `https://gyroscope.example`), `STORAGE_DRIVER=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET=media`.
+3. **Environment variables** in Vercel: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL` (your domain, e.g. `https://www.yourdomain.co.uk`), `STORAGE_DRIVER=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET=media`.
 4. **Build command:** `npx prisma migrate deploy && npm run build` (or run `npm run db:deploy` once from your machine against the production database).
 5. **First admin:** from your machine, with `DATABASE_URL` pointing at production, run `npm run admin:create`.
 6. Add your domain in Vercel and update `BETTER_AUTH_URL` / `NEXT_PUBLIC_SITE_URL` to match.

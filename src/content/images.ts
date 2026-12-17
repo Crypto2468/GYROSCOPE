@@ -1,6 +1,6 @@
 /**
  * Placeholder photography from Unsplash (free to use under the Unsplash
- * licence). Replace these with GYROSCOPE's own brand shoot when ready:
+ * licence). Replace these with Performance Elite's own brand shoot when ready:
  * either change the URLs here, or upload new images in /admin/media and
  * paste their URLs.
  *

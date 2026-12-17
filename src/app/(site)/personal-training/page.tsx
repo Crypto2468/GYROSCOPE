@@ -157,12 +157,12 @@ export default function PersonalTrainingPage() {
             </p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <div className="border border-[#ddd5c4] bg-bone p-6 sm:p-8">
-              <div className="flex items-center justify-between border-b border-[#ddd5c4] pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-slate">
+            <div className="border border-white/15 bg-bone p-6 sm:p-8">
+              <div className="flex items-center justify-between border-b border-white/15 pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-slate">
                 <span>Progress review · Weeks 5–8</span>
                 <span>Sample</span>
               </div>
-              <dl className="grid grid-cols-2 gap-px bg-[#ddd5c4]">
+              <dl className="grid grid-cols-2 gap-px bg-graphite">
                 {metrics.map((m) => (
                   <div key={m.label} className="bg-bone py-6 pr-4 odd:pr-6 even:pl-6">
                     <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate">{m.label}</dt>
@@ -174,7 +174,7 @@ export default function PersonalTrainingPage() {
               <div className="mt-6" aria-hidden>
                 <div className="flex h-24 items-end gap-1.5">
                   {[38, 44, 41, 52, 55, 58, 63, 66, 64, 72, 78, 84].map((h, i) => (
-                    <div key={i} className={cn("flex-1", i >= 8 ? "bg-carbon" : "bg-[#cfc6b3]")} style={{ height: `${h}%` }} />
+                    <div key={i} className={cn("flex-1", i >= 8 ? "bg-gold" : "bg-white/20")} style={{ height: `${h}%` }} />
                   ))}
                 </div>
                 <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-slate">Weekly training volume · 12 weeks</p>

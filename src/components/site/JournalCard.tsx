@@ -54,7 +54,7 @@ export function JournalCard({
         className={cn(
           "mt-auto border-t pt-3.5 font-mono text-[11px] uppercase tracking-[0.12em]",
           lg && "lg:col-span-5 lg:mt-4 lg:self-start",
-          dark ? "border-graphite text-steel" : "border-[#ddd5c4] text-slate",
+          dark ? "border-graphite text-steel" : "border-white/15 text-slate",
         )}
       >
         <p className="truncate">By {post.authorName}</p>

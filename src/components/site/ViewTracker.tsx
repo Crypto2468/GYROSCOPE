@@ -4,7 +4,7 @@ import { useEffect } from "react";
 /** Counts one view per article per browser session. */
 export function ViewTracker({ slug }: { slug: string }) {
   useEffect(() => {
-    const key = `gyro:viewed:${slug}`;
+    const key = `pe:viewed:${slug}`;
     try {
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");

@@ -15,7 +15,7 @@ import { images } from "@/content/images";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "The GYROSCOPE story, mission and method: structured, measured coaching that keeps you on course.",
+  description: "The Performance Elite story, mission and method: structured, measured coaching with Chris Labrooy.",
 };
 
 const method = [
@@ -38,9 +38,9 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        label="About GYROSCOPE"
-        lines={["Built to", "hold course."]}
-        intro="GYROSCOPE exists for people who are tired of starting over. We give training structure, measurement and accountability, so progress keeps coming."
+        label="About Chris Labrooy"
+        lines={["Elite is", "a standard."]}
+        intro="Performance Elite is Chris Labrooy’s coaching practice: structured training, measured progress and personal accountability for people who are ready to commit."
         image={images.aboutHero}
       />
 
@@ -51,18 +51,18 @@ export default function AboutPage() {
           <div className="lg:col-span-5">
             <SectionLabel index="01" tone="dark">Our story</SectionLabel>
             <h2 id="story" className="display mt-6 text-[clamp(26px,5.4vw,84px)] lg:text-[clamp(40px,3.8vw,64px)]">
-              A gyroscope keeps its balance under load.
+              Elite isn’t a level. It’s a habit.
             </h2>
           </div>
           <div className="space-y-6 text-[16px] sm:text-[18px] leading-relaxed text-iron lg:col-span-6 lg:col-start-7 lg:pt-14">
+            {/* PLACEHOLDER STORY — replace with Chris’s own story, background and qualifications. */}
             <p>
-              GYROSCOPE started with a simple observation: most people don’t fail because they lack motivation. They fail because
-              motivation is all they have. When work gets busy or life gets loud, the plan disappears.
+              Chris Labrooy built Performance Elite on a simple observation: most people don’t fail because they lack motivation.
+              They fail because motivation is all they have. When work gets busy or life gets loud, the plan disappears.
             </p>
             <p>
-              We named the studio after the instrument that keeps aircraft and spacecraft on course. A gyroscope holds its
-              orientation however hard it’s pushed. That’s what good coaching does: it gives you a structure that holds when
-              everything else is moving.
+              Elite athletes don’t rely on motivation. They rely on a coach, a plan and standards they meet every week. Performance
+              Elite brings that same approach to anyone ready to commit, whatever their starting point.
             </p>
             <p>
               Today our coaches work one-to-one with clients in the studio and online, combining strength training, practical
@@ -71,7 +71,7 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="container-site pb-[clamp(88px,10vw,160px)]">
-          <div className="relative aspect-[21/9] overflow-hidden bg-[#ddd5c4]">
+          <div className="relative aspect-[21/9] overflow-hidden bg-graphite">
             <ScaleIn className="absolute inset-0">
               <Photo src={images.aboutStory} alt="Three people training with barbells in the studio" fill sizes="100vw" />
             </ScaleIn>
@@ -125,7 +125,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <p className="text-[16px] sm:text-[18px] leading-relaxed text-ash lg:col-span-5 lg:col-start-8 lg:pt-12">
-              Every GYROSCOPE programme, from a 12-week strength block to ongoing personal training, moves through the same four
+              Every Performance Elite programme, from a 12-week strength block to ongoing personal training, moves through the same four
               phases. You always know what you’re doing, why, and what comes next.
             </p>
           </div>
@@ -167,7 +167,7 @@ export default function AboutPage() {
       <section className="bg-charcoal" aria-labelledby="coaches">
         <div className="container-site section-y grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
           <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
-            <Photo src={images.coachPortrait} alt="GYROSCOPE coach in the studio" fill sizes="(min-width:1024px) 45vw, 100vw" />
+            <Photo src={images.coachPortrait} alt="Performance Elite coach in the studio" fill sizes="(min-width:1024px) 45vw, 100vw" />
           </div>
           <div>
             <SectionLabel index="05">Our coaches</SectionLabel>
@@ -175,7 +175,7 @@ export default function AboutPage() {
               Coaching is a craft.
             </h2>
             <p className="mt-6 max-w-lg text-[16px] sm:text-[18px] leading-relaxed text-ash">
-              Every GYROSCOPE coach holds recognised qualifications in personal training and nutrition, completes ongoing education
+              Every Performance Elite coach holds recognised qualifications in personal training and nutrition, completes ongoing education
               every year, and is reviewed on one thing above all: the progress of the people they coach.
             </p>
             <ul className="mt-8 space-y-3 font-mono text-[13px] uppercase tracking-[0.12em]">

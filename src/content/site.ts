@@ -8,21 +8,25 @@
  */
 export const site = {
   /** Brand name (used in the footer and copyright line). */
-  name: "GYROSCOPE",
+  name: "Chris Labrooy | Performance Elite",
+  /** Short brand name used inside sentences. */
+  shortName: "Performance Elite",
+  /** Coach / owner name. */
+  coach: "Chris Labrooy",
   /** Short tagline. */
-  tagline: "Stay on axis.",
+  tagline: "Become elite.",
 
   /** CONTACT DETAILS — shown in the footer and on /get-started.
    *  ⚠ Placeholders: replace with the real address, phone, email and hours before launch. */
   contact: {
     address: "[Studio address], London",
     phone: "+44 (0)20 0000 0000",
-    email: "hello@gyroscope.example",
+    email: "hello@yourdomain.co.uk",
     hours: "Mon–Fri 06:00–21:00 · Sat 08:00–14:00",
   },
 
   /** SOCIAL LINKS — footer "Follow" column. Replace each href with the full
-   *  profile URL, e.g. "https://instagram.com/gyroscope". Remove a line to hide it. */
+   *  profile URL, e.g. "https://instagram.com/chrislabrooy". Remove a line to hide it. */
   social: [
     { label: "Instagram", href: "https://instagram.com/" },
     { label: "YouTube", href: "https://youtube.com/" },

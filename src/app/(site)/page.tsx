@@ -1,7 +1,7 @@
 /**
  * HOME PAGE (/)
  * Sections, top to bottom: Hero → method strip → Philosophy → Programmes list →
- * Why GYROSCOPE → Transformations (demo) → Testimonials → Latest Journal
+ * Why Performance Elite → Transformations (demo) → Testimonials → Latest Journal
  * articles (live from the CMS) → Call to action.
  * EDIT HERE: headlines and paragraphs are written directly in the JSX below.
  * Programme names come from src/content/programmes.ts, stories and quotes
@@ -13,7 +13,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal, MaskLines, ScaleIn } from "@/components/ui/Reveal";
 import { DemoBadge } from "@/components/ui/DemoBadge";
-import { Gimbal } from "@/components/site/Gimbal";
+import { Crest } from "@/components/site/Crest";
 import { ProgrammeIndex } from "@/components/site/ProgrammeIndex";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { TestimonialSlider } from "@/components/site/TestimonialSlider";
@@ -61,9 +61,9 @@ export default function HomePage() {
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,9,8,0.55)_0%,rgba(10,9,8,0.82)_50%,rgba(10,9,8,0.95)_100%)] lg:bg-[linear-gradient(90deg,rgba(10,9,8,0.95)_0%,rgba(10,9,8,0.7)_45%,rgba(10,9,8,0.2)_100%)]" />
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_90%_at_70%_40%,transparent_40%,rgba(10,9,8,0.75)_100%)]" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-carbon to-transparent" />
-        {/* Slowly turning gyroscope: a centred emblem above the text on phones and tablets,
-            on the right on larger screens. Always fully on screen. */}
-        <Gimbal className="pointer-events-none absolute left-1/2 top-[92px] w-[min(44vw,320px)] -translate-x-1/2 lg:left-auto lg:right-[4vw] lg:top-1/2 lg:w-[30vw] xl:right-[4vw] xl:w-[34vw] lg:max-w-[560px] lg:translate-x-0 lg:-translate-y-1/2 lg:opacity-80" />
+        {/* Slowly turning CL crest: a centred emblem above the text on phones and
+            tablets, on the right on larger screens. Always fully on screen. */}
+        <Crest className="pointer-events-none absolute left-1/2 top-[92px] w-[min(44vw,320px)] -translate-x-1/2 lg:left-auto lg:right-[4vw] lg:top-1/2 lg:w-[30vw] xl:right-[4vw] xl:w-[34vw] lg:max-w-[560px] lg:translate-x-0 lg:-translate-y-1/2 lg:opacity-80" />
         <div className="container-site relative pt-[calc(104px+min(44vw,320px))] text-center lg:pt-40 lg:text-left">
           <SectionLabel tone="accent" className="justify-center lg:justify-start">
             <span className="lg:hidden">Performance coaching</span>
@@ -72,9 +72,9 @@ export default function HomePage() {
           <h1 className="display mt-5 text-[clamp(48px,13vw,184px)] leading-[0.92] lg:mt-7 lg:text-[min(12vw,184px)]">
             <MaskLines
               lines={[
-                "Stay",
+                "Become",
                 <>
-                  on <em className="accent gold-metal pr-[0.06em]">axis.</em>
+                  <em className="accent gold-metal pr-[0.06em]">elite.</em>
                 </>,
               ]}
             />
@@ -166,13 +166,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* D · WHY GYROSCOPE */}
-      {/* ═════ WHY GYROSCOPE — four reasons ═════ */}
+      {/* D · WHY Performance Elite */}
+      {/* ═════ WHY Performance Elite — four reasons ═════ */}
       <section className="on-light bg-bone text-carbon" aria-labelledby="why-title">
         <div className="container-site section-y grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
             <div className="lg:sticky lg:top-28">
-              <SectionLabel index="03" tone="dark">Why GYROSCOPE</SectionLabel>
+              <SectionLabel index="03" tone="dark">Why Performance Elite</SectionLabel>
               <h2 id="why-title" className="display mt-6 text-[clamp(29px,6vw,96px)]">
                 Strength is a system.
                 <br />

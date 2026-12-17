@@ -24,15 +24,15 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "GYROSCOPE | Premium Personal Training & Body Transformation",
-    template: "%s | GYROSCOPE",
+    default: "Chris Labrooy | Performance Elite — Personal Training, London",
+    template: "%s | Chris Labrooy Performance Elite",
   },
   description:
-    "Structured training, one-to-one coaching and measured progress. GYROSCOPE is a premium personal training and body transformation studio.",
-  applicationName: "GYROSCOPE",
+    "Elite personal training, strength coaching and body transformation with Chris Labrooy. Structured, measured, one-to-one coaching.",
+  applicationName: "Chris Labrooy Performance Elite",
   openGraph: {
     type: "website",
-    siteName: "GYROSCOPE",
+    siteName: "Chris Labrooy | Performance Elite",
     locale: "en_GB",
   },
   twitter: { card: "summary_large_image" },

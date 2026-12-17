@@ -5,7 +5,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s | GYROSCOPE Admin" },
+  title: { default: "Admin", template: "%s | Performance Elite Admin" },
   robots: { index: false, follow: false },
 };
 

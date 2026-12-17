@@ -16,7 +16,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Get started",
-  description: "Book a free, no-pressure consultation with a GYROSCOPE coach. We’ll assess where you are and show you the plan.",
+  description: "Book a free, no-pressure consultation with a Performance Elite coach. We’ll assess where you are and show you the plan.",
   alternates: { canonical: "/get-started" },
 };
 

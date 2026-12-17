@@ -92,8 +92,8 @@ export function Header() {
           aria-label="Main"
           className="container-site flex h-[76px] items-center justify-between gap-3 sm:gap-6"
         >
-          <Link href="/" className="text-white" aria-label="GYROSCOPE home">
-            <Wordmark className="text-[17px] min-[360px]:text-[19px] min-[380px]:text-[22px] sm:text-[24px]" />
+          <Link href="/" className="text-white" aria-label="Performance Elite home">
+            <Wordmark className="text-[15px] min-[360px]:text-[16px] min-[400px]:text-[17px] sm:text-[19px]" />
           </Link>
 
           <ul className="hidden items-center gap-9 whitespace-nowrap xl:flex">

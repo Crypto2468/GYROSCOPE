@@ -17,7 +17,7 @@ import { images } from "@/content/images";
 
 export const metadata: Metadata = {
   title: "Transformations",
-  description: "How GYROSCOPE presents client transformations: goals, journeys, measured results and testimonials.",
+  description: "How Performance Elite presents client transformations: goals, journeys, measured results and testimonials.",
 };
 
 export default function TransformationsPage() {

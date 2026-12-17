@@ -13,7 +13,7 @@ export default async function PreviewPage(props: PageProps<"/admin/posts/[id]/pr
   if (!post) notFound();
   const state = displayStatus(post);
   return (
-    <div className="bg-white text-carbon on-light">
+    <div className="on-light bg-bone text-carbon">
       <div className="sticky top-[61px] z-20 flex items-center gap-4 bg-gold px-5 py-2.5 text-[13px] font-medium lg:top-0 lg:px-10" data-testid="preview-banner">
         Preview · {state} · Only admins can see this page.
         <Link href={`/admin/posts/${post.id}`} className="ml-auto underline">Back to editor</Link>
@@ -31,7 +31,7 @@ export default async function PreviewPage(props: PageProps<"/admin/posts/[id]/pr
         <img src={post.coverImage.url} alt={post.coverImage.alt} className="aspect-[16/7] w-full object-cover" />
       )}
       <div className="mx-auto max-w-[760px] px-5 py-14">
-        <div className="prose-gyro" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+        <div className="prose-elite" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
       </div>
     </div>
   );

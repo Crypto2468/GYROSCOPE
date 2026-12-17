@@ -30,7 +30,7 @@ export function EnquiryForm({ defaultGoal, defaultMessage }: { defaultGoal?: str
     return (
       <div ref={statusRef} tabIndex={-1} role="status" data-testid="enquiry-success" className="border border-gold/50 bg-gold/5 p-8 outline-none">
         <p className="label-mono text-gold">Request received</p>
-        <p className="display mt-5 text-[30px] sm:text-[44px] leading-[0.95]">You’re on axis.</p>
+        <p className="display mt-5 text-[30px] sm:text-[44px] leading-[0.95]">You’re in.</p>
         <p className="mt-5 text-[16px] sm:text-[17px] leading-relaxed text-ash">{state.message}</p>
       </div>
     );

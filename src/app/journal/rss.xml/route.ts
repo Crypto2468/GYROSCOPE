@@ -16,6 +16,6 @@ export async function GET() {
         (p.category ? `<category>${esc(p.category.name)}</category>` : "") + `</item>`,
     )
     .join("");
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>GYROSCOPE Journal</title><link>${SITE}/journal</link><description>Training, nutrition and lifestyle advice from GYROSCOPE coaches.</description><language>en-gb</language>${items}</channel></rss>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Chris Labrooy | Performance Elite — Journal</title><link>${SITE}/journal</link><description>Training, nutrition and lifestyle advice from Performance Elite coaches.</description><language>en-gb</language>${items}</channel></rss>`;
   return new Response(xml, { headers: { "content-type": "application/rss+xml; charset=utf-8" } });
 }

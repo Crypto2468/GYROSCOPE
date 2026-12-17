@@ -19,7 +19,7 @@ import { cn } from "@/lib/cn";
 export const metadata: Metadata = {
   title: "Programmes",
   description:
-    "Personal training, strength training, weight management, body transformation, nutrition guidance and fitness coaching. Six ways to train with GYROSCOPE.",
+    "Personal training, strength training, weight management, body transformation, nutrition guidance and fitness coaching. Six ways to train with Performance Elite.",
 };
 
 export default function ProgrammesPage() {
@@ -57,10 +57,10 @@ export default function ProgrammesPage() {
           >
             <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
               <div className={cn("lg:col-span-6", light && "lg:order-2")}>
-                <div className={cn("relative aspect-[4/5] overflow-hidden lg:sticky lg:top-40", light ? "bg-[#ddd5c4]" : "bg-charcoal")}>
+                <div className={cn("relative aspect-[4/5] overflow-hidden lg:sticky lg:top-40", light ? "bg-graphite" : "bg-charcoal")}>
                   <Photo
                     src={images.programmes[p.slug]}
-                    alt={`${p.name} at GYROSCOPE`}
+                    alt={`${p.name} at Performance Elite`}
                     fill
                     sizes="(min-width:1024px) 45vw, 100vw"
                     keepColor={p.slug === "nutrition-guidance"}

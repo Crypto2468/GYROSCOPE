@@ -23,7 +23,7 @@ export async function generateMetadata(props: PageProps<"/journal/category/[slug
   if (!cat) return {};
   return {
     title: `${cat.name} articles`,
-    description: cat.description ?? `${cat.name} articles from the GYROSCOPE Journal.`,
+    description: cat.description ?? `${cat.name} articles from the Performance Elite Journal.`,
     alternates: { canonical: `/journal/category/${cat.slug}` },
   };
 }

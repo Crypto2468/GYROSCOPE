@@ -16,7 +16,7 @@ import { getFeaturedPost, getPostsPage, getPublicCategories } from "@/lib/posts"
 
 export const metadata: Metadata = {
   title: "The Journal",
-  description: "Training, nutrition and lifestyle advice from GYROSCOPE coaches. Evidence-based, practical and clear.",
+  description: "Training, nutrition and lifestyle advice from Performance Elite coaches. Evidence-based, practical and clear.",
   alternates: { canonical: "/journal" },
 };
 

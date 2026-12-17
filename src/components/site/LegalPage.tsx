@@ -15,7 +15,7 @@ export function LegalPage({ label, title, updated, children }: { label: string; 
       </section>
       <section className="on-light bg-bone text-carbon">
         <div className="container-site py-20">
-          <div className="prose-gyro mx-auto max-w-[760px]">
+          <div className="prose-elite mx-auto max-w-[760px]">
             <p className="border-l-2 border-carbon bg-fog px-4 py-3 text-[15px]">
               Template text. Have this reviewed and completed with your business details before launch.
             </p>

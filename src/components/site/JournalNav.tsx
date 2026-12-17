@@ -19,7 +19,7 @@ export function JournalNav({
         aria-current={on ? "page" : undefined}
         className={cn(
           "inline-flex items-center gap-2 border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors",
-          on ? "border-carbon bg-carbon text-white" : "border-[#d6cdb9] text-iron hover:border-carbon",
+          on ? "border-carbon bg-carbon text-white" : "border-white/20 text-iron hover:border-carbon",
         )}
       >
         {label}

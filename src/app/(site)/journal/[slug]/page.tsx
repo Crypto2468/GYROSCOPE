@@ -67,7 +67,7 @@ export default async function ArticlePage(props: PageProps<"/journal/[slug]">) {
     datePublished: post.publishedAt?.toISOString(),
     dateModified: post.updatedAt.toISOString(),
     author: { "@type": "Organization", name: post.authorName },
-    publisher: { "@type": "Organization", name: "GYROSCOPE" },
+    publisher: { "@type": "Organization", name: "Chris Labrooy | Performance Elite" },
     mainEntityOfPage: url,
   };
 
@@ -107,7 +107,7 @@ export default async function ArticlePage(props: PageProps<"/journal/[slug]">) {
                 <Image src={post.coverImage.url} alt={post.coverImage.alt ?? ""} fill priority sizes="(min-width:1440px) 1360px, 100vw" className="object-cover" />
               </div>
             </div>
-            <div className="h-16 bg-white" />
+            <div className="h-16 bg-bone" />
           </div>
         )}
 
@@ -129,7 +129,7 @@ export default async function ArticlePage(props: PageProps<"/journal/[slug]">) {
             </div>
           </aside>
           <div className="lg:col-span-7">
-            <div className="prose-gyro" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+            <div className="prose-elite" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
             <div className="mt-16 flex flex-col gap-5 border-t border-carbon pt-6 sm:flex-row sm:items-center sm:justify-between">
               <p className="label-mono text-slate">Share this article</p>
               <ShareLinks url={url} title={post.title} />

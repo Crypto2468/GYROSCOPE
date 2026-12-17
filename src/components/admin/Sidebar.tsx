@@ -79,14 +79,14 @@ export function Sidebar({ user, newEnquiries }: { user: { name: string; email: s
   return (
     <>
       <div className="sticky top-0 z-30 flex items-center justify-between border-b border-graphite bg-carbon px-5 py-4 lg:hidden">
-        <Link href="/admin"><Wordmark className="text-[16px]" /></Link>
+        <Link href="/admin"><Wordmark className="text-[13px]" /></Link>
         <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>
           {open ? <X /> : <Menu />}
         </button>
       </div>
       {open && <div className="fixed inset-0 top-[61px] z-20 flex flex-col overflow-y-auto bg-carbon p-5 lg:hidden">{nav}</div>}
       <aside className="sticky top-0 hidden h-dvh w-[260px] shrink-0 flex-col border-r border-graphite bg-carbon p-6 lg:flex">
-        <Link href="/admin" className="mb-10 block"><Wordmark className="text-[18px]" /><span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.2em] text-steel">Admin</span></Link>
+        <Link href="/admin" className="mb-10 block"><Wordmark className="text-[13px]" /><span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.2em] text-steel">Admin</span></Link>
         {nav}
       </aside>
     </>

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ─── GYROSCOPE design tokens ─────────────────────────────────────────────
+/* ─── Performance Elite design tokens ─────────────────────────────────────────────
    GLOBAL STYLES. Change a colour here and it updates across the whole site.
    Each colour becomes a class: --color-gold → bg-gold / text-gold / border-gold.
    carbon…bone = the black-to-off-white scale; gold = the lime accent
@@ -58,9 +58,37 @@
   .font-display {
     font-variation-settings: "opsz" 16;
   }
-  .on-light :focus-visible {
-    outline-color: var(--color-carbon);
-  }
+
+}
+
+/* ─── ALTERNATE SECTIONS (class "on-light") ─────────────────────────────
+   The site is about 80% black. Sections marked "on-light" were light in the
+   original design; these rules turn them into a slightly lifted warm black
+   (#14120f) with ivory text, so the classes inside them (text-carbon,
+   border-carbon, bg-fog, text-iron, ...) keep working without edits.
+   To bring back light sections, delete this block. */
+.on-light {
+  --color-fog: #14120f;
+  --color-bone: #14120f;
+  --color-iron: #cbc3b2;
+  --color-slate: #9d9482;
+  --ink: #f1eadb;
+  --rule: rgba(241, 234, 219, 0.14);
+  color: var(--ink);
+}
+.on-light .text-carbon:not(.btn-sheen):not([class*="bg-gold"]),
+.on-light .hover\:text-carbon:hover,
+.on-light .focus\:text-carbon:focus {
+  color: var(--ink);
+}
+.on-light .border-carbon,
+.on-light .hover\:border-carbon:hover,
+.on-light .focus\:border-carbon:focus {
+  border-color: rgba(241, 234, 219, 0.7);
+}
+.on-light .border-carbon\/20,
+.on-light .border-carbon\/30 {
+  border-color: var(--rule);
 }
 
 /* ─── Reusable helpers: .container-site (page width + side padding),
@@ -199,89 +227,21 @@
   }
 }
 
-/* ─── Home hero gyroscope (components/site/Gimbal.tsx) ──────────────────
-   Each ring turns on its own axis. Change the seconds to speed up/slow down. */
+/* ─── Home hero crest (components/site/Crest.tsx) ────────────────────────
+   The ring of words turns once every 90 seconds. */
 @layer components {
-.gyro {
-  position: relative;
-  aspect-ratio: 1;
-  perspective: 1600px;
-  transform-style: preserve-3d;
-}
-.gyro-ring {
-  position: absolute;
-  inset: 6%;
-  border-radius: 9999px;
-  transform-style: preserve-3d;
-}
-.gyro-outer {
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  animation: gyro-y 70s linear infinite;
-}
-.gyro-middle {
-  inset: 12%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  animation: gyro-x 90s linear infinite;
-}
-.gyro-gold {
-  inset: 2%;
-  border: 1.5px solid rgba(200, 164, 92, 0.85);
-  box-shadow: 0 0 24px rgba(200, 164, 92, 0.18);
-  animation: gyro-tilt 55s linear infinite;
-}
-.gyro-axis {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.4) 15%, rgba(255, 255, 255, 0.4) 85%, transparent);
-  transform: rotate(14deg);
-}
-.gyro-core {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border-radius: 9999px;
-  background: var(--color-gold);
-  box-shadow: 0 0 18px 4px rgba(200, 164, 92, 0.5);
-}
-.gyro-glow {
-  position: absolute;
-  inset: 20%;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(200, 164, 92, 0.12), transparent 70%);
-}
-}
-@keyframes gyro-y {
-  from {
-    transform: rotateX(12deg) rotateY(0deg);
+  .crest-spin {
+    transform-origin: 200px 200px;
+    animation: crest-spin 90s linear infinite;
   }
+}
+@keyframes crest-spin {
   to {
-    transform: rotateX(12deg) rotateY(360deg);
-  }
-}
-@keyframes gyro-x {
-  from {
-    transform: rotateY(20deg) rotateX(0deg);
-  }
-  to {
-    transform: rotateY(20deg) rotateX(360deg);
-  }
-}
-@keyframes gyro-tilt {
-  from {
-    transform: rotateZ(-28deg) rotateX(72deg) rotateZ(0deg);
-  }
-  to {
-    transform: rotateZ(-28deg) rotateX(72deg) rotateZ(360deg);
+    transform: rotate(360deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gyro-ring {
+  .crest-spin {
     animation: none !important;
   }
 }
@@ -366,67 +326,67 @@ html.lenis body {
 /* ─── Article body (rendered from the CMS) ────────────────────────────────
    Typography for Journal articles written in the admin editor: headings,
    paragraphs, links, lists, quotes, images. Edit here to restyle articles. */
-.prose-gyro {
-  color: #29251f;
+.prose-elite {
+  color: var(--color-iron);
   font-size: 17px;
   line-height: 1.75;
 }
 @media (min-width: 640px) {
-  .prose-gyro {
+  .prose-elite {
     font-size: 18px;
   }
 }
-.prose-gyro > * + * {
+.prose-elite > * + * {
   margin-top: 1.25em;
 }
-.prose-gyro h2 {
+.prose-elite h2 {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(28px, 3vw, 38px);
   line-height: 1.12;
-  color: var(--color-carbon);
+  color: var(--ink, var(--color-carbon));
   margin-top: 1.8em;
   scroll-margin-top: 110px;
 }
-.prose-gyro h3 {
+.prose-elite h3 {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 24px;
   line-height: 1.2;
-  color: var(--color-carbon);
+  color: var(--ink, var(--color-carbon));
   margin-top: 1.6em;
   scroll-margin-top: 110px;
 }
-.prose-gyro a {
-  color: var(--color-carbon);
+.prose-elite a {
+  color: var(--ink, var(--color-carbon));
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.prose-gyro a:hover {
+.prose-elite a:hover {
   text-decoration-thickness: 2px;
 }
-.prose-gyro strong {
-  color: var(--color-carbon);
+.prose-elite strong {
+  color: var(--ink, var(--color-carbon));
   font-weight: 600;
 }
-.prose-gyro ul,
-.prose-gyro ol {
+.prose-elite ul,
+.prose-elite ol {
   padding-left: 1.3em;
 }
-.prose-gyro ul {
+.prose-elite ul {
   list-style: square;
 }
-.prose-gyro ol {
+.prose-elite ol {
   list-style: decimal;
 }
-.prose-gyro li + li {
+.prose-elite li + li {
   margin-top: 0.4em;
 }
-.prose-gyro li::marker {
+.prose-elite li::marker {
   color: var(--color-steel);
 }
-.prose-gyro blockquote {
+.prose-elite blockquote {
   border-left: 2px solid var(--color-gold);
   padding: 0.2em 0 0.2em 1.2em;
   font-family: var(--font-display);
@@ -434,22 +394,22 @@ html.lenis body {
   font-style: italic;
   font-size: clamp(22px, 2.4vw, 30px);
   line-height: 1.3;
-  color: var(--color-carbon);
+  color: var(--ink, var(--color-carbon));
 }
-.prose-gyro blockquote p {
+.prose-elite blockquote p {
   margin: 0;
 }
-.prose-gyro img {
+.prose-elite img {
   width: 100%;
   height: auto;
   margin-block: 2em;
 }
-.prose-gyro hr {
+.prose-elite hr {
   border: 0;
-  border-top: 1px solid #ddd5c4;
+  border-top: 1px solid var(--rule, #ddd5c4);
   margin-block: 2.5em;
 }
-.prose-gyro code {
+.prose-elite code {
   font-family: var(--font-mono);
   font-size: 0.85em;
   background: var(--color-fog);

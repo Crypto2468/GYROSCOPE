@@ -75,11 +75,11 @@ export function Footer() {
             fill="url(#footer-mark)"
             style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 168, fontVariationSettings: '"opsz" 16' }}
           >
-            GYROSCOPE
+            LABROOY
           </text>
         </svg>
         <div className="mt-8 flex flex-col justify-between gap-4 border-t border-graphite pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-steel sm:flex-row">
-          <span>© <Year /> GYROSCOPE. All rights reserved.</span>
+          <span>© <Year /> Chris Labrooy | Performance Elite. All rights reserved.</span>
           <span className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>

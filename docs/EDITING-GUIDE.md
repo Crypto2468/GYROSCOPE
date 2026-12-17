@@ -1,4 +1,4 @@
-# GYROSCOPE — Editing guide
+# Chris Labrooy | Performance Elite — Editing guide
 
 This guide shows where every piece of website content lives and how to change it. It's written for the site owner and anyone helping them, including people who don't code.
 
@@ -75,6 +75,8 @@ Each page's text is written in its page file. Each file starts with a comment de
 
 ### Luxury details (intro, ribbon, gold accents)
 
+- **Home crest** (the turning CL ring): `src/components/site/Crest.tsx`; change `RING_TEXT` for the words around it.
+- **Logo**: `src/components/ui/Logo.tsx` (CL monogram and wordmark); favicon: `src/app/icon.svg`.
 - **Intro curtain** (wordmark + gold line on first visit): `src/components/site/Intro.tsx`. Remove `<Intro />` from `src/app/(site)/layout.tsx` to turn it off.
 - **Scrolling word ribbon** on the home page: edit the `words` list in `src/components/site/Marquee.tsx`.
 - **Gold italic words in headings**: wrap a word in `<em className="accent gold-metal">…</em>` on dark sections, or `<em className="accent">…</em>` on light ones. Inner page headers make their last line gold automatically.

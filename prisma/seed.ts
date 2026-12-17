@@ -202,7 +202,7 @@ async function main() {
         contentHtml: html,
         categoryId: catIds[a.category],
         coverImageId: media.id,
-        authorName: "GYROSCOPE Coaching",
+        authorName: "Performance Elite Coaching",
         status: "PUBLISHED",
         publishedAt,
         featured: !!a.featured,

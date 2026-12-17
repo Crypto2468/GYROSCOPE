@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <LegalPage label="Legal" title="Privacy notice" updated="17 December 2026">
       <h2>Who we are</h2>
-      <p>GYROSCOPE ([company name and number]) is the controller of the personal data described here. Contact us at {site.contact.email}.</p>
+      <p>Performance Elite ([company name and number]) is the controller of the personal data described here. Contact us at {site.contact.email}.</p>
       <h2>What we collect</h2>
       <ul>
         <li>Consultation requests: your name, email, optional phone number, goal and message.</li>

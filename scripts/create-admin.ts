@@ -1,5 +1,5 @@
 /**
- * Create (or reset) a GYROSCOPE administrator.
+ * Create (or reset) a Performance Elite administrator.
  *
  *   npm run admin:create
  *

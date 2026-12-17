@@ -16,7 +16,7 @@ export default function Terms() {
       <h2>Coaching services</h2>
       <p>Coaching is provided under a separate client agreement, which you will receive before you start.</p>
       <h2>Intellectual property</h2>
-      <p>The GYROSCOPE name, logo and site content belong to GYROSCOPE unless stated otherwise. Photography is licensed from its creators.</p>
+      <p>The Performance Elite name, logo and site content belong to Performance Elite unless stated otherwise. Photography is licensed from its creators.</p>
     </LegalPage>
   );
 }
