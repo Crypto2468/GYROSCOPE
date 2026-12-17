@@ -1,0 +1,64 @@
+import Link from "next/link";
+import Image from "next/image";
+import type { PostCard } from "@/lib/posts";
+import { formatDate } from "@/lib/posts";
+import { cn } from "@/lib/cn";
+
+export function JournalCard({
+  post,
+  size = "md",
+  tone = "light",
+  priority = false,
+}: {
+  post: PostCard;
+  size?: "md" | "lg";
+  tone?: "light" | "dark";
+  priority?: boolean;
+}) {
+  const dark = tone === "dark";
+  return (
+    <article className="group relative flex flex-col gap-4">
+      <div className={cn("relative overflow-hidden", size === "lg" ? "aspect-[16/10]" : "aspect-[4/3]", dark ? "bg-charcoal" : "bg-fog")}>
+        {post.coverImage && (
+          <Image
+            src={post.coverImage.url}
+            alt={post.coverImage.alt || ""}
+            fill
+            priority={priority}
+            sizes={size === "lg" ? "(min-width:1024px) 60vw, 100vw" : "(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"}
+            className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+          />
+        )}
+      </div>
+      <p className={cn("font-mono text-[11px] uppercase tracking-[0.18em]", dark ? "text-steel" : "text-slate")}>
+        {post.category?.name ?? "Journal"} · {post.readingMinutes} min read
+      </p>
+      <h3
+        className={cn(
+          "font-display font-extrabold uppercase leading-[1.02]",
+          size === "lg" ? "text-[clamp(32px,3.4vw,52px)]" : "text-[28px]",
+          dark ? "text-white" : "text-carbon",
+        )}
+      >
+        <Link href={`/journal/${post.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+          {post.title}
+        </Link>
+      </h3>
+      <p className={cn("text-[15px] leading-relaxed", dark ? "text-ash" : "text-iron", size === "lg" && "text-[17px]")}>{post.excerpt}</p>
+      <div
+        className={cn(
+          "mt-auto border-t pt-3.5 font-mono text-[11px] uppercase tracking-[0.12em]",
+          dark ? "border-graphite text-steel" : "border-[#d9d9d5] text-slate",
+        )}
+      >
+        <p className="truncate">By {post.authorName}</p>
+        <div className="mt-1.5 flex items-center justify-between gap-3">
+          <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
+          <span className={cn("shrink-0 transition-colors", dark ? "text-white group-hover:text-volt" : "text-carbon")}>
+            Read more <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}

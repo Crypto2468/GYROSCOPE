@@ -1,0 +1,57 @@
+import Link from "next/link";
+import { cn } from "@/lib/cn";
+
+type Variant = "primary" | "ghost" | "dark" | "outline-dark" | "text";
+type Size = "md" | "lg" | "sm";
+
+const base =
+  "group inline-flex items-center justify-center gap-3 font-mono font-medium uppercase tracking-[0.16em] rounded-xs transition-[transform,background-color,color,border-color] duration-300 ease-out-expo hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap";
+
+const variants: Record<Variant, string> = {
+  primary: "bg-volt text-carbon hover:bg-white",
+  ghost: "border border-white/50 text-white hover:bg-white hover:text-carbon hover:border-white",
+  dark: "bg-carbon text-white hover:bg-graphite",
+  "outline-dark": "border border-carbon text-carbon hover:bg-carbon hover:text-white",
+  text: "text-volt hover:text-white px-0! hover:translate-y-0",
+};
+
+const sizes: Record<Size, string> = {
+  sm: "text-[11px] px-4 py-3",
+  md: "text-[12px] px-6 py-4",
+  lg: "text-[13px] px-8 py-5",
+};
+
+export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
+  return cn(base, variants[variant], sizes[size], className);
+}
+
+export function Arrow({ className }: { className?: string }) {
+  return (
+    <span aria-hidden className={cn("inline-block transition-transform duration-300 group-hover:translate-x-1", className)}>
+      →
+    </span>
+  );
+}
+
+export function ButtonLink({
+  href,
+  children,
+  variant = "primary",
+  size = "md",
+  arrow = false,
+  className,
+}: {
+  href: string;
+  children: React.ReactNode;
+  variant?: Variant;
+  size?: Size;
+  arrow?: boolean;
+  className?: string;
+}) {
+  return (
+    <Link href={href} className={buttonClass(variant, size, className)}>
+      {children}
+      {arrow && <Arrow />}
+    </Link>
+  );
+}

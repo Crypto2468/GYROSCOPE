@@ -1,0 +1,51 @@
+"use client";
+
+import Image from "next/image";
+import { useId, useState } from "react";
+
+/** Draggable before/after comparison. Keyboard accessible via a range input. */
+export function BeforeAfter({
+  before,
+  after,
+  beforeLabel = "Week 00",
+  afterLabel,
+  alt,
+  sizes = "(min-width:1024px) 55vw, 100vw",
+}: {
+  before: string;
+  after: string;
+  beforeLabel?: string;
+  afterLabel: string;
+  alt: string;
+  sizes?: string;
+}) {
+  const [pos, setPos] = useState(50);
+  const id = useId();
+  return (
+    <div className="relative aspect-[4/5] w-full select-none overflow-hidden bg-charcoal sm:aspect-[6/5]">
+      <Image src={after} alt={`${alt}: after`} fill sizes={sizes} className="object-cover grayscale contrast-[1.05]" />
+      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+        <Image src={before} alt={`${alt}: before`} fill sizes={sizes} className="object-cover grayscale brightness-[0.85]" />
+      </div>
+      <span className="absolute left-4 top-4 bg-carbon px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em]">{beforeLabel}</span>
+      <span className="absolute right-4 top-4 bg-volt px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-carbon">{afterLabel}</span>
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-volt" style={{ left: `${pos}%` }}>
+        <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-volt text-[16px] font-semibold text-carbon">
+          ↔
+        </span>
+      </div>
+      <label htmlFor={id} className="sr-only">
+        Drag to compare before and after
+      </label>
+      <input
+        id={id}
+        type="range"
+        min={0}
+        max={100}
+        value={pos}
+        onChange={(e) => setPos(Number(e.target.value))}
+        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+      />
+    </div>
+  );
+}

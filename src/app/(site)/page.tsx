@@ -1,0 +1,257 @@
+import Link from "next/link";
+import { Photo } from "@/components/ui/Photo";
+import { ButtonLink } from "@/components/ui/Button";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { Reveal, MaskLines, ScaleIn } from "@/components/ui/Reveal";
+import { DemoBadge } from "@/components/ui/DemoBadge";
+import { Gimbal } from "@/components/site/Gimbal";
+import { ProgrammeIndex } from "@/components/site/ProgrammeIndex";
+import { BeforeAfter } from "@/components/site/BeforeAfter";
+import { TestimonialSlider } from "@/components/site/TestimonialSlider";
+import { JournalCard } from "@/components/site/JournalCard";
+import { CtaBand } from "@/components/site/CtaBand";
+import { images } from "@/content/images";
+import { programmes } from "@/content/programmes";
+import { stories, testimonials } from "@/content/stories";
+import { getLatestPosts } from "@/lib/posts";
+
+const phases = [
+  { n: "01", name: "Assess", text: "Measure the start" },
+  { n: "02", name: "Build", text: "Programme the plan" },
+  { n: "03", name: "Load", text: "Progress every week" },
+  { n: "04", name: "Sustain", text: "Keep the result" },
+];
+
+const principles = [
+  { title: "Precision", text: "Every session, set and meal has a reason. Plans are written for your body, your schedule and your starting point." },
+  { title: "Consistency", text: "Progress comes from showing up for months, not from one hard week. We make the routine simple enough to keep." },
+  { title: "Accountability", text: "Your coach owns the outcome with you, checks in every week and adjusts the plan before you stall." },
+];
+
+const reasons = [
+  { title: "Measured, not guessed", text: "A full assessment on day one, then strength, body composition and habits tracked every week, so every decision is made from data." },
+  { title: "One coach, full ownership", text: "The same coach runs your sessions, your nutrition and your check-ins. Nothing falls between the gaps." },
+  { title: "Programmed in phases", text: "Training moves through planned blocks of build, load and recovery, so progress keeps coming after the first month." },
+  { title: "Built to last", text: "We teach you why each change works, so the result survives holidays, busy quarters and life after the programme." },
+];
+
+export default function HomePage() {
+  const story = stories[0];
+  return (
+    <>
+      {/* A · HERO */}
+      <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-carbon">
+        <Photo src={images.hero} alt={images.heroAlt} fill priority sizes="100vw" className="object-[70%_center]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,12,0.94)_0%,rgba(11,11,12,0.6)_55%,rgba(11,11,12,0.25)_100%)]" />
+        <Gimbal className="pointer-events-none absolute -right-40 top-24 hidden h-[760px] w-[760px] opacity-50 md:block" />
+        <div className="container-site relative pt-40">
+          <SectionLabel tone="accent">[ Performance &amp; transformation coaching ]</SectionLabel>
+          <h1 className="display mt-7 text-[clamp(76px,12vw,184px)] leading-[0.86]">
+            <MaskLines lines={["Stay", "on axis."]} />
+          </h1>
+          <p className="mt-9 max-w-[520px] text-[19px] leading-relaxed text-ash">
+            Structured training, one-to-one coaching and measured progress for people who are done starting over.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3.5">
+            <ButtonLink href="/get-started" size="lg" arrow>
+              Get started
+            </ButtonLink>
+            <ButtonLink href="/programmes" variant="ghost" size="lg">
+              Explore programmes
+            </ButtonLink>
+          </div>
+        </div>
+        <div className="container-site relative mt-20 sm:mt-24">
+          <ol className="grid grid-cols-2 border-t border-white/20 md:grid-cols-4">
+            {phases.map((p) => (
+              <li key={p.n} className="flex flex-wrap gap-x-3 gap-y-1 py-5 font-mono text-[12px] uppercase tracking-[0.14em]">
+                <span className="text-volt">{p.n}</span>
+                <span>{p.name}</span>
+                <span className="hidden text-steel xl:inline">— {p.text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* B · PHILOSOPHY */}
+      <section className="on-light bg-fog text-carbon" aria-labelledby="philosophy">
+        <div className="container-site section-y">
+          <SectionLabel index="01" tone="dark">Philosophy</SectionLabel>
+          <Reveal>
+            <h2 id="philosophy" className="display mt-10 max-w-[1180px] text-[clamp(40px,5.4vw,80px)] font-extrabold leading-[1.02]">
+              Motivation fades. Structure doesn’t.{" "}
+              <span className="text-slate">We build the structure that keeps you moving on the days you want to, and the days you don’t.</span>
+            </h2>
+          </Reveal>
+          <div className="mt-20 grid gap-10 md:grid-cols-3 lg:mt-24">
+            {principles.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.1} className="border-t-2 border-carbon pt-6">
+                <h3 className="label-mono text-carbon">{p.title}</h3>
+                <p className="mt-3.5 text-[17px] leading-relaxed text-iron">{p.text}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Link href="/about" className="label-mono mt-14 inline-flex items-center gap-3 text-carbon hover:text-slate">
+            Our story <span aria-hidden>→</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* C · PROGRAMMES */}
+      <section className="bg-carbon" aria-labelledby="programmes-title">
+        <div className="container-site section-y">
+          <div className="mb-16 flex flex-wrap items-end justify-between gap-8">
+            <div>
+              <SectionLabel index="02">Programmes</SectionLabel>
+              <h2 id="programmes-title" className="display mt-6 text-[clamp(48px,7vw,112px)]">
+                Six ways to train.
+                <br />
+                One standard.
+              </h2>
+            </div>
+            <ButtonLink href="/programmes" variant="ghost" arrow>
+              All programmes
+            </ButtonLink>
+          </div>
+          <ProgrammeIndex
+            programmes={programmes.map(({ slug, name, meta, summary }) => ({ slug, name, meta, summary }))}
+            images={images.programmes}
+          />
+        </div>
+      </section>
+
+      {/* D · WHY GYROSCOPE */}
+      <section className="on-light bg-white text-carbon" aria-labelledby="why-title">
+        <div className="container-site section-y grid gap-14 lg:grid-cols-2 lg:gap-24">
+          <div>
+            <div className="lg:sticky lg:top-28">
+              <SectionLabel index="03" tone="dark">Why GYROSCOPE</SectionLabel>
+              <h2 id="why-title" className="display mt-6 text-[clamp(48px,6vw,96px)]">
+                Strength is a system.
+                <br />
+                We built one.
+              </h2>
+              <div className="relative mt-10 aspect-square overflow-hidden bg-fog">
+                <ScaleIn className="absolute inset-0">
+                  <Photo src={images.coaching} alt={images.coachingAlt} fill sizes="(min-width:1024px) 45vw, 100vw" />
+                </ScaleIn>
+              </div>
+            </div>
+          </div>
+          <ol className="flex flex-col justify-end">
+            {reasons.map((r, i) => (
+              <Reveal as="li" key={r.title} className="grid grid-cols-[56px_minmax(0,1fr)] gap-4 border-t border-carbon pb-12 pt-9 sm:grid-cols-[64px_minmax(0,1fr)]">
+                <span className="font-mono text-[13px] text-slate">0{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-[36px] font-extrabold uppercase leading-none">{r.title}</h3>
+                  <p className="mt-3.5 text-[17px] leading-relaxed text-iron">{r.text}</p>
+                </div>
+              </Reveal>
+            ))}
+            <li className="border-t border-carbon pt-9">
+              <ButtonLink href="/personal-training" variant="outline-dark" arrow>
+                How coaching works
+              </ButtonLink>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      {/* E · TRANSFORMATIONS */}
+      <section className="bg-charcoal" aria-labelledby="stories-title">
+        <div className="container-site section-y">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
+            <div>
+              <SectionLabel index="04">Transformations</SectionLabel>
+              <h2 id="stories-title" className="display mt-6 text-[clamp(48px,7vw,112px)]">
+                Measured change.
+              </h2>
+            </div>
+            <DemoBadge />
+          </div>
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <BeforeAfter before={story.before} after={story.after} afterLabel={`Week ${story.weeks}`} alt={`${story.name} sample transformation`} />
+            </div>
+            <div className="flex flex-col gap-7 lg:col-span-5">
+              <div>
+                <p className="label-mono text-steel">
+                  Sample client · Age {story.age} · {story.weeks} weeks
+                </p>
+                <h3 className="display mt-3 text-[56px] leading-[0.95]">{story.name}</h3>
+                <p className="mt-4 text-[17px] leading-relaxed text-ash">
+                  Goal: {story.goal.toLowerCase()}. {story.summary}
+                </p>
+              </div>
+              <dl className="border-t border-graphite font-mono text-[13px]">
+                {story.results.map((m) => (
+                  <div key={m.label} className="flex justify-between gap-4 border-b border-graphite py-4">
+                    <dt className="uppercase tracking-[0.1em] text-steel">{m.label}</dt>
+                    <dd className="uppercase">
+                      {m.from} → <span className="text-volt">{m.to}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <blockquote className="text-[19px] leading-normal">“{story.quote}”</blockquote>
+              <div className="flex flex-wrap gap-6">
+                <ButtonLink href={`/transformations/${story.slug}`} variant="text" size="sm" arrow>
+                  Read the full story
+                </ButtonLink>
+                <ButtonLink href="/transformations" variant="text" size="sm" arrow className="text-white! hover:text-volt!">
+                  All transformations
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* F · TESTIMONIALS */}
+      <section className="border-t border-graphite bg-carbon" aria-labelledby="voices-title">
+        <div className="container-site section-y">
+          <SectionLabel index="05" className="mb-10">
+            <span id="voices-title">Client voices</span>
+          </SectionLabel>
+          <TestimonialSlider items={testimonials} />
+        </div>
+      </section>
+
+      {/* G · LATEST ARTICLES (live from the CMS) */}
+      <section className="on-light bg-white text-carbon" aria-labelledby="journal-title">
+        <div className="container-site section-y">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
+            <div>
+              <SectionLabel index="06" tone="dark">The Journal</SectionLabel>
+              <h2 id="journal-title" className="display mt-6 text-[clamp(48px,7vw,112px)]">
+                Latest articles.
+              </h2>
+            </div>
+            <ButtonLink href="/journal" variant="outline-dark" arrow>
+              View the Journal
+            </ButtonLink>
+          </div>
+          <LatestArticles />
+        </div>
+      </section>
+
+      {/* H · CTA */}
+      <CtaBand />
+    </>
+  );
+}
+
+async function LatestArticles() {
+  const posts = await getLatestPosts(4);
+  if (posts.length === 0) {
+    return <p className="text-[17px] text-iron">New articles are on the way. Check back soon.</p>;
+  }
+  return (
+    <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4" data-testid="latest-articles">
+      {posts.map((p) => (
+        <JournalCard key={p.id} post={p} />
+      ))}
+    </div>
+  );
+}
