@@ -14,10 +14,9 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   projects: [{ name: "chrome", use: { ...devices["Desktop Chrome"], channel: process.env.PW_CHANNEL || undefined, viewport: { width: 1440, height: 900 } } }],
-  webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: true,
-    timeout: 120_000,
-  },
+  // `npm run test:e2e` starts fresh servers itself (scripts/e2e.mjs) and sets E2E_BASE_URL.
+  // Running `playwright test` directly falls back to the dev server.
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : { command: "npm run dev", url: "http://localhost:3000", reuseExistingServer: true, timeout: 120_000 },
 });

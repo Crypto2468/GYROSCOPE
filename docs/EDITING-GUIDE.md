@@ -6,25 +6,21 @@ There are two ways to change the site:
 
 | What you want to change | Where | Needs a developer? |
 |---|---|---|
-| Journal articles, categories, images, enquiries, admin users | **Admin area** at `/admin` | No |
+| Blog posts (the Journal) | **Admin area** at `/admin` | No |
 | Business details, menu, programmes, stories, page text, photos, colours | **Code files** listed below | Light editing only |
 
 ---
 
 ## 1. Using the admin area (no code)
 
-Sign in at **`yoursite.com/admin`**. Accounts are created by the owner, and there's no public sign-up.
+Sign in at **`yoursite.com/admin/login`** (there's an *Admin login* link in the site footer) with the owner email and password created in Supabase. There's no public sign-up.
 
-- **Write an article:** *New article* → title, short description, content → choose a cover image and a category → **Save draft** or **Publish**.
-- **Schedule an article:** set a future *Publication date*. The button changes to **Schedule**, and the article goes live at that time.
-- **Feature an article** at the top of the Journal: tick *Feature at the top of the Journal*, or click the ★ in the Articles list.
-- **Edit a live article:** open it, make changes, press **Update**. The site updates straight away.
-- **Hide or remove an article:** **Unpublish** turns it back into a draft. **Delete** removes it permanently.
-- **Preview:** shows a draft exactly as it will look, and only admins can see it.
-- **Images:** *Media library* to upload, add alt text (a short description of the image), copy a URL or delete.
-- **Categories:** add, rename or delete them. Articles in a deleted category are kept and become uncategorised.
-- **Enquiries:** messages from the Get Started form. Mark each one *Contacted* or *Closed*.
-- **Team:** owners add or remove admins. Everyone can change their own password here.
+- **Write a post:** *New post* → title, short description, content → optionally a category and search-engine text → **Save draft** or **Publish**. Posts are text only.
+- **Preview:** shows the post exactly as visitors will see it. Drafts can only be previewed by you.
+- **Edit a live post:** open it, make changes, press **Update**. The site updates straight away.
+- **Hide or remove a post:** **Unpublish** turns it back into a draft. **Delete** removes it permanently.
+- **Categories:** edit the list in `backend/src/blog/categories.ts`.
+- **Enquiries and newsletter sign-ups:** in Supabase → Table Editor (`enquiries`, `subscribers`).
 
 ---
 
@@ -47,7 +43,7 @@ All paths below start from the project folder. Open the files in any code editor
 > ⚠ The current stories are **demonstration content** and are labelled as such on the site. Replace them with real, consented client stories. Then remove the "Demonstration content" badges: search the code for `DemoBadge`.
 
 ### Photos
-**`src/content/images.ts`**: every photo used on the pages (hero, about, personal training, programmes, stories). To change one, paste a new image URL in place of the old one and update its `…Alt` description. You can upload your own photo in *Admin → Media library* and use **Copy URL**.
+**`src/content/images.ts`**: every photo used on the pages (hero, about, personal training, programmes, stories). To change one, paste a new image URL in place of the old one and update its `…Alt` description. Host your own photos anywhere you like (or add them to the `public/` folder) and paste the address.
 
 ### Page text (headlines and paragraphs)
 Each page's text is written in its page file. Each file starts with a comment describing the page, and each section is marked with a comment like `═════ HERO ═════`.
@@ -86,7 +82,7 @@ Each page's text is written in its page file. Each file starts with a comment de
 ### Search engine and sharing text
 - Default site title and description: `src/app/layout.tsx` (`metadata`)
 - Each page's title and description: the `metadata` near the top of its page file
-- Articles: set *SEO title* and *Meta description* in the admin editor
+- Articles: the page title and description come from the post's title and short description
 - Social share image: `src/app/opengraph-image.tsx`
 
 ---
@@ -98,15 +94,14 @@ src/
   content/        ← EASY EDITS: site details, programmes, stories, photos
   app/(site)/     ← public pages (one folder per page)
   app/admin/      ← admin area pages
-  app/actions/    ← what happens when forms are submitted
-  app/api/        ← image uploads, view counter, sign-in
+  app/actions/    ← what happens when forms are submitted (sign-in, posts)
   components/
     site/         ← public building blocks (header, footer, cards, forms)
-    admin/        ← admin building blocks (editor, sidebar, media library)
+    admin/        ← admin building blocks (editor, top bar, post list actions)
     ui/           ← buttons, logo, labels, photo style, animations
-  lib/            ← database, sign-in, security, article rendering
-prisma/           ← database structure (schema.prisma) and sample data (seed.ts)
-scripts/          ← create-admin.ts (create or reset an admin account)
+  lib/            ← small helpers that connect the pages to the backend
+backend/          ← the blog API (separate package; see backend/README.md)
+supabase/         ← database SQL (tables, security rules, starter posts)
 e2e/              ← automated tests
 docs/             ← this guide
 ```

@@ -33,15 +33,10 @@ export function Panel({ title, children, className, action }: { title?: string; 
 const tones = {
   Published: "border-gold/40 text-gold",
   Draft: "border-steel/50 text-ash",
-  Scheduled: "border-[#7cc7ff]/50 text-[#9dd5ff]",
-  NEW: "border-gold/40 text-gold",
-  CONTACTED: "border-[#7cc7ff]/50 text-[#9dd5ff]",
-  CLOSED: "border-steel/50 text-steel",
 } as const;
 
 export function StatusPill({ status }: { status: keyof typeof tones }) {
-  const label = status === "NEW" ? "New" : status === "CONTACTED" ? "Contacted" : status === "CLOSED" ? "Closed" : status;
-  return <span className={cn("inline-block border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em]", tones[status])}>{label}</span>;
+  return <span className={cn("inline-block border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em]", tones[status])}>{status}</span>;
 }
 
 export const inputCls =

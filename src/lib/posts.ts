@@ -1,154 +1,79 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { db } from "@/lib/db";
-import type { Prisma } from "@/generated/prisma/client";
+import { ApiError, api } from "@/lib/api";
+import type { ArticleJson, Category, PostCardJson } from "@/lib/api-types";
 
 /**
- * Public read model for the Journal.
- * Only PUBLISHED posts, and SCHEDULED posts whose time has passed, are ever
- * returned. Drafts never leave this file. Results are cached and tagged;
- * admin mutations call updateTag("posts") so changes appear immediately.
- * The short "minutes" lifetime lets scheduled posts appear on time.
+ * Cached public read model for the blog (the "Journal"), fetched from the backend API.
+ * Results are cached and tagged "posts"; admin actions call updateTag("posts"), so
+ * publishing, editing, unpublishing and deleting show up immediately. The short
+ * "minutes" lifetime also picks up changes made outside the website.
+ * If the backend is unreachable these functions throw ApiError; pages show an error state.
  */
-
 export const POSTS_PER_PAGE = 9;
 
-function visibleNow(): Prisma.PostWhereInput {
-  return { status: { in: ["PUBLISHED", "SCHEDULED"] }, publishedAt: { lte: new Date() } };
-}
+export type PostCard = Omit<PostCardJson, "publishedAt"> & { publishedAt: Date | null };
+export type Article = Omit<ArticleJson, "publishedAt" | "updatedAt"> & { publishedAt: Date | null; updatedAt: Date };
 
-const cardSelect = {
-  id: true,
-  title: true,
-  slug: true,
-  excerpt: true,
-  publishedAt: true,
-  readingMinutes: true,
-  authorName: true,
-  featured: true,
-  category: { select: { name: true, slug: true } },
-  coverImage: { select: { url: true, alt: true, width: true, height: true } },
-} satisfies Prisma.PostSelect;
-
-export type PostCard = Prisma.PostGetPayload<{ select: typeof cardSelect }>;
+const card = (p: PostCardJson): PostCard => ({ ...p, publishedAt: p.publishedAt ? new Date(p.publishedAt) : null });
 
 export async function getLatestPosts(limit = 4): Promise<PostCard[]> {
   "use cache";
   cacheTag("posts");
   cacheLife("minutes");
-  return db.post.findMany({
-    where: visibleNow(),
-    orderBy: { publishedAt: "desc" },
-    take: limit,
-    select: cardSelect,
-  });
+  return (await api<{ posts: PostCardJson[] }>(`/api/posts?limit=${limit}`)).posts.map(card);
 }
 
 export async function getFeaturedPost(): Promise<PostCard | null> {
   "use cache";
   cacheTag("posts");
   cacheLife("minutes");
-  const featured = await db.post.findFirst({
-    where: { ...visibleNow(), featured: true },
-    orderBy: { publishedAt: "desc" },
-    select: cardSelect,
-  });
-  if (featured) return featured;
-  return db.post.findFirst({ where: visibleNow(), orderBy: { publishedAt: "desc" }, select: cardSelect });
+  return (await api<{ posts: PostCardJson[] }>("/api/posts?limit=1")).posts.map(card)[0] ?? null;
 }
 
-export async function getPostsPage({
-  page = 1,
-  categorySlug,
-  excludeId,
-}: {
-  page?: number;
-  categorySlug?: string;
-  excludeId?: string;
-}): Promise<{ posts: PostCard[]; total: number; pages: number }> {
+export async function getPostsPage(opts: { page?: number; categorySlug?: string }): Promise<{ posts: PostCard[]; total: number; pages: number }> {
   "use cache";
   cacheTag("posts");
   cacheLife("minutes");
-  const where: Prisma.PostWhereInput = {
-    ...visibleNow(),
-    ...(categorySlug ? { category: { slug: categorySlug } } : {}),
-    ...(excludeId ? { id: { not: excludeId } } : {}),
-  };
-  const [posts, total] = await Promise.all([
-    db.post.findMany({
-      where,
-      orderBy: { publishedAt: "desc" },
-      skip: (page - 1) * POSTS_PER_PAGE,
-      take: POSTS_PER_PAGE,
-      select: cardSelect,
-    }),
-    db.post.count({ where }),
-  ]);
-  return { posts, total, pages: Math.max(1, Math.ceil(total / POSTS_PER_PAGE)) };
+  const qs = new URLSearchParams({ page: String(opts.page ?? 1), limit: String(POSTS_PER_PAGE) });
+  if (opts.categorySlug) qs.set("category", opts.categorySlug);
+  const res = await api<{ posts: PostCardJson[]; total: number; pages: number }>(`/api/posts?${qs}`);
+  return { ...res, posts: res.posts.map(card) };
 }
 
-const articleSelect = {
-  ...cardSelect,
-  contentHtml: true,
-  seoTitle: true,
-  seoDescription: true,
-  updatedAt: true,
-  categoryId: true,
-} satisfies Prisma.PostSelect;
-
-export type Article = Prisma.PostGetPayload<{ select: typeof articleSelect }>;
-
+/** The published article, or null when it doesn't exist (or isn't published). */
 export async function getPublicPost(slug: string): Promise<Article | null> {
   "use cache";
   cacheTag("posts", `post:${slug}`);
   cacheLife("minutes");
-  return db.post.findFirst({ where: { slug, ...visibleNow() }, select: articleSelect });
+  try {
+    const a = await api<ArticleJson>(`/api/posts/${encodeURIComponent(slug)}`);
+    return { ...a, publishedAt: a.publishedAt ? new Date(a.publishedAt) : null, updatedAt: new Date(a.updatedAt) };
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 404) return null;
+    throw e;
+  }
 }
 
-export async function getRelatedPosts(categoryId: string | null, excludeId: string): Promise<PostCard[]> {
+export async function getRelatedPosts(slug: string): Promise<PostCard[]> {
   "use cache";
   cacheTag("posts");
   cacheLife("minutes");
-  const sameCategory = categoryId
-    ? await db.post.findMany({
-        where: { ...visibleNow(), categoryId, id: { not: excludeId } },
-        orderBy: { publishedAt: "desc" },
-        take: 3,
-        select: cardSelect,
-      })
-    : [];
-  if (sameCategory.length >= 3) return sameCategory;
-  const others = await db.post.findMany({
-    where: { ...visibleNow(), id: { notIn: [excludeId, ...sameCategory.map((p) => p.id)] } },
-    orderBy: { publishedAt: "desc" },
-    take: 3 - sameCategory.length,
-    select: cardSelect,
-  });
-  return [...sameCategory, ...others];
+  return (await api<PostCardJson[]>(`/api/posts/${encodeURIComponent(slug)}/related`)).map(card);
 }
 
-export async function getPublicCategories() {
+export async function getPublicCategories(): Promise<Category[]> {
   "use cache";
-  cacheTag("posts", "categories");
+  cacheTag("posts");
   cacheLife("minutes");
-  const cats = await db.category.findMany({
-    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-    select: {
-      id: true,
-      name: true,
-      slug: true,
-      description: true,
-      _count: { select: { posts: { where: visibleNow() } } },
-    },
-  });
-  return cats.map((c) => ({ id: c.id, name: c.name, slug: c.slug, description: c.description, count: c._count.posts }));
+  return api<Category[]>("/api/categories");
 }
 
-export async function getSitemapPosts() {
+export async function getSitemapPosts(): Promise<{ slug: string; updatedAt: Date }[]> {
   "use cache";
   cacheTag("posts");
   cacheLife("hours");
-  return db.post.findMany({ where: visibleNow(), select: { slug: true, updatedAt: true }, orderBy: { publishedAt: "desc" } });
+  return (await api<{ slug: string; updatedAt: string }[]>("/api/posts/slugs")).map((p) => ({ slug: p.slug, updatedAt: new Date(p.updatedAt) }));
 }
 
 export function formatDate(d: Date | string | null | undefined, style: "short" | "long" = "short") {

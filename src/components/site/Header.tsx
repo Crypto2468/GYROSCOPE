@@ -72,7 +72,7 @@ export function Header() {
           Skip to content
         </a>
         <nav aria-label="Main" className="container-site flex h-[72px] items-center justify-between gap-4">
-          <Link href="/" className="text-bone" aria-label="Chris Labrooy | Performance Elite, home">
+          <Link href="/" className="text-bone">
             <Wordmark className="text-[14px] min-[380px]:text-[15px] sm:text-[17px]" />
           </Link>
 
@@ -84,7 +84,7 @@ export function Header() {
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
                     className={cn(
-                      "flex items-center gap-2 py-6 text-[12.5px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-gold",
+                      "nav-link flex items-center gap-2 py-6 text-[12.5px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-gold",
                       isActive(item.href) ? "text-gold" : "text-bone",
                     )}
                   >
@@ -94,7 +94,7 @@ export function Header() {
                     </svg>
                   </Link>
                   {/* Dropdown: opens on hover and on keyboard focus, no script needed. */}
-                  <div className="invisible absolute left-1/2 top-full w-[620px] -translate-x-1/2 opacity-0 transition-[opacity,visibility] duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div className="invisible absolute left-1/2 top-full w-[620px] -translate-x-1/2 translate-y-1 opacity-0 transition-[opacity,visibility,transform] duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                     <div className="border border-bone/10 bg-carbon p-3 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]">
                       <ul className="grid grid-cols-2">
                         {programmes.map((p) => (
@@ -119,7 +119,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     className={cn(
-                      "py-6 text-[12.5px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-gold",
+                      "nav-link py-6 text-[12.5px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-gold",
                       isActive(item.href) ? "text-gold" : "text-bone",
                     )}
                     aria-current={isActive(item.href) ? "page" : undefined}
@@ -171,8 +171,8 @@ export function Header() {
           >
             <div className="container-site flex min-h-full flex-col justify-between gap-10 py-8">
               <ul className="flex flex-col">
-                {[{ label: "Home", href: "/" }, ...site.nav].map((item) => (
-                  <li key={item.href} className="border-b border-bone/10">
+                {[{ label: "Home", href: "/" }, ...site.nav].map((item, n) => (
+                  <li key={item.href} style={{ "--i": n } as React.CSSProperties} className="enter border-b border-bone/10">
                     <Link
                       href={item.href}
                       className={cn(
@@ -187,7 +187,7 @@ export function Header() {
                   </li>
                 ))}
               </ul>
-              <div>
+              <div className="enter" style={{ "--i": 7 } as React.CSSProperties}>
                 <Link href="/get-started" className={buttonClass("primary", "lg", "w-full")}>
                   Get started
                 </Link>

@@ -11,6 +11,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Faq } from "@/components/site/Faq";
 import { ButtonLink } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
+import { Reveal } from "@/components/ui/Reveal";
 import { images } from "@/content/images";
 import { cn } from "@/lib/cn";
 
@@ -99,21 +100,21 @@ export default function PersonalTrainingPage() {
             Five steps <em>to start.</em>
           </h2>
           <ol className="mt-[clamp(40px,5vw,72px)] grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
-            {steps.map((s) => (
-              <li key={s.n} className="border-t border-gold/60 pt-6">
+            {steps.map((s, n) => (
+              <Reveal as="li" key={s.n} index={n} className="border-t border-gold/60 pt-6">
                 <p className="text-[13px] tabular-nums tracking-[0.18em] text-gold">{s.n}</p>
                 <h3 className="t-h3 mt-3">{s.title}</h3>
                 <p className="t-body mt-3 text-[15.5px]">{s.text}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
       </section>
 
       {/* One wide photograph to break up the text */}
-      <div className="relative aspect-[4/3] bg-charcoal sm:aspect-[16/9] lg:aspect-[21/8]" aria-hidden>
+      <Reveal variant="image" className="relative aspect-[4/3] overflow-hidden bg-charcoal sm:aspect-[16/9] lg:aspect-[21/8]">
         <Photo src={images.ptSpot} alt="" fill sizes="100vw" className="object-[center_35%]" />
-      </div>
+      </Reveal>
 
       {/* ═════ WHAT'S INCLUDED — one row per item in the `features` list above ═════ */}
       <section className="section-y" aria-labelledby="included">
@@ -123,7 +124,7 @@ export default function PersonalTrainingPage() {
           </h2>
           <div className="mt-[clamp(32px,4vw,56px)] border-b rule">
             {features.map((f) => (
-              <div key={f.key} className="grid grid-cols-1 gap-x-12 gap-y-4 border-t rule py-9 md:grid-cols-12 md:py-11">
+              <Reveal key={f.key} className="grid grid-cols-1 gap-x-12 gap-y-4 border-t rule py-9 md:grid-cols-12 md:py-11">
                 <h3 className="t-h3 text-[clamp(24px,2.6vw,34px)] md:col-span-5">{f.title}</h3>
                 <div className="md:col-span-6 md:col-start-7">
                   <p className="t-body">{f.text}</p>
@@ -136,7 +137,7 @@ export default function PersonalTrainingPage() {
                     ))}
                   </ul>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -155,12 +156,12 @@ export default function PersonalTrainingPage() {
           </div>
           <p className="mt-12 text-[12px] uppercase tracking-[0.16em] text-steel">Sample progress review · Weeks 5–8</p>
           <dl className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-            {metrics.map((m) => (
-              <div key={m.label} className="border-t rule py-6">
+            {metrics.map((m, n) => (
+              <Reveal key={m.label} index={n} className="border-t rule py-6">
                 <dt className="text-[13px] text-steel">{m.label}</dt>
                 <dd className="mt-2 font-display text-[clamp(34px,3.4vw,46px)] leading-none text-bone">{m.value}</dd>
                 <dd className="mt-2 text-[14px] text-gold">{m.delta}</dd>
-              </div>
+              </Reveal>
             ))}
           </dl>
           <div className="mt-6" aria-hidden>

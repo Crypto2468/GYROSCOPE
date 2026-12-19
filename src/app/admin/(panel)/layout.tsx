@@ -1,20 +1,16 @@
 import { requireAdmin } from "@/lib/dal";
-import { db } from "@/lib/db";
-import { Sidebar } from "@/components/admin/Sidebar";
+import { AdminBar } from "@/components/admin/AdminBar";
 import { ToastProvider } from "@/components/admin/Toast";
 
-// Every admin page is per-user and verified against the database on each request.
+// Every admin page is per-user and checked on each request (session + backend owner check).
 export const instant = false;
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
-  const user = await requireAdmin();
-  const newEnquiries = await db.enquiry.count({ where: { status: "NEW" } });
+  const { user } = await requireAdmin();
   return (
     <ToastProvider>
-    <div className="lg:flex">
-      <Sidebar user={user} newEnquiries={newEnquiries} />
-      <div className="min-w-0 flex-1 bg-[#0f0d0b]">{children}</div>
-    </div>
+      <AdminBar user={user} />
+      <div className="min-w-0 bg-[#0f0d0b]">{children}</div>
     </ToastProvider>
   );
 }

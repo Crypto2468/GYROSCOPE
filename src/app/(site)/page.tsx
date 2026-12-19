@@ -51,7 +51,7 @@ export default function HomePage() {
           priority
           sizes="100vw"
           keepColor
-          className="object-[64%_0%] grayscale-[0.6] sepia-[0.22] contrast-[1.05] md:object-[center_18%]"
+          className="settle object-[64%_0%] grayscale-[0.6] sepia-[0.22] contrast-[1.05] md:object-[center_18%]"
         />
         {/* Only the lower part (where the text sits) and a thin strip behind the menu are darkened. */}
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/55 via-35% to-transparent to-65%" />
@@ -61,14 +61,14 @@ export default function HomePage() {
         <div className="container-site relative pb-[clamp(40px,7svh,80px)] pt-40">
           <h1
             id="home-title"
-            className="max-w-[9em] text-balance font-display text-[clamp(52px,7.4vw,112px)] font-medium leading-[0.98] tracking-[-0.015em] text-bone sm:max-w-none"
+            className="enter max-w-[9em] text-balance font-display text-[clamp(52px,7.4vw,112px)] font-medium leading-[0.98] tracking-[-0.015em] text-bone sm:max-w-none"
           >
             Become <em className="text-gold">elite.</em>
           </h1>
-          <p className="mt-[clamp(16px,2.2vw,28px)] max-w-[28em] text-pretty text-[16px] font-light leading-relaxed text-bone/90 sm:text-[18px]">
+          <p className="enter mt-[clamp(16px,2.2vw,28px)] max-w-[28em] [--i:1] text-pretty text-[16px] font-light leading-relaxed text-bone/90 sm:text-[18px]">
             Structured training, one-to-one coaching and measured progress for people who are done starting over.
           </p>
-          <ButtonLink href="/get-started" size="lg" arrow className="mt-[clamp(24px,3vw,36px)] w-full sm:w-auto">
+          <ButtonLink href="/get-started" size="lg" arrow className="enter mt-[clamp(24px,3vw,36px)] w-full sm:w-auto [--i:2]">
             Get started
           </ButtonLink>
         </div>
@@ -86,11 +86,11 @@ export default function HomePage() {
               <p className="t-lead mt-8">We build the routine that keeps you moving on the good days and the hard ones.</p>
             </Reveal>
             <div className="mt-[clamp(56px,7vw,104px)] grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-3">
-              {principles.map((p) => (
-                <div key={p.title} className="border-t rule pt-6">
+              {principles.map((p, n) => (
+                <Reveal key={p.title} index={n} className="border-t rule pt-6">
                   <h3 className="t-h3">{p.title}</h3>
                   <p className="t-body mt-3 text-[15.5px]">{p.text}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
             <ButtonLink href="/about" variant="text" arrow className="mt-12">
@@ -119,20 +119,20 @@ export default function HomePage() {
       {/* ═════ COACHING — a wide photograph; the headline runs across its lower edge; four reasons below, staggered ═════ */}
       <section className="section-y" aria-labelledby="why-title">
         <div className="container-site">
-          <div className="relative aspect-[4/3] overflow-hidden bg-charcoal sm:aspect-[16/9] lg:aspect-[21/9]">
+          <Reveal variant="image" className="relative aspect-[4/3] overflow-hidden bg-charcoal sm:aspect-[16/9] lg:aspect-[21/9]">
             <Photo src={images.coaching} alt={images.coachingAlt} fill sizes="(min-width:1280px) 1136px, 100vw" className="object-[center_30%]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-carbon/90 via-carbon/10 to-transparent" />
-          </div>
-          <h2 id="why-title" className="t-h1 relative -mt-[0.62em] pl-[clamp(0px,3vw,40px)]">
+          </Reveal>
+          <Reveal as="h2" id="why-title" className="t-h1 relative -mt-[0.62em] pl-[clamp(0px,3vw,40px)]">
             Strength is a system.
             <br className="hidden md:block" /> <em>We built one.</em>
-          </h2>
+          </Reveal>
           <div className="mt-[clamp(48px,6vw,88px)] grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
             {reasons.map((r, i) => (
-              <div key={r.title} className={i % 2 === 1 ? "xl:mt-14" : undefined}>
+              <Reveal key={r.title} index={i} className={i % 2 === 1 ? "xl:mt-14" : undefined}>
                 <h3 className="t-h3">{r.title}</h3>
                 <p className="t-body mt-3 text-[15.5px]">{r.text}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
           <ButtonLink href="/personal-training" variant="text" arrow className="mt-12">
@@ -145,7 +145,7 @@ export default function HomePage() {
       <section className="section-y border-t rule bg-charcoal" aria-labelledby="stories-title">
         <div className="container-site">
           <div className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0">
-            <div className="col-span-2 mb-6 lg:col-span-5 lg:mb-10">
+            <Reveal className="col-span-2 mb-6 lg:col-span-5 lg:mb-10">
               <DemoBadge />
               <h2 id="stories-title" className="t-h1 mt-5">
                 Measured <em>change.</em>
@@ -157,8 +157,8 @@ export default function HomePage() {
               <p className="t-body mt-3 max-w-[26em] text-[15.5px]">
                 Goal: {story.goal.toLowerCase()}. {story.summary}
               </p>
-            </div>
-            <figure className="relative aspect-[4/5] self-end overflow-hidden bg-carbon lg:col-span-5 lg:col-start-1 lg:row-start-2">
+            </Reveal>
+            <Reveal as="figure" variant="image" className="relative aspect-[4/5] self-end overflow-hidden bg-carbon lg:col-span-5 lg:col-start-1 lg:row-start-2">
               <Image
                 src={story.before}
                 alt={`${story.name} sample transformation, before`}
@@ -169,8 +169,8 @@ export default function HomePage() {
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-carbon/85 to-transparent px-4 pb-4 pt-12 text-[12px] uppercase tracking-[0.18em] text-bone sm:px-6">
                 Week 00
               </figcaption>
-            </figure>
-            <figure className="relative aspect-[4/5] overflow-hidden bg-carbon lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+            </Reveal>
+            <Reveal as="figure" variant="image" index={1} className="relative aspect-[4/5] overflow-hidden bg-carbon lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
               <Image
                 src={story.after}
                 alt={`${story.name} sample transformation, after`}
@@ -181,16 +181,16 @@ export default function HomePage() {
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-carbon/85 to-transparent px-4 pb-4 pt-12 text-[12px] uppercase tracking-[0.18em] text-gold sm:px-6">
                 Week {story.weeks}
               </figcaption>
-            </figure>
+            </Reveal>
           </div>
           <dl className="mt-10 grid grid-cols-1 gap-x-8 sm:grid-cols-3">
-            {story.results.map((m) => (
-              <div key={m.label} className="border-t rule py-5">
+            {story.results.map((m, n) => (
+              <Reveal key={m.label} index={n} className="border-t rule py-5">
                 <dt className="text-[12px] uppercase tracking-[0.16em] text-steel">{m.label}</dt>
                 <dd className="mt-2 font-display text-[clamp(26px,2.4vw,32px)] leading-tight text-bone">
                   {m.from} <span className="text-steel">→</span> <span className="text-gold">{m.to}</span>
                 </dd>
-              </div>
+              </Reveal>
             ))}
           </dl>
           <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
@@ -209,21 +209,23 @@ export default function HomePage() {
         <Photo src={images.gymInterior} alt="" fill sizes="100vw" className="opacity-30" />
         <div aria-hidden className="absolute inset-0 bg-carbon/60" />
         <div className="container-site section-y relative">
-          <TestimonialSlider items={testimonials} />
+          <Reveal variant="fade">
+            <TestimonialSlider items={testimonials} />
+          </Reveal>
         </div>
       </section>
 
       {/* ═════ LATEST JOURNAL ARTICLES — newest 4 published posts from the CMS ═════ */}
       <section className="section-y" aria-labelledby="journal-title">
         <div className="container-site">
-          <div className="mb-[clamp(36px,5vw,64px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <Reveal className="mb-[clamp(36px,5vw,64px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <h2 id="journal-title" className="t-h2">
               From the <em>Journal.</em>
             </h2>
             <ButtonLink href="/journal" variant="text" arrow>
               View the Journal
             </ButtonLink>
-          </div>
+          </Reveal>
           <LatestArticles />
         </div>
       </section>
@@ -242,12 +244,14 @@ async function LatestArticles() {
   const [lead, ...rest] = posts;
   return (
     <div className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-12" data-testid="latest-articles">
-      <div className="lg:col-span-7">
+      <Reveal className="lg:col-span-7">
         <JournalCard post={lead} size="lg" />
-      </div>
+      </Reveal>
       <div className="lg:col-span-5">
-        {rest.map((p) => (
-          <JournalCard key={p.id} post={p} size="row" />
+        {rest.map((p, n) => (
+          <Reveal key={p.id} index={n + 1}>
+            <JournalCard post={p} size="row" />
+          </Reveal>
         ))}
       </div>
     </div>

@@ -1,0 +1,10 @@
+# Auth settings pushed with `npx supabase config push --remote=<project-ref>`.
+# Only the properties declared here are changed; everything else is left as is.
+project_id = "gyroscope"
+
+[auth]
+# Public sign-up is off: the single owner account is created by hand in the dashboard.
+enable_signup = false
+# Replace with the production website URL before launch (then push again).
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]

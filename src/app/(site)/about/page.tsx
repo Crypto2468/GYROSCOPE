@@ -52,7 +52,7 @@ export default function AboutPage() {
           </h2>
           {/* PLACEHOLDER STORY — replace with Chris’s own story, background and qualifications. */}
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-12">
-            <div className="space-y-6 text-[17px] leading-[1.75] text-ash sm:text-[18px] lg:col-span-6 lg:col-start-5">
+            <Reveal className="space-y-6 text-[17px] leading-[1.75] text-ash sm:text-[18px] lg:col-span-6 lg:col-start-5">
               <p className="text-[19px] text-bone sm:text-[21px]">
                 Chris Labrooy built Performance Elite on a simple observation: most people don’t fail because they lack motivation.
                 They fail because motivation is all they have.
@@ -66,11 +66,11 @@ export default function AboutPage() {
                 Today our coaches work one-to-one with clients in the studio and online, combining strength training, practical
                 nutrition and weekly accountability into one measured system.
               </p>
-            </div>
+            </Reveal>
           </div>
-          <div className="relative mt-[clamp(48px,6vw,88px)] aspect-[4/3] overflow-hidden bg-charcoal sm:aspect-[16/9] lg:aspect-[21/9]">
+          <Reveal variant="image" className="relative mt-[clamp(48px,6vw,88px)] aspect-[4/3] overflow-hidden bg-charcoal sm:aspect-[16/9] lg:aspect-[21/9]">
             <Photo src={images.aboutStory} alt="Three people training with barbells in the studio" fill sizes="(min-width:1280px) 1136px, 100vw" />
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -80,12 +80,12 @@ export default function AboutPage() {
           {[
             { label: "Mission", title: "Make progress predictable.", text: "To give every client a clear plan, expert coaching and honest measurement, so that effort turns reliably into results." },
             { label: "Vision", title: "Strong for life.", text: "A community of people who are stronger, healthier and more confident at fifty than they were at thirty, and who know exactly how they got there." },
-          ].map((b) => (
-            <div key={b.label}>
+          ].map((b, n) => (
+            <Reveal key={b.label} index={n}>
               <p className="label-mono text-gold">{b.label}</p>
               <h3 className="t-h2 mt-5">{b.title}</h3>
               <p className="t-body mt-5 max-w-[26em]">{b.text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -113,12 +113,12 @@ export default function AboutPage() {
             </p>
           </div>
           <ol className="mt-[clamp(48px,6vw,88px)] grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {method.map((m) => (
-              <li key={m.n} className="border-t border-gold/60 pt-6">
+            {method.map((m, n) => (
+              <Reveal as="li" key={m.n} index={n} className="border-t border-gold/60 pt-6">
                 <p className="text-[13px] tabular-nums tracking-[0.18em] text-gold">{m.n}</p>
                 <h3 className="t-h2 mt-4">{m.name}</h3>
                 <p className="t-body mt-4">{m.text}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -132,10 +132,10 @@ export default function AboutPage() {
           </h2>
           <dl className="mt-[clamp(32px,4vw,56px)] border-b rule">
             {values.map((v) => (
-              <div key={v.title} className="grid grid-cols-1 gap-x-12 gap-y-3 border-t rule py-7 md:grid-cols-12">
+              <Reveal key={v.title} className="grid grid-cols-1 gap-x-12 gap-y-3 border-t rule py-7 md:grid-cols-12">
                 <dt className="t-h3 md:col-span-4">{v.title}</dt>
                 <dd className="t-body max-w-[34em] md:col-span-7 md:col-start-6">{v.text}</dd>
-              </div>
+              </Reveal>
             ))}
           </dl>
         </div>
@@ -144,10 +144,10 @@ export default function AboutPage() {
       {/* ═════ COACHES ═════ */}
       <section className="section-y" aria-labelledby="coaches">
         <div className="container-site grid grid-cols-1 items-center gap-x-20 gap-y-12 lg:grid-cols-12">
-          <div className="relative aspect-[4/5] overflow-hidden bg-charcoal lg:col-span-5">
+          <Reveal variant="image" className="relative aspect-[4/5] overflow-hidden bg-charcoal lg:col-span-5">
             <Photo src={images.coachPortrait} alt="Performance Elite coach in the studio" fill sizes="(min-width:1024px) 40vw, 100vw" />
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
+          </Reveal>
+          <Reveal index={1} className="lg:col-span-6 lg:col-start-7">
             <h2 id="coaches" className="t-h1">
               Coaching is <em>a craft.</em>
             </h2>
@@ -163,7 +163,7 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </section>
 

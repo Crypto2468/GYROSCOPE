@@ -34,7 +34,7 @@ export function Mark({ className, title }: { className?: string; title?: string 
 /** Full logo: monogram, name and "Performance Elite" line. */
 export function Wordmark({ className, withMark = true }: { className?: string; withMark?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-[0.55em] leading-none", className)} aria-label="Chris Labrooy | Performance Elite" role="img">
+    <span className={cn("inline-flex items-center gap-[0.55em] leading-none", className)} aria-label="Chris Labrooy Performance Elite" role="img">
       {withMark && <Mark className="h-[1.9em] w-[1.9em] shrink-0" />}
       <span aria-hidden className="flex flex-col items-start">
         <span className="whitespace-nowrap font-display font-semibold uppercase tracking-[0.14em]">Chris Labrooy</span>

@@ -10,6 +10,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Photo } from "@/components/ui/Photo";
+import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { programmes } from "@/content/programmes";
 import { images } from "@/content/images";
@@ -48,14 +49,14 @@ export default function ProgrammesPage() {
       {programmes.map((p, i) => (
         <section key={p.slug} id={p.slug} aria-labelledby={`${p.slug}-title`} className="scroll-mt-28 border-b rule last:border-b-0">
           <div className="container-site grid grid-cols-1 gap-x-16 gap-y-10 py-[clamp(56px,7vw,104px)] lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <Reveal className="lg:col-span-5">
               <p className="label-mono text-gold">
                 {String(i + 1).padStart(2, "0")} · {p.meta}
               </p>
               <h2 id={`${p.slug}-title`} className="t-h1 mt-4 text-[clamp(36px,4.6vw,64px)]">
                 {p.name}
               </h2>
-              <div className="relative mt-8 aspect-[4/3] overflow-hidden bg-charcoal">
+              <Reveal variant="image" index={1} className="relative mt-8 aspect-[4/3] overflow-hidden bg-charcoal">
                 <Photo
                   src={images.programmes[p.slug]}
                   alt={`${p.name} at Performance Elite`}
@@ -63,9 +64,9 @@ export default function ProgrammesPage() {
                   sizes="(min-width:1024px) 40vw, 100vw"
                   keepColor={p.slug === "nutrition-guidance"}
                 />
-              </div>
-            </div>
-            <div className="lg:col-span-6 lg:col-start-7 lg:pt-10">
+              </Reveal>
+            </Reveal>
+            <Reveal index={1} className="lg:col-span-6 lg:col-start-7 lg:pt-10">
               <p className="t-lead text-bone/90">{p.description}</p>
               <dl className="mt-8 grid grid-cols-2 gap-x-8 border-t rule pt-6 text-[15px]">
                 <div>
@@ -109,7 +110,7 @@ export default function ProgrammesPage() {
                   Programme details
                 </ButtonLink>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       ))}
@@ -120,7 +121,7 @@ export default function ProgrammesPage() {
           <h2 id="compare" className="t-h2">
             Which programme <em>fits?</em>
           </h2>
-          <div className="relative mt-10 overflow-x-auto">
+          <Reveal className="relative mt-10 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b rule text-[12px] uppercase tracking-[0.16em] text-steel">
@@ -149,7 +150,7 @@ export default function ProgrammesPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </Reveal>
         </div>
       </section>
 

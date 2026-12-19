@@ -1,33 +1,21 @@
 /**
- * NEW ARTICLE (/admin/posts/new) — opens the editor with an empty article.
- * The author defaults to the signed-in admin's name.
+ * NEW POST (/admin/posts/new) — opens the editor with an empty article.
  */
-import { listCategories } from "@/lib/admin-data";
+import { api } from "@/lib/api";
+import type { Category } from "@/lib/api-types";
 import { requireAdmin } from "@/lib/dal";
 import { PostEditor } from "@/components/admin/PostEditor";
 
-export const metadata = { title: "New article" };
+export const metadata = { title: "New post" };
 export const instant = false;
 
 export default async function NewPostPage() {
-  const [user, categories] = await Promise.all([requireAdmin(), listCategories()]);
+  await requireAdmin();
+  const categories = await api<Category[]>("/api/categories");
   return (
     <PostEditor
       categories={categories}
-      post={{
-        title: "",
-        slug: "",
-        excerpt: "",
-        contentJson: null,
-        categoryId: null,
-        cover: null,
-        authorName: user.name,
-        publishedAt: null,
-        seoTitle: null,
-        seoDescription: null,
-        featured: false,
-        status: "DRAFT",
-      }}
+      post={{ title: "", slug: "", excerpt: "", content: null, category: "", authorName: "Performance Elite Coaching", seoTitle: "", seoDescription: "", status: "draft" }}
     />
   );
 }

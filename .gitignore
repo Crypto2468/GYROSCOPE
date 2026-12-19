@@ -20,17 +20,13 @@
 
 # Build output & caches (recreated by `npm run build` / `npm run dev`)
 /.next/
+/.next-e2e/
 /out/
 /build
 *.tsbuildinfo
 next-env.d.ts
 
-# Generated Prisma client (recreated by `npm install` → `prisma generate`)
-/src/generated
 
-# Uploaded images when STORAGE_DRIVER=local (user content, back up separately)
-/storage
-/public/uploads
 
 # Test results
 /coverage
@@ -49,9 +45,6 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# Local database files (e.g. embedded Postgres used for local testing)
-/gyroscope-db
-*.pgdata
 
 # Editor / OS / AI-assistant tooling
 .DS_Store
@@ -63,3 +56,4 @@ Thumbs.db
 .agents/
 .claude/
 .windsurf/
+

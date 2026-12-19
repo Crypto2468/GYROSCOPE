@@ -8,7 +8,8 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export async function GET() {
-  const posts = await getLatestPosts(20);
+  const posts = await getLatestPosts(20).catch(() => null);
+  if (!posts) return new Response("The feed is temporarily unavailable.", { status: 503, headers: { "Retry-After": "60" } });
   const items = posts
     .map(
       (p) => `<item><title>${esc(p.title)}</title><link>${SITE}/journal/${p.slug}</link><guid>${SITE}/journal/${p.slug}</guid>` +

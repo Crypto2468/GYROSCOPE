@@ -11,6 +11,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Faq } from "@/components/site/Faq";
 import { CtaBand } from "@/components/site/CtaBand";
 import { ButtonLink } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import { DemoBadge } from "@/components/ui/DemoBadge";
 import { Photo } from "@/components/ui/Photo";
 import { programmes, getProgramme } from "@/content/programmes";
@@ -57,7 +58,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
       {/* ═════ OVERVIEW — description, facts, benefits, who it's for ═════ */}
       <section className="section-y" aria-labelledby="overview">
         <div className="container-site grid grid-cols-1 gap-x-20 gap-y-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <Reveal className="lg:col-span-6">
             <h2 id="overview" className="t-h2">
               What you <em>get.</em>
             </h2>
@@ -72,8 +73,8 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
                 <dd className="mt-1.5 text-bone">{p.format}</dd>
               </div>
             </dl>
-          </div>
-          <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-5 lg:col-start-8 lg:pt-3">
+          </Reveal>
+          <Reveal index={1} className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-5 lg:col-start-8 lg:pt-3">
             <div>
               <h3 className="text-[12px] uppercase tracking-[0.16em] text-steel">Benefits</h3>
               <ul className="mt-5 space-y-4 text-[16px] leading-snug text-ash">
@@ -96,7 +97,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
                 ))}
               </ul>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -108,10 +109,10 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
           </h2>
           <ol className="mt-[clamp(32px,4vw,56px)] border-b rule">
             {p.week.map((d, i) => (
-              <li key={i} className="grid grid-cols-[88px_1fr] items-baseline gap-x-6 border-t rule py-5 sm:grid-cols-[140px_1fr]">
+              <Reveal as="li" key={i} index={i} className="grid grid-cols-[88px_1fr] items-baseline gap-x-6 border-t rule py-5 sm:grid-cols-[140px_1fr]">
                 <span className="text-[13px] uppercase tracking-[0.16em] text-gold">{d.day}</span>
                 <span className="font-display text-[clamp(20px,2.2vw,28px)] leading-snug text-bone">{d.focus}</span>
-              </li>
+              </Reveal>
             ))}
           </ol>
           <p className="mt-5 text-[14px] text-steel">Sample week. Your coach adapts the schedule to your goal, experience and availability.</p>
@@ -122,10 +123,10 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
         /* ═════ RELATED STORY ═════ */
         <section className="section-y" aria-labelledby="related-story">
           <div className="container-site grid grid-cols-1 items-center gap-x-20 gap-y-10 lg:grid-cols-12">
-            <div className="relative aspect-[4/3] overflow-hidden bg-charcoal lg:col-span-6">
+            <Reveal variant="image" className="relative aspect-[4/3] overflow-hidden bg-charcoal lg:col-span-6">
               <Photo src={related.after} alt={`${related.name} sample result`} fill sizes="(min-width:1024px) 46vw, 100vw" />
-            </div>
-            <div className="lg:col-span-5 lg:col-start-8">
+            </Reveal>
+            <Reveal index={1} className="lg:col-span-5 lg:col-start-8">
               <DemoBadge />
               <h2 id="related-story" className="t-h2 mt-5">{related.name}</h2>
               <p className="mt-2 text-[14px] text-steel">{related.programme} · {related.weeks} weeks</p>
@@ -133,7 +134,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
               <ButtonLink href={`/transformations/${related.slug}`} variant="text" arrow className="mt-8">
                 Read the story
               </ButtonLink>
-            </div>
+            </Reveal>
           </div>
         </section>
       )}
@@ -147,7 +148,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
             <Link href={`/programmes/${next.slug}`} className="group mt-14 flex items-baseline justify-between gap-6">
               <span className="text-[12px] uppercase tracking-[0.16em] text-steel">Next programme</span>
               <span className="t-h2 min-w-0 text-right text-[clamp(22px,3vw,40px)] transition-colors group-hover:text-gold">
-                {next.name} <span aria-hidden>→</span>
+                {next.name} <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>
               </span>
             </Link>
           </div>

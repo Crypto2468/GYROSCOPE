@@ -7,6 +7,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Reveal } from "@/components/ui/Reveal";
 import { CtaBand } from "@/components/site/CtaBand";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { DemoBadge } from "@/components/ui/DemoBadge";
@@ -33,16 +34,16 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
       {/* ═════ STORY HEADER ═════ */}
       <section className="pb-12 pt-36 sm:pt-44">
         <div className="container-site">
-          <nav aria-label="Breadcrumb" className="text-[13px] text-steel">
+          <nav aria-label="Breadcrumb" className="enter text-[13px] text-steel">
             <Link href="/transformations" className="transition-colors hover:text-gold">Transformations</Link>
             <span aria-hidden className="mx-2">/</span>
             <span className="text-ash">{s.name}</span>
           </nav>
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <div className="enter mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 [--i:1]">
             <h1 className="t-h1">{s.name}</h1>
             <DemoBadge />
           </div>
-          <dl className="mt-10 grid grid-cols-2 gap-x-8 md:grid-cols-4">
+          <dl className="enter mt-10 grid grid-cols-2 gap-x-8 md:grid-cols-4 [--i:2]">
             {[
               ["Goal", s.goal],
               ["Programme", s.programme],
@@ -61,11 +62,11 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
       {/* ═════ BEFORE / AFTER SLIDER AND RESULTS ═════ */}
       <section className="pb-[clamp(72px,9vw,128px)]" aria-label="Before and after">
         <div className="container-site grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <Reveal variant="image" className="lg:col-span-7">
             <BeforeAfter before={s.before} after={s.after} afterLabel={`Week ${s.weeks}`} alt={`${s.name} (stock image)`} />
             <p className="mt-3 text-[13px] text-steel">Stock images of a model, used as demonstration content. Not a client result.</p>
-          </div>
-          <div className="lg:col-span-5">
+          </Reveal>
+          <Reveal index={1} className="lg:col-span-5">
             <h2 className="text-[12px] uppercase tracking-[0.16em] text-steel">Results</h2>
             <table className="mt-4 w-full border-t rule text-[15px]">
               <thead className="sr-only">
@@ -83,7 +84,7 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
             </table>
             <blockquote className="t-quote mt-10 text-[clamp(24px,2.6vw,36px)]">“{s.quote}”</blockquote>
             <p className="mt-4 text-[14px] text-steel">{s.name} · Sample testimonial</p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -95,19 +96,19 @@ export default async function StoryPage({ params }: PageProps<"/transformations/
           </h2>
           <ol className="mt-[clamp(32px,4vw,56px)] border-b rule">
             {s.journey.map((j, i) => (
-              <li key={i} className="grid grid-cols-1 gap-x-12 gap-y-2 border-t rule py-8 md:grid-cols-12">
+              <Reveal as="li" key={i} index={i % 4} className="grid grid-cols-1 gap-x-12 gap-y-2 border-t rule py-8 md:grid-cols-12">
                 <p className="text-[13px] uppercase tracking-[0.16em] text-gold md:col-span-3">{j.week}</p>
                 <div className="md:col-span-8 md:col-start-5">
                   <h3 className="t-h3">{j.title}</h3>
                   <p className="t-body mt-3 max-w-[36em]">{j.text}</p>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ol>
           <Link href={`/transformations/${next.slug}`} className="group mt-14 flex items-baseline justify-between gap-6">
             <span className="text-[12px] uppercase tracking-[0.16em] text-steel">Next story</span>
             <span className="t-h2 min-w-0 text-right text-[clamp(24px,3.4vw,46px)] transition-colors group-hover:text-gold">
-              {next.name} <span aria-hidden>→</span>
+              {next.name} <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>
             </span>
           </Link>
         </div>

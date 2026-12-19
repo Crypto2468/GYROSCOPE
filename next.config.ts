@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
-const supabaseHost = process.env.SUPABASE_URL
-  ? new URL(process.env.SUPABASE_URL).hostname
-  : undefined;
-
 const nextConfig: NextConfig = {
+  // The end-to-end runner builds into its own folder so it never clashes with a running dev server.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
@@ -12,9 +10,6 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
-      ...(supabaseHost
-        ? [{ protocol: "https" as const, hostname: supabaseHost }]
-        : []),
     ],
   },
   experimental: {

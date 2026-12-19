@@ -60,13 +60,14 @@ export function Footer() {
         </div>
 
         <div className="mt-[clamp(56px,7vw,96px)] flex flex-col gap-6 border-t rule pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="text-bone" aria-label="Chris Labrooy | Performance Elite, home">
+          <Link href="/" className="text-bone">
             <Wordmark className="text-[14px]" />
           </Link>
           <div className="flex flex-col gap-3 text-[13px] text-steel sm:items-end">
             <span className="flex flex-wrap gap-x-6 gap-y-2">
               <Link href="/privacy" className="transition-colors hover:text-bone">Privacy</Link>
               <Link href="/terms" className="transition-colors hover:text-bone">Terms</Link>
+              <Link href="/admin/login" className="transition-colors hover:text-bone">Admin login</Link>
               <span>Results vary between individuals</span>
             </span>
             <span>© <Year /> Chris Labrooy | Performance Elite. All rights reserved.</span>

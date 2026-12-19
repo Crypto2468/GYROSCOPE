@@ -5,6 +5,7 @@
  */
 import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import { images } from "@/content/images";
 
 function accentLast(title: string) {
@@ -33,13 +34,15 @@ export function CtaBand({
       <Photo src={images.cta} alt="" fill sizes="100vw" className="opacity-45" />
       <div className="absolute inset-0 bg-gradient-to-b from-carbon via-carbon/55 to-carbon/80" aria-hidden />
       <div className="container-site relative py-[clamp(96px,13vw,200px)] text-center">
-        <h2 id="cta-title" className="t-h1 mx-auto max-w-[14em]">
+        <Reveal as="h2" id="cta-title" className="t-h1 mx-auto max-w-[14em]">
           {typeof title === "string" ? accentLast(title) : title}
-        </h2>
-        <p className="mx-auto mt-6 max-w-[30em] text-[17px] leading-relaxed text-ash sm:text-[18px]">{text}</p>
-        <ButtonLink href="/get-started" size="lg" arrow className="mt-10 w-full sm:w-auto">
-          Get started
-        </ButtonLink>
+        </Reveal>
+        <Reveal as="p" index={1} className="mx-auto mt-6 max-w-[30em] text-[17px] leading-relaxed text-ash sm:text-[18px]">{text}</Reveal>
+        <Reveal index={2} className="mt-10">
+          <ButtonLink href="/get-started" size="lg" arrow className="w-full sm:w-auto">
+            Get started
+          </ButtonLink>
+        </Reveal>
       </div>
     </section>
   );

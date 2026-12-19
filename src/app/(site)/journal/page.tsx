@@ -1,16 +1,17 @@
 /**
  * JOURNAL (BLOG) LISTING (/journal)
- * Featured article, category tabs, a paginated grid of articles (9 per page)
- * and a newsletter sign-up. Everything is loaded live from the database, so
- * articles are managed in the admin (/admin/posts), not here.
- * Only PUBLISHED articles (and scheduled ones whose time has come) appear.
+ * Featured article, category tabs and a paginated grid of articles (9 per page).
+ * The newsletter sign-up is in the site footer. Posts are written and published in the admin
+ * (/admin) and stored by the backend (backend/); nothing to edit here.
+ * Only PUBLISHED posts appear.
  */
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { JournalCard } from "@/components/site/JournalCard";
 import { JournalNav } from "@/components/site/JournalNav";
 import { Pagination } from "@/components/site/Pagination";
-import { NewsletterForm } from "@/components/site/NewsletterForm";
+import { Reveal } from "@/components/ui/Reveal";
+import { LoadError } from "@/components/site/LoadError";
 import { getFeaturedPost, getPostsPage, getPublicCategories } from "@/lib/posts";
 
 export const metadata: Metadata = {
@@ -25,12 +26,12 @@ export default function JournalPage(props: PageProps<"/journal">) {
       {/* ═════ JOURNAL HEADING + FEATURED ARTICLE ═════ */}
       <section className="pb-[clamp(56px,7vw,96px)] pt-36 sm:pt-44">
         <div className="container-site">
-          <p className="label-mono text-gold">The Journal</p>
-          <h1 className="t-h1 mt-5">
+          <p className="enter label-mono text-gold">The Journal</p>
+          <h1 className="enter t-h1 mt-5 [--i:1]">
             Field <em>notes.</em>
           </h1>
-          <p className="t-lead mt-6">Training, nutrition and lifestyle advice from our coaches. Evidence first, no fads.</p>
-          <div className="mt-[clamp(40px,5vw,72px)]">
+          <p className="enter t-lead mt-6 [--i:2]">Training, nutrition and lifestyle advice from our coaches. Evidence first, no fads.</p>
+          <div className="enter mt-[clamp(40px,5vw,72px)] [--i:3]">
             <Featured />
           </div>
         </div>
@@ -44,22 +45,12 @@ export default function JournalPage(props: PageProps<"/journal">) {
           </Suspense>
         </div>
       </section>
-
-      {/* ═════ NEWSLETTER SIGN-UP ═════ */}
-      <section className="border-t rule bg-charcoal" aria-labelledby="nl">
-        <div className="container-site grid grid-cols-1 items-end gap-x-16 gap-y-8 py-[clamp(56px,7vw,96px)] lg:grid-cols-2">
-          <h2 id="nl" className="t-h2 max-w-[12em]">
-            Get the Journal, <em>once a fortnight.</em>
-          </h2>
-          <NewsletterForm />
-        </div>
-      </section>
     </>
   );
 }
 
 async function Featured() {
-  const post = await getFeaturedPost();
+  const post = await getFeaturedPost().catch(() => null);
   if (!post) return null;
   return (
     <div data-testid="featured-article">
@@ -71,16 +62,23 @@ async function Featured() {
 async function JournalGrid({ searchParams }: { searchParams: PageProps<"/journal">["searchParams"] }) {
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
-  const [{ posts, pages }, categories] = await Promise.all([getPostsPage({ page }), getPublicCategories()]);
+  const data = await Promise.all([getPostsPage({ page }), getPublicCategories()]).catch(() => null);
+  if (!data) return <LoadError />;
+  const [{ posts: all, pages }, categories] = data;
+  // The newest article is already featured above; don't show it twice on the first page.
+  const featured = page === 1 ? await getFeaturedPost().catch(() => null) : null;
+  const posts = featured ? all.filter((p) => p.id !== featured.id) : all;
   return (
     <>
       <JournalNav categories={categories} />
-      {posts.length === 0 ? (
-        <p className="t-body py-16">No articles yet. Check back soon.</p>
-      ) : (
+      {all.length === 0 ? (
+        <p className="t-body py-16" data-testid="empty-journal">No articles yet. Check back soon.</p>
+      ) : posts.length === 0 ? null : (
         <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3" data-testid="journal-grid">
-          {posts.map((p) => (
-            <JournalCard key={p.id} post={p} />
+          {posts.map((p, n) => (
+            <Reveal key={p.id} index={n % 3}>
+              <JournalCard post={p} />
+            </Reveal>
           ))}
         </div>
       )}

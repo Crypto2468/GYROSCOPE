@@ -49,6 +49,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+      <head>
+        {/* Lets the stylesheet know scripts run, so scroll reveals can start hidden. Without scripts everything simply shows. */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+      </head>
       <body>{children}</body>
     </html>
   );

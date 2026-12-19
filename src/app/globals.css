@@ -222,28 +222,106 @@
   }
 }
 
-/* ─── Scroll-in for key blocks ────────────────────────────────────────────
-   Pure CSS, so content is never hidden while JavaScript loads. Browsers that
-   don't support scroll-driven animation simply show the content immediately;
-   visitors who prefer reduced motion never see the movement. */
-@keyframes reveal-in {
+/* ─── MOTION SYSTEM ───────────────────────────────────────────────────────
+   One set of durations and one easing curve; four patterns. Everything
+   animates transform and opacity only, so it stays on the GPU and never
+   shifts layout. Nothing moves for visitors who prefer reduced motion.
+
+   Durations   --motion-fast 200ms   hover / press feedback
+               --motion-base 450ms   small state changes (menus, messages)
+               --motion-slow 900ms   entrances
+   Easing      --ease-out-expo       quick start, long soft landing
+   Stagger     --i (0-6) × 80ms      set by <Reveal index={n}> or style={{"--i": n}}
+
+   Patterns
+   .enter                 on LOAD, for what is already on screen (hero, menu,
+                          messages). Pure CSS: runs with or without JavaScript.
+   data-reveal="up"       on SCROLL: text blocks lift 18px and fade in.
+   data-reveal="fade"     on SCROLL: opacity only (large quiet blocks).
+   data-reveal="image"    on SCROLL: a photograph fades in and settles from 106%.
+   Scroll reveals are switched on by <MotionRoot /> (IntersectionObserver). The
+   hidden starting state only exists once the page script has set html.js, and a
+   CSS fail-safe shows everything after 3s if the script never finishes, so
+   content can never stay hidden. ───────────────────────────────────────── */
+:root {
+  --motion-fast: 200ms;
+  --motion-base: 450ms;
+  --motion-slow: 900ms;
+  --motion-stagger: 80ms;
+}
+@keyframes enter-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 4% entry 38%;
-    }
+@keyframes settle {
+  from {
+    transform: scale(1.06);
   }
+  to {
+    transform: none;
+  }
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter-up var(--motion-slow) var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * var(--motion-stagger) + 60ms);
+  }
+  /* Hero photograph: slow settle, transform only (never hides the image, so LCP is unaffected). */
+  .settle {
+    animation: settle 2200ms var(--ease-out-expo) both;
+  }
+  .js [data-reveal] {
+    transition:
+      opacity var(--motion-slow) var(--ease-out-expo),
+      transform var(--motion-slow) var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * var(--motion-stagger));
+  }
+  .js [data-reveal]:not(.is-in) {
+    opacity: 0;
+    animation: reveal-failsafe 1ms 3s forwards;
+  }
+  .js [data-reveal="up"]:not(.is-in) {
+    transform: translateY(18px);
+  }
+  .js [data-reveal="image"] img {
+    transition: transform 1600ms var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * var(--motion-stagger));
+  }
+  .js [data-reveal="image"]:not(.is-in) img {
+    transform: scale(1.06);
+  }
+}
+
+/* Desktop navigation: a gold line draws under the current or hovered link. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 17px;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-base) var(--ease-out-expo);
+}
+.nav-link:hover::after,
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
 }
 
 /* Hairline between related blocks. */
@@ -359,6 +437,12 @@
 }
 
 /* Admin editor */
+/* The editing surface is white, so use dark ink (the site prose defaults to light-on-dark). */
+.prose-admin {
+  --ink: var(--color-carbon);
+  --rule: rgba(10, 9, 8, 0.18);
+  color: var(--color-iron);
+}
 .prose-admin p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   float: left;

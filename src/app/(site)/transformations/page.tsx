@@ -12,6 +12,7 @@ import { StoryGrid } from "@/components/site/StoryGrid";
 import { TestimonialSlider } from "@/components/site/TestimonialSlider";
 import { DemoBadge } from "@/components/ui/DemoBadge";
 import { stories, testimonials } from "@/content/stories";
+import { Reveal } from "@/components/ui/Reveal";
 import { images } from "@/content/images";
 
 export const metadata: Metadata = {
@@ -48,7 +49,9 @@ export default function TransformationsPage() {
       {/* ═════ TESTIMONIALS ═════ */}
       <section className="border-t rule bg-charcoal" aria-label="Testimonials">
         <div className="container-site section-y">
-          <TestimonialSlider items={testimonials} />
+          <Reveal variant="fade">
+            <TestimonialSlider items={testimonials} />
+          </Reveal>
         </div>
       </section>
 

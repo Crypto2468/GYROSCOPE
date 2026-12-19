@@ -9,6 +9,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import type { Story } from "@/content/stories";
 import { cn } from "@/lib/cn";
+import { Reveal } from "@/components/ui/Reveal";
 
 const goals = [
   { key: "all", label: "All goals" },
@@ -44,8 +45,8 @@ export function StoryGrid({ stories }: { stories: Story[] }) {
         {shown.length} {shown.length === 1 ? "story" : "stories"}
       </p>
       <ul className="mt-6 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
-        {shown.map((s) => (
-          <li key={s.slug} className="group relative">
+        {shown.map((s, n) => (
+          <Reveal as="li" key={s.slug} index={n % 3} className="group relative">
             <div className="grid grid-cols-2 gap-1.5 overflow-hidden">
               {[s.before, s.after].map((src, i) => (
                 <div key={i} className="relative aspect-[3/4] overflow-hidden bg-charcoal">
@@ -74,7 +75,7 @@ export function StoryGrid({ stories }: { stories: Story[] }) {
             <p className="mt-4 text-[14px] text-bone">
               {s.results[0].label}: {s.results[0].from} <span className="text-steel">→</span> <span className="text-gold">{s.results[0].to}</span>
             </p>
-          </li>
+          </Reveal>
         ))}
       </ul>
       {shown.length === 0 && <p className="py-16 text-center text-ash">No stories match those filters yet.</p>}

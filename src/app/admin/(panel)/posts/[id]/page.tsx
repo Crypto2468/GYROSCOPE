@@ -1,18 +1,26 @@
 /**
- * EDIT ARTICLE (/admin/posts/<id>) — loads the article into the editor
+ * EDIT POST (/admin/posts/<id>) — loads the article into the editor
  * (src/components/admin/PostEditor.tsx).
  */
 import { notFound } from "next/navigation";
-import type { JSONContent } from "@tiptap/core";
-import { getPostForEdit, listCategories } from "@/lib/admin-data";
+import { ApiError, api } from "@/lib/api";
+import type { AdminPost, Category } from "@/lib/api-types";
+import { requireAdmin } from "@/lib/dal";
 import { PostEditor } from "@/components/admin/PostEditor";
 
-export const metadata = { title: "Edit article" };
+export const metadata = { title: "Edit post" };
 export const instant = false;
 
 export default async function EditPostPage(props: PageProps<"/admin/posts/[id]">) {
+  const { token } = await requireAdmin();
   const { id } = await props.params;
-  const [post, categories] = await Promise.all([getPostForEdit(id), listCategories()]);
+  const [post, categories] = await Promise.all([
+    api<AdminPost>(`/api/admin/posts/${id}`, { token }).catch((e) => {
+      if (e instanceof ApiError && (e.status === 404 || e.status === 400)) return null;
+      throw e;
+    }),
+    api<Category[]>("/api/categories"),
+  ]);
   if (!post) notFound();
   return (
     <PostEditor
@@ -23,14 +31,11 @@ export default async function EditPostPage(props: PageProps<"/admin/posts/[id]">
         title: post.title,
         slug: post.slug,
         excerpt: post.excerpt,
-        contentJson: post.contentJson as JSONContent,
-        categoryId: post.categoryId,
-        cover: post.coverImage,
+        content: post.content,
+        category: post.category ?? "",
         authorName: post.authorName,
-        publishedAt: post.publishedAt?.toISOString() ?? null,
-        seoTitle: post.seoTitle,
-        seoDescription: post.seoDescription,
-        featured: post.featured,
+        seoTitle: post.seoTitle ?? "",
+        seoDescription: post.seoDescription ?? "",
         status: post.status,
       }}
     />

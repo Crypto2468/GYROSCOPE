@@ -14,7 +14,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
               <span className="absolute inset-y-0 left-1/2 w-px bg-current transition-transform duration-300 group-open:rotate-90" />
             </span>
           </summary>
-          <p className="t-body max-w-[40em] pb-7 pr-10">{f.a}</p>
+          <p className="enter t-body max-w-[40em] pb-7 pr-10">{f.a}</p>
         </details>
       ))}
     </div>

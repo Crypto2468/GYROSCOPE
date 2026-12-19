@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import type { Programme } from "@/content/programmes";
 import { cn } from "@/lib/cn";
+import { Reveal } from "@/components/ui/Reveal";
 
 /**
  * Programme showcase: the six programme names set large across the full
@@ -44,19 +45,19 @@ export function ProgrammeIndex({
       </div>
 
       <div className="container-site section-y">
-        <div className="mb-[clamp(36px,5vw,64px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">{heading}</div>
+        <Reveal className="mb-[clamp(36px,5vw,64px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6">{heading}</Reveal>
         <ul>
-          {programmes.map((p) => {
+          {programmes.map((p, n) => {
             const on = p.slug === active;
             return (
-              <li key={p.slug} className="border-t rule last:border-b">
+              <Reveal as="li" key={p.slug} index={n} className="border-t rule last:border-b">
                 <Link
                   href={`/programmes/${p.slug}`}
                   onMouseEnter={() => setActive(p.slug)}
                   onFocus={() => setActive(p.slug)}
                   className="group grid min-h-[84px] grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_auto] lg:py-7"
                 >
-                  <span className={cn("t-h2 text-[clamp(28px,3.7vw,54px)] transition-colors duration-300", on ? "text-bone" : "text-ash")}>
+                  <span className={cn("t-h2 text-[clamp(28px,3.7vw,54px)] transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-2", on ? "text-bone" : "text-ash")}>
                     {p.name}
                   </span>
                   <span className="col-span-1 row-start-2 text-[13px] uppercase tracking-[0.16em] text-steel lg:col-start-2 lg:row-start-1 lg:normal-case lg:tracking-normal lg:text-[15.5px] lg:leading-snug lg:text-ash">
@@ -67,7 +68,7 @@ export function ProgrammeIndex({
                     →
                   </span>
                 </Link>
-              </li>
+              </Reveal>
             );
           })}
         </ul>

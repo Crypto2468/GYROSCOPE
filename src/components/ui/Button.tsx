@@ -12,7 +12,7 @@ type Variant = "primary" | "ghost" | "dark" | "outline-dark" | "text";
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "group inline-flex items-center justify-center gap-3 font-sans font-medium uppercase tracking-[0.16em] transition-[background-color,color,border-color] duration-300 disabled:pointer-events-none disabled:opacity-50 max-w-full text-center";
+  "group inline-flex items-center justify-center gap-3 font-sans font-medium uppercase tracking-[0.16em] transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 max-w-full text-center";
 
 const variants: Record<Variant, string> = {
   primary: "bg-gold text-carbon hover:bg-gold-soft",

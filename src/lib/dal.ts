@@ -1,43 +1,36 @@
 import "server-only";
 import { cache } from "react";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
+import { ApiError, api } from "@/lib/api";
+import { createClient } from "@/utils/supabase/server";
 
-export type AdminUser = {
-  id: string;
-  name: string;
-  email: string;
-  role: "OWNER" | "EDITOR";
-};
+export type AdminUser = { id: string; email: string | null };
+export type AdminSession = { user: AdminUser; token: string };
 
-/** Reads and verifies the session against the database. Null when signed out. */
-export const getAdminUser = cache(async (): Promise<AdminUser | null> => {
-  const session = await auth.api.getSession({ headers: await headers() });
+/**
+ * The signed-in owner for this request, or null.
+ * Reads the Supabase session from the cookie, then asks the backend to verify
+ * the token and confirm this user is the owner. A valid Supabase login alone
+ * is not enough.
+ */
+export const getAdminSession = cache(async (): Promise<AdminSession | null> => {
+  const supabase = await createClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
   if (!session) return null;
-  const u = session.user as typeof session.user & { role?: string };
-  return {
-    id: u.id,
-    name: u.name,
-    email: u.email,
-    role: u.role === "OWNER" ? "OWNER" : "EDITOR",
-  };
+  try {
+    const user = await api<AdminUser>("/api/admin/me", { token: session.access_token });
+    return { user, token: session.access_token };
+  } catch (e) {
+    if (e instanceof ApiError && (e.status === 401 || e.status === 403)) return null;
+    throw e;
+  }
 });
 
-/** Use in every admin page, server action and API route. */
-export async function requireAdmin(): Promise<AdminUser> {
-  const user = await getAdminUser();
-  if (!user) redirect("/admin/login");
-  return user;
-}
-
-export async function requireOwner(): Promise<AdminUser> {
-  const user = await requireAdmin();
-  if (user.role !== "OWNER") redirect("/admin");
-  return user;
-}
-
-/** For route handlers: returns the user or null without redirecting. */
-export async function getAdminForApi() {
-  return getAdminUser();
+/** Use at the top of every admin page and server action. Redirects to the login page when not signed in. */
+export async function requireAdmin(): Promise<AdminSession> {
+  const session = await getAdminSession();
+  if (!session) redirect("/admin/login");
+  return session;
 }

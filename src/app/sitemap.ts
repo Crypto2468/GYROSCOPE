@@ -12,7 +12,8 @@ import { getPublicCategories, getSitemapPosts } from "@/lib/posts";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, cats] = await Promise.all([getSitemapPosts(), getPublicCategories()]);
+  // If the backend is down the static pages are still listed.
+  const [posts, cats] = await Promise.all([getSitemapPosts().catch(() => []), getPublicCategories().catch(() => [])]);
   const pages = ["", "/about", "/programmes", "/personal-training", "/transformations", "/journal", "/get-started", "/privacy", "/terms"];
   return [
     ...pages.map((p) => ({ url: `${SITE}${p}`, changeFrequency: "monthly" as const, priority: p === "" ? 1 : 0.7 })),

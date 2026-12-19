@@ -6,9 +6,9 @@ export function LegalPage({ label, title, updated, children }: { label: string; 
     <>
       <section className="pb-12 pt-36 sm:pt-44">
         <div className="container-site">
-          <p className="label-mono text-gold">{label}</p>
-          <h1 className="t-h1 mt-5">{title}</h1>
-          <p className="mt-5 text-[14px] text-steel">Last updated {updated}</p>
+          <p className="enter label-mono text-gold">{label}</p>
+          <h1 className="enter t-h1 mt-5 [--i:1]">{title}</h1>
+          <p className="enter mt-5 text-[14px] text-steel [--i:2]">Last updated {updated}</p>
         </div>
       </section>
       <section className="border-t rule pb-[clamp(72px,9vw,128px)] pt-[clamp(40px,5vw,72px)]">
